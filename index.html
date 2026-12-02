@@ -1,3 +1,4 @@
+mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -760,3 +761,5 @@
   </script>
 </body>
 </html>
+EOF
+cp ~/quote-app/index.html ~/mehfil-quote-builder.html && pbcopy < ~/quote-app/index.html && open ~/quote-app/index.html
