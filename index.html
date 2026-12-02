@@ -10,12 +10,12 @@
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
     .wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
     @media (max-width: 940px) { .wrap { grid-template-columns: 1fr; } }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
     h2 { margin: 16px 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
     h2:first-child { margin-top: 0; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-    select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 13px; max-width: 100%; }
-    button { cursor: pointer; font-weight: 600; min-height: 36px; }
+    select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 100%; }
+    button { cursor: pointer; font-weight: 600; min-height: 38px; }
     button.primary { background: var(--accent); color: #111317; border: none; }
     button.ghost { background: transparent; color: var(--muted); }
     button.del { color: var(--danger); padding: 4px 8px; }
@@ -23,7 +23,7 @@
     button.tab.active { background: var(--accent); color: #111317; border-color: var(--accent); }
     .chip-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .chip-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; }
+    .chip-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; min-height: 34px; }
     .chip-btn:hover { border-color: var(--accent); }
     .chip-x { color: var(--danger); font-weight: 700; cursor: pointer; padding: 0 2px; }
     .table-wrap { width: 100%; overflow-x: auto; }
@@ -32,19 +32,26 @@
     th { color: var(--muted); font-weight: 600; font-size: 12px; }
     .rate-input { width: 96px; }
     .cnt-input { width: 60px; }
-    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
     .total-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
     .big { font-size: 25px; font-weight: 700; color: var(--accent); margin: 4px 0; }
     textarea { width: 100%; min-height: 320px; line-height: 1.45; margin-top: 8px; }
     .hint { font-size: 12px; color: var(--muted); }
-    .adj-item { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: var(--card); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
+    .adj-item { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
     .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
     @media (max-width: 640px) {
-      body { padding: 10px; }
-      .panel { padding: 12px; }
-      .row > input[type="text"], .row > select { flex: 1 1 140px; width: auto !important; }
-      .rate-input { width: 84px !important; }
-      .cnt-input { width: 54px !important; }
+      body { padding: 8px; }
+      .wrap { gap: 12px; }
+      .panel { padding: 12px; border-radius: 10px; }
+      .row { gap: 6px; }
+      .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
+      .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
+      .row > input.rate-input { flex: 1 1 110px; width: auto !important; }
+      .row > button { flex: 1 1 auto; }
+      .adj-item > input[type="text"] { flex: 1 1 100%; width: 100% !important; }
+      .adj-item > input.rate-input { flex: 1 1 110px; width: auto !important; }
+      .adj-item > select { flex: 1 1 120px; }
+      .big { font-size: 22px; }
       textarea { min-height: 240px; font-size: 14px; }
     }
   </style>
@@ -60,9 +67,9 @@
       </div>
       <div class="row">
         <input id="advLabel" type="text" placeholder="Advance label" style="width:130px;" />
-        <input id="advPct" type="text" inputmode="decimal" placeholder="Advance %" style="width:76px;" />
+        <input id="advPct" class="rate-input" type="text" inputmode="decimal" placeholder="Advance %" style="width:76px;" />
         <input id="taxLabel" type="text" placeholder="Tax label" style="width:120px;" />
-        <input id="taxPct" type="text" inputmode="decimal" placeholder="Tax %" style="width:70px;" />
+        <input id="taxPct" class="rate-input" type="text" inputmode="decimal" placeholder="Tax %" style="width:70px;" />
         <button class="ghost" id="exportBtn">Export JSON</button>
         <button class="ghost" id="importBtn">Import JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" />
@@ -128,7 +135,7 @@
       <div id="adjList"></div>
       <div class="row">
         <input id="newAdjLabel" type="text" placeholder="Adjustment label" style="width:170px;" />
-        <input id="newAdjPct" type="text" inputmode="decimal" placeholder="%" style="width:68px;" />
+        <input id="newAdjPct" class="rate-input" type="text" inputmode="decimal" placeholder="%" style="width:68px;" />
         <select id="newAdjDir">
           <option value="add">Add (+)</option>
           <option value="deduct">Deduct (-)</option>
@@ -152,6 +159,7 @@
 
       <div class="row">
         <button class="primary" id="copyQuoteBtn">Copy Output</button>
+        <button id="exportQuoteBtn">Export Quote (.txt)</button>
         <button id="copyPayoutBtn">Copy Breakdown</button>
         <button id="saveLogBtn">Save to Log</button>
       </div>
@@ -333,7 +341,7 @@
         div.className = "adj-item";
         div.innerHTML = `
           <input type="text" value="${a.label}" data-aidx="${idx}" data-afield="label" style="width:150px;" />
-          <input type="text" inputmode="decimal" value="${a.pct}" data-aidx="${idx}" data-afield="pct" style="width:66px;" />
+          <input type="text" inputmode="decimal" class="rate-input" value="${a.pct}" data-aidx="${idx}" data-afield="pct" style="width:66px;" />
           <span>%</span>
           <select data-aidx="${idx}" data-afield="dir">
             <option value="add" ${a.dir === "add" ? "selected" : ""}>Add (+)</option>
@@ -671,6 +679,16 @@
         buildAdjList();
         loadShowUI();
       }
+    });
+
+    document.getElementById("exportQuoteBtn").addEventListener("click", () => {
+      const client = (document.getElementById("clientName").value.trim() || "quotation")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const blob = new Blob([document.getElementById("quoteOutput").value], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${client || "quotation"}.txt`;
+      a.click();
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
