@@ -66,7 +66,8 @@
       h2 { margin: 12px 0 6px; }
       .row { gap: 6px; margin-bottom: 8px; }
       .pair-row { gap: 6px; margin-bottom: 8px; }
-      .tier-grid { grid-template-columns: 1fr; gap: 6px; }
+      .tier-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .tier-btn { padding: 7px 8px; }
       .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
       .pair-row > input[type="text"], .pair-row > select { width: 100% !important; min-width: 0; }
       .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
@@ -88,27 +89,43 @@
     <div class="panel">
       <h2>Quick Menu Builder</h2>
       <div class="menu-box">
-        <div class="menu-label">1. Band Size</div>
+        <div class="menu-label">1. Band Size (Includes Mandatory Lead Vocal)</div>
         <div class="menu-grid" id="bandSizeGrid"></div>
 
-        <div class="menu-label">2. Artist Payment Range (Per Artist)</div>
-        <div class="tier-grid" id="tierGrid">
+        <div class="menu-label">2. Lead Singer Tier (Mandatory)</div>
+        <div class="tier-grid" id="singerTierGrid">
+          <button type="button" class="tier-btn" data-tier="low" data-rate="20000">
+            <span>Low</span>
+            <span class="sub">₹20,000</span>
+          </button>
+          <button type="button" class="tier-btn" data-tier="medium" data-rate="50000">
+            <span>Medium</span>
+            <span class="sub">₹50,000</span>
+          </button>
+          <button type="button" class="tier-btn" data-tier="high" data-rate="100000">
+            <span>High</span>
+            <span class="sub">₹1,00,000</span>
+          </button>
+        </div>
+
+        <div class="menu-label">3. Accompanying Musicians Tier (Per Musician)</div>
+        <div class="tier-grid" id="musicianTierGrid">
           <button type="button" class="tier-btn" data-tier="low" data-rate="6000">
             <span>Low</span>
-            <span class="sub">₹6,000 / artist</span>
+            <span class="sub">₹6,000 each</span>
           </button>
           <button type="button" class="tier-btn" data-tier="medium" data-rate="15000">
             <span>Medium</span>
-            <span class="sub">₹15,000 / artist</span>
+            <span class="sub">₹15,000 each</span>
           </button>
           <button type="button" class="tier-btn" data-tier="high" data-rate="25000">
             <span>High</span>
-            <span class="sub">₹25,000 / artist</span>
+            <span class="sub">₹25,000 each</span>
           </button>
         </div>
 
         <div class="budget-bar">
-          <div class="menu-label" style="margin-bottom:5px;">3. Client Target Budget (Optional Reverse-Lookup)</div>
+          <div class="menu-label" style="margin-bottom:5px;">4. Client Target Budget (Reverse-Lookup)</div>
           <div class="row" style="margin-bottom:4px;">
             <input id="targetBudget" type="text" inputmode="numeric" placeholder="e.g. 75000" style="width:150px;" />
             <span class="hint" id="budgetGapText">Enter a client budget to see matching combinations</span>
@@ -118,7 +135,7 @@
 
         <div class="row" style="margin-bottom:0;">
           <button type="button" class="primary" id="applyMenuBtn">Apply to Active Block</button>
-          <span class="hint" id="menuPreview">Select band size & payment range</span>
+          <span class="hint" id="menuPreview"></span>
         </div>
       </div>
 
@@ -261,16 +278,16 @@
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
     const DEFAULT_QUICK_BUTTONS = [
-      { label: "Lead Vocal", count: "1", rate: "0", row: 0 },
-      { label: "Backing Vocal", count: "1", rate: "0", row: 0 },
-      { label: "Keyboard", count: "1", rate: "0", row: 0 },
-      { label: "Rhythm Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Lead Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Bass Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Tabla", count: "1", rate: "0", row: 0 },
-      { label: "Drums", count: "1", rate: "0", row: 0 },
-      { label: "Sarangi", count: "1", rate: "0", row: 0 },
-      { label: "Violin", count: "1", rate: "0", row: 0 }
+      { label: "Lead Vocal", count: "1", rate: "20000", row: 0 },
+      { label: "Backing Vocal", count: "1", rate: "6000", row: 0 },
+      { label: "Keyboard", count: "1", rate: "6000", row: 0 },
+      { label: "Rhythm Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Lead Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Bass Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Tabla", count: "1", rate: "6000", row: 0 },
+      { label: "Drums", count: "1", rate: "6000", row: 0 },
+      { label: "Sarangi", count: "1", rate: "6000", row: 0 },
+      { label: "Violin", count: "1", rate: "6000", row: 0 }
     ];
 
     const BAND_ROLES = [
@@ -286,19 +303,26 @@
       "Violin"
     ];
 
-    const TIERS = [
+    const SINGER_TIERS = [
+      { key: "low", label: "Low", rate: 20000 },
+      { key: "medium", label: "Medium", rate: 50000 },
+      { key: "high", label: "High", rate: 100000 }
+    ];
+
+    const MUSICIAN_TIERS = [
       { key: "low", label: "Low", rate: 6000 },
       { key: "medium", label: "Medium", rate: 15000 },
       { key: "high", label: "High", rate: 25000 }
     ];
 
     let selectedBandSize = 2;
-    let selectedTier = { key: "low", label: "Low", rate: 6000 };
+    let selectedSingerTier = { key: "low", label: "Low", rate: 20000 };
+    let selectedMusicianTier = { key: "low", label: "Low", rate: 6000 };
     let lastFinalTotal = 0;
 
     let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
     let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
-    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v2") || "null");
+    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v3") || "null");
     if (!Array.isArray(quickButtons)) quickButtons = clone(DEFAULT_QUICK_BUTTONS);
 
     function makeBlankShow(title = "") {
@@ -320,24 +344,29 @@
     function saveLocal() {
       localStorage.setItem("custom_quote_presets_raw", JSON.stringify(customPresets));
       localStorage.setItem("custom_quote_logs_raw", JSON.stringify(savedLogs));
-      localStorage.setItem("custom_quote_quick_btns_v2", JSON.stringify(quickButtons));
+      localStorage.setItem("custom_quote_quick_btns_v3", JSON.stringify(quickButtons));
     }
 
     function curShow() { return shows[activeShowIdx]; }
 
-    function applyMenuSelection(size, tierObj) {
+    function calcMenuCost(size, sTier, mTier) {
+      return sTier.rate + Math.max(0, size - 1) * mTier.rate;
+    }
+
+    function applyMenuSelection(size, sTier, mTier) {
       selectedBandSize = size;
-      selectedTier = tierObj;
+      selectedSingerTier = sTier;
+      selectedMusicianTier = mTier;
       buildMenuControls();
 
       curShow().roles = BAND_ROLES.slice(0, selectedBandSize).map((name, i) => ({
         id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
         name,
         count: "1",
-        rate: String(selectedTier.rate),
+        rate: String(i === 0 ? selectedSingerTier.rate : selectedMusicianTier.rate),
         active: true
       }));
-      curShow().category = `${selectedBandSize} Piece · ${selectedTier.label} (${fmt(selectedTier.rate)})`;
+      curShow().category = `${selectedBandSize} Piece · Singer ${selectedSingerTier.label} + Band ${selectedMusicianTier.label}`;
       document.getElementById("showCategory").value = curShow().category;
       buildRoleTable();
       recalc();
@@ -356,7 +385,7 @@
         return;
       }
 
-      const menuTotal = selectedBandSize * selectedTier.rate;
+      const menuTotal = calcMenuCost(selectedBandSize, selectedSingerTier, selectedMusicianTier);
       const menuDiff = budget - menuTotal;
       if (menuDiff >= 0) {
         gapEl.innerHTML = `Selected combo (${fmt(menuTotal)}): <span class="gap-ok">${fmt(menuDiff)} under target</span>`;
@@ -375,11 +404,14 @@
 
       const matches = [];
       for (let size = 2; size <= BAND_ROLES.length; size++) {
-        TIERS.forEach((t) => {
-          const cost = size * t.rate;
-          if (cost <= budget) {
-            matches.push({ size, tier: t, cost, rem: budget - cost });
-          }
+        SINGER_TIERS.forEach((st) => {
+          MUSICIAN_TIERS.forEach((mt) => {
+            if ((st.key === "low" && mt.key === "high") || (st.key === "high" && mt.key === "low")) return;
+            const cost = calcMenuCost(size, st, mt);
+            if (cost <= budget) {
+              matches.push({ size, st, mt, cost, rem: budget - cost });
+            }
+          });
         });
       }
 
@@ -387,8 +419,8 @@
       const topMatches = matches.slice(0, 6);
 
       if (!topMatches.length) {
-        const minCost = 2 * TIERS[0].rate;
-        chipsEl.innerHTML = `<span class="hint">Lowest 2-Piece Low combo is ${fmt(minCost)}</span>`;
+        const minCost = calcMenuCost(2, SINGER_TIERS[0], MUSICIAN_TIERS[0]);
+        chipsEl.innerHTML = `<span class="hint">Lowest 2-Piece combo (₹20k singer + ₹6k musician) is ${fmt(minCost)}</span>`;
         return;
       }
 
@@ -396,16 +428,17 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "fit-chip";
-        btn.textContent = `${m.size}P ${m.tier.label} · ${fmt(m.cost)} (${fmt(m.rem)} left)`;
-        btn.onclick = () => applyMenuSelection(m.size, m.tier);
+        btn.textContent = `${m.size}P (S:${m.st.label} / B:${m.mt.label}) · ${fmt(m.cost)} (${fmt(m.rem)} left)`;
+        btn.onclick = () => applyMenuSelection(m.size, m.st, m.mt);
         chipsEl.appendChild(btn);
       });
     }
 
     function updateMenuPreview() {
       const preview = document.getElementById("menuPreview");
-      const total = selectedBandSize * selectedTier.rate;
-      preview.textContent = `${selectedBandSize} Piece × ${fmt(selectedTier.rate)} (${selectedTier.label}) = ${fmt(total)}`;
+      const musCount = Math.max(0, selectedBandSize - 1);
+      const total = calcMenuCost(selectedBandSize, selectedSingerTier, selectedMusicianTier);
+      preview.textContent = `${selectedBandSize} Piece: Singer ${fmt(selectedSingerTier.rate)} + ${musCount}×${fmt(selectedMusicianTier.rate)} = ${fmt(total)}`;
       updateBudgetLookup();
     }
 
@@ -425,13 +458,25 @@
         grid.appendChild(btn);
       }
 
-      document.querySelectorAll("#tierGrid .tier-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tier === selectedTier.key);
+      document.querySelectorAll("#singerTierGrid .tier-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === selectedSingerTier.key);
         btn.onclick = () => {
           const key = btn.dataset.tier;
           const rate = Number(btn.dataset.rate);
           const label = key === "low" ? "Low" : key === "medium" ? "Medium" : "High";
-          selectedTier = { key, label, rate };
+          selectedSingerTier = { key, label, rate };
+          buildMenuControls();
+          updateMenuPreview();
+        };
+      });
+
+      document.querySelectorAll("#musicianTierGrid .tier-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === selectedMusicianTier.key);
+        btn.onclick = () => {
+          const key = btn.dataset.tier;
+          const rate = Number(btn.dataset.rate);
+          const label = key === "low" ? "Low" : key === "medium" ? "Medium" : "High";
+          selectedMusicianTier = { key, label, rate };
           buildMenuControls();
           updateMenuPreview();
         };
@@ -441,7 +486,7 @@
     }
 
     document.getElementById("applyMenuBtn").addEventListener("click", () => {
-      applyMenuSelection(selectedBandSize, selectedTier);
+      applyMenuSelection(selectedBandSize, selectedSingerTier, selectedMusicianTier);
     });
 
     document.getElementById("targetBudget").addEventListener("input", updateBudgetLookup);
@@ -1002,4 +1047,3 @@
   </script>
 </body>
 </html>
-
