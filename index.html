@@ -1,4 +1,3 @@
-mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +5,53 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Quote Builder</title>
   <style>
-    :root { --bg: #111317; --panel: #191d24; --card: #202530; --text: #eef1f6; --muted: #9aa3b2; --accent: #e0a954; --border: #2e3544; --danger: #d96b6b; }
+    :root { --bg: #111317; --panel: #191d24; --card: #202530; --text: #eef1f6; --muted: #9aa3b2; --accent: #e0a954; --border: #2e3544; --danger: #d96b6b; --ok: #65c18c; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
-    @media (max-width: 940px) { .wrap { grid-template-columns: 1fr; } }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
-    h2 { margin: 14px 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; min-width: 0; }
+    h2 { margin: 16px 0 8px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
     h2:first-child { margin-top: 0; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+    /* 3x3 Dial-Pad Starting Screen */
+    .pad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .pad-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 8px; min-height: 78px; text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pad-btn:hover { border-color: var(--accent); }
+    .pad-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); }
+    .pad-amt { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .pad-stage { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .pad-tier { font-size: 10px; color: var(--muted); opacity: 0.9; }
+    .pad-btn.active .pad-stage, .pad-btn.active .pad-tier { color: #111317; }
+
+    .customize-toggle {
+      width: 100%; background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 12px; text-align: center;
+    }
+    .customize-toggle:hover { color: var(--text); border-color: var(--accent); }
+    #advancedSections { display: none; margin-top: 12px; }
+    #advancedSections.open { display: block; }
+
+    .menu-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .menu-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+    .menu-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .menu-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; min-height: 36px; }
+    .menu-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); font-weight: 700; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .tier-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; text-align: left; min-height: 46px; }
+    .tier-btn span.sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .tier-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); }
+    .tier-btn.active span.sub { color: #111317; }
+    .gap-ok { color: var(--ok); font-weight: 600; }
+    .gap-over { color: var(--danger); font-weight: 600; }
+
     select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 100%; }
     button { cursor: pointer; font-weight: 600; min-height: 38px; }
     button.primary { background: var(--accent); color: #111317; border: none; }
@@ -36,19 +72,24 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
     .rate-input { width: 96px; }
     .cnt-input { width: 60px; }
     input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
-    .total-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-    .big { font-size: 25px; font-weight: 700; color: var(--accent); margin: 4px 0; }
-    textarea { width: 100%; min-height: 300px; line-height: 1.45; margin-top: 8px; }
+    .total-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .big { font-size: 26px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    textarea { width: 100%; min-height: 270px; line-height: 1.45; margin-top: 8px; }
     .hint { font-size: 12px; color: var(--muted); }
     .adj-item { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
     .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
     #logsSection { display: none; }
     #logsSection.has-logs { display: block; }
+
     @media (max-width: 640px) {
       body { padding: 8px; }
       .wrap { gap: 12px; }
-      .panel { padding: 12px; border-radius: 10px; }
-      h2 { margin: 12px 0 6px; }
+      .panel { padding: 12px; border-radius: 12px; }
+      .pad-grid { gap: 7px; }
+      .pad-btn { padding: 12px 6px; min-height: 74px; border-radius: 10px; }
+      .pad-amt { font-size: 16px; }
+      .pad-stage { font-size: 11px; }
+      .pad-tier { font-size: 10px; }
       .row { gap: 6px; margin-bottom: 8px; }
       .pair-row { gap: 6px; margin-bottom: 8px; }
       .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
@@ -56,141 +97,192 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
       .row > input.rate-input { flex: 1 1 110px; width: auto !important; }
       .row > button { flex: 1 1 auto; }
-      .role-label-input { width: 125px !important; }
-      .cnt-input { width: 52px !important; }
+      .role-label-input { width: 120px !important; }
+      .cnt-input { width: 50px !important; }
       .rate-input { width: 78px !important; }
       .adj-item > input[type="text"] { flex: 1 1 100%; width: 100% !important; }
       .adj-item > input.rate-input { flex: 1 1 100px; width: auto !important; }
       .adj-item > select { flex: 1 1 120px; }
       .big { font-size: 22px; }
-      textarea { min-height: 220px; font-size: 14px; }
+      textarea { min-height: 210px; font-size: 14px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="panel">
-      <h2>Header & Terms</h2>
-      <div class="row">
-        <input id="quoteTitle" type="text" placeholder="Document / Brand heading" style="width:220px;" />
-      </div>
-      <div class="pair-row">
-        <input id="clientName" type="text" placeholder="Client label" />
-        <input id="venueName" type="text" placeholder="Location / Venue label" />
-      </div>
-      <div class="pair-row">
-        <input id="advLabel" type="text" placeholder="Advance label" />
-        <input id="advPct" type="text" inputmode="decimal" placeholder="Advance %" />
-      </div>
-      <div class="pair-row">
-        <input id="taxLabel" type="text" placeholder="Tax label" />
-        <input id="taxPct" type="text" inputmode="decimal" placeholder="Tax %" />
-      </div>
-      <div class="row">
-        <button class="ghost" id="exportBtn">Export JSON</button>
-        <button class="ghost" id="importBtn">Import JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" />
-      </div>
-
-      <h2>Shows / Blocks</h2>
-      <div class="row" id="showTabs"></div>
-      <div class="row">
-        <input id="showTitle" type="text" placeholder="Show / Block label" style="width:190px;" />
-      </div>
-      <div class="pair-row">
-        <input id="showDate" type="text" placeholder="Date / Time label" />
-        <input id="showCategory" type="text" placeholder="Category / Format label" />
-      </div>
+      <h2>Select Budget Tier</h2>
+      <div class="pad-grid" id="budgetPadGrid"></div>
 
       <div class="pair-row">
-        <select id="presetSelect"></select>
-        <input id="newPresetName" type="text" placeholder="Custom preset name" />
-      </div>
-      <div class="row">
-        <button id="savePresetBtn">Save Preset</button>
-        <button class="del" id="delPresetBtn">Delete Preset</button>
+        <input id="clientName" type="text" placeholder="Client name" />
+        <input id="venueName" type="text" placeholder="City / Venue" />
       </div>
 
-      <h2>Quick-Add Buttons</h2>
-      <div id="quickButtons" class="chip-wrap"></div>
-      <div class="row">
-        <input id="newBtnLabel" type="text" placeholder="Button label" style="width:165px;" />
-      </div>
-      <div class="row">
-        <input id="newBtnCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
-        <input id="newBtnRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
-        <select id="newBtnRow" style="width:92px;">
-          <option value="0">Row 1</option>
-          <option value="1">Row 2</option>
-        </select>
-        <button id="addQuickBtn">+ Button</button>
-      </div>
+      <button type="button" class="customize-toggle" id="toggleAdvBtn">Customize Lineup, Fees, Taxes & Shows ▾</button>
 
-      <h2>Line Items / Roles</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Use</th><th>Label</th><th>Qty</th><th>Rate</th><th>Subtotal</th><th></th></tr>
-          </thead>
-          <tbody id="roleRows"></tbody>
-        </table>
-      </div>
-      <div class="row" style="margin-top:8px;">
-        <input id="newRoleName" type="text" placeholder="Item / Role label" style="width:190px;" />
-      </div>
-      <div class="row">
-        <input id="newRoleCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
-        <input id="newRoleRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
-        <button id="addRoleBtn">+ Add Item</button>
-      </div>
+      <div id="advancedSections">
+        <h2>Custom Band & Tier Mix</h2>
+        <div class="menu-box">
+          <div class="menu-label">1. Performers on Stage</div>
+          <div class="menu-grid" id="bandSizeGrid"></div>
 
-      <h2>Flat Fees / Expenses</h2>
-      <div id="flatList"></div>
-      <div class="pair-row">
-        <input id="newFlatName" type="text" placeholder="Flat fee label" />
-        <input id="newFlatAmt" type="text" inputmode="numeric" placeholder="Amount" />
-      </div>
-      <div class="row">
-        <select id="newFlatScope">
-          <option value="quote">Included in Quote</option>
-          <option value="internal">Internal Only</option>
-        </select>
-        <button id="addFlatBtn">+ Add Fee</button>
-      </div>
+          <div class="menu-label">2. Lead Singer Tier (Mandatory)</div>
+          <div class="tier-grid" id="singerTierGrid">
+            <button type="button" class="tier-btn" data-tier="low" data-rate="20000">
+              <span>Low</span>
+              <span class="sub">₹20,000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="medium" data-rate="50000">
+              <span>Medium</span>
+              <span class="sub">₹50,000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="high" data-rate="100000">
+              <span>High</span>
+              <span class="sub">₹1,00,000</span>
+            </button>
+          </div>
 
-      <h2>Percentage Adjustments</h2>
-      <div id="adjList"></div>
-      <div class="pair-row">
-        <input id="newAdjLabel" type="text" placeholder="Adjustment label" />
-        <input id="newAdjPct" type="text" inputmode="decimal" placeholder="%" />
-      </div>
-      <div class="row">
-        <select id="newAdjDir">
-          <option value="add">Add (+)</option>
-          <option value="deduct">Deduct (-)</option>
-        </select>
-        <button id="addAdjBtn">+ Add %</button>
-      </div>
+          <div class="menu-label">3. Accompanying Musicians Tier (Each)</div>
+          <div class="tier-grid" id="musicianTierGrid">
+            <button type="button" class="tier-btn" data-tier="low" data-rate="6000">
+              <span>Low</span>
+              <span class="sub">₹6,000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="medium" data-rate="15000">
+              <span>Medium</span>
+              <span class="sub">₹15,000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="high" data-rate="25000">
+              <span>High</span>
+              <span class="sub">₹25,000</span>
+            </button>
+          </div>
 
-      <h2>Footer / Notes</h2>
-      <div class="row">
-        <input id="notesText" type="text" placeholder="Custom notes / exclusions / terms" style="width:100%;" />
+          <div class="row" style="margin-bottom:0;">
+            <button type="button" class="primary" id="applyMenuBtn">Apply Custom Mix</button>
+            <span class="hint" id="menuPreview"></span>
+          </div>
+        </div>
+
+        <h2>Line Items / Roles</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Use</th><th>Label</th><th>Qty</th><th>Rate</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody id="roleRows"></tbody>
+          </table>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <input id="newRoleName" type="text" placeholder="Item / Role label" style="width:190px;" />
+        </div>
+        <div class="row">
+          <input id="newRoleCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
+          <input id="newRoleRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
+          <button type="button" id="addRoleBtn">+ Add Item</button>
+        </div>
+
+        <h2>Quick-Add Instruments</h2>
+        <div id="quickButtons" class="chip-wrap"></div>
+        <div class="row">
+          <input id="newBtnLabel" type="text" placeholder="Button label" style="width:165px;" />
+        </div>
+        <div class="row">
+          <input id="newBtnCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
+          <input id="newBtnRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
+          <select id="newBtnRow" style="width:92px;">
+            <option value="0">Row 1</option>
+            <option value="1">Row 2</option>
+          </select>
+          <button type="button" id="addQuickBtn">+ Button</button>
+        </div>
+
+        <h2>Header & Terms</h2>
+        <div class="row">
+          <input id="quoteTitle" type="text" placeholder="Document / Brand heading" style="width:220px;" />
+        </div>
+        <div class="pair-row">
+          <input id="advLabel" type="text" placeholder="Advance label" />
+          <input id="advPct" type="text" inputmode="decimal" placeholder="Advance %" />
+        </div>
+        <div class="pair-row">
+          <input id="taxLabel" type="text" placeholder="Tax label" />
+          <input id="taxPct" type="text" inputmode="decimal" placeholder="Tax %" />
+        </div>
+        <div class="row">
+          <button type="button" class="ghost" id="exportBtn">Export JSON</button>
+          <button type="button" class="ghost" id="importBtn">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" />
+        </div>
+
+        <h2>Shows / Blocks</h2>
+        <div class="row" id="showTabs"></div>
+        <div class="row">
+          <input id="showTitle" type="text" placeholder="Show / Block label" style="width:190px;" />
+        </div>
+        <div class="pair-row">
+          <input id="showDate" type="text" placeholder="Date / Time label" />
+          <input id="showCategory" type="text" placeholder="Category / Format label" />
+        </div>
+        <div class="pair-row">
+          <select id="presetSelect"></select>
+          <input id="newPresetName" type="text" placeholder="Custom preset name" />
+        </div>
+        <div class="row">
+          <button type="button" id="savePresetBtn">Save Preset</button>
+          <button type="button" class="del" id="delPresetBtn">Delete Preset</button>
+        </div>
+
+        <h2>Flat Fees / Expenses</h2>
+        <div id="flatList"></div>
+        <div class="pair-row">
+          <input id="newFlatName" type="text" placeholder="Flat fee label" />
+          <input id="newFlatAmt" type="text" inputmode="numeric" placeholder="Amount" />
+        </div>
+        <div class="row">
+          <select id="newFlatScope">
+            <option value="quote">Included in Quote</option>
+            <option value="internal">Internal Only</option>
+          </select>
+          <button type="button" id="addFlatBtn">+ Add Fee</button>
+        </div>
+
+        <h2>Percentage Adjustments</h2>
+        <div id="adjList"></div>
+        <div class="pair-row">
+          <input id="newAdjLabel" type="text" placeholder="Adjustment label" />
+          <input id="newAdjPct" type="text" inputmode="decimal" placeholder="%" />
+        </div>
+        <div class="row">
+          <select id="newAdjDir">
+            <option value="add">Add (+)</option>
+            <option value="deduct">Deduct (-)</option>
+          </select>
+          <button type="button" id="addAdjBtn">+ Add %</button>
+        </div>
+
+        <h2>Footer / Notes</h2>
+        <div class="row">
+          <input id="notesText" type="text" placeholder="Custom notes / exclusions / terms" style="width:100%;" />
+        </div>
       </div>
     </div>
 
     <div class="panel">
       <div class="total-box">
-        <div class="hint">Blocks: <strong id="showCount">1</strong> · Items Base: <strong id="baseTotal">0</strong> · Quote Flat Fees: <strong id="flatTotal">0</strong></div>
-        <div class="big" id="grandTotal">0</div>
+        <div class="hint" id="stageSummary">Select a tier from the pad</div>
+        <div class="big" id="grandTotal">₹0</div>
+        <div class="hint" id="liveBudgetGap"></div>
         <div class="hint" id="taxAdvSummary"></div>
         <div class="hint" id="adjSummary" style="margin-top:3px;"></div>
       </div>
 
       <div class="row">
-        <button class="primary" id="copyQuoteBtn">Copy Output</button>
-        <button id="exportQuoteBtn">Export Quote (.txt)</button>
-        <button id="copyPayoutBtn">Copy Breakdown</button>
-        <button id="saveLogBtn">Save to Log</button>
+        <button type="button" class="primary" id="copyQuoteBtn">Copy Output</button>
+        <button type="button" id="exportQuoteBtn">Export Quote (.txt)</button>
+        <button type="button" id="copyPayoutBtn">Copy Breakdown</button>
+        <button type="button" id="saveLogBtn">Save to Log</button>
       </div>
 
       <textarea id="quoteOutput"></textarea>
@@ -203,26 +295,69 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
   </div>
 
   <script>
-    const fmt = (n) => Math.round(n).toLocaleString("en-IN");
+    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
     const parseNum = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.-]/g, "")); return Number.isFinite(n) ? n : 0; };
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
-    const DEFAULT_QUICK_BUTTONS = [
-      { label: "Lead Vocal", count: "1", rate: "0", row: 0 },
-      { label: "Backing Vocal", count: "1", rate: "0", row: 0 },
-      { label: "Keyboard", count: "1", rate: "0", row: 0 },
-      { label: "Rhythm Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Lead Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Bass Guitar", count: "1", rate: "0", row: 0 },
-      { label: "Tabla", count: "1", rate: "0", row: 0 },
-      { label: "Drums", count: "1", rate: "0", row: 0 },
-      { label: "Sarangi", count: "1", rate: "0", row: 0 },
-      { label: "Violin", count: "1", rate: "0", row: 0 }
+    const BAND_ROLES = [
+      "Lead Vocal",
+      "Backing Vocal",
+      "Keyboard",
+      "Rhythm Guitar",
+      "Lead Guitar",
+      "Bass Guitar",
+      "Tabla",
+      "Drums",
+      "Sarangi",
+      "Violin"
     ];
+
+    const SINGER_TIERS = {
+      low: { key: "low", label: "Low", rate: 20000 },
+      medium: { key: "medium", label: "Medium", rate: 50000 },
+      high: { key: "high", label: "High", rate: 100000 }
+    };
+
+    const MUSICIAN_TIERS = {
+      low: { key: "low", label: "Low", rate: 6000 },
+      medium: { key: "medium", label: "Medium", rate: 15000 },
+      high: { key: "high", label: "High", rate: 25000 }
+    };
+
+    const BUDGET_PAD = [
+      { id: "30k",  label: "30K",  target: 30000,  size: 2, sKey: "low",    mKey: "low" },
+      { id: "60k",  label: "60K",  target: 60000,  size: 3, sKey: "medium", mKey: "low" },
+      { id: "90k",  label: "90K",  target: 90000,  size: 4, sKey: "medium", mKey: "medium" },
+      { id: "120k", label: "120K", target: 120000, size: 5, sKey: "medium", mKey: "medium" },
+      { id: "150k", label: "150K", target: 150000, size: 5, sKey: "high",   mKey: "medium" },
+      { id: "200k", label: "200K", target: 200000, size: 7, sKey: "high",   mKey: "medium" },
+      { id: "250k", label: "250K", target: 250000, size: 7, sKey: "high",   mKey: "high" },
+      { id: "300k", label: "300K", target: 300000, size: 9, sKey: "high",   mKey: "high" },
+      { id: "350k", label: "350K", target: 350000, size: 10, sKey: "high",  mKey: "high" }
+    ];
+
+    const DEFAULT_QUICK_BUTTONS = [
+      { label: "Lead Vocal", count: "1", rate: "20000", row: 0 },
+      { label: "Backing Vocal", count: "1", rate: "6000", row: 0 },
+      { label: "Keyboard", count: "1", rate: "6000", row: 0 },
+      { label: "Rhythm Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Lead Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Bass Guitar", count: "1", rate: "6000", row: 0 },
+      { label: "Tabla", count: "1", rate: "6000", row: 0 },
+      { label: "Drums", count: "1", rate: "6000", row: 0 },
+      { label: "Sarangi", count: "1", rate: "6000", row: 0 },
+      { label: "Violin", count: "1", rate: "6000", row: 0 }
+    ];
+
+    let activePadId = null;
+    let activeTargetBudget = 0;
+    let selectedBandSize = 4;
+    let selectedSingerTier = SINGER_TIERS.medium;
+    let selectedMusicianTier = MUSICIAN_TIERS.medium;
 
     let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
     let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
-    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v2") || "null");
+    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v3") || "null");
     if (!Array.isArray(quickButtons)) quickButtons = clone(DEFAULT_QUICK_BUTTONS);
 
     function makeBlankShow(title = "") {
@@ -244,10 +379,114 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
     function saveLocal() {
       localStorage.setItem("custom_quote_presets_raw", JSON.stringify(customPresets));
       localStorage.setItem("custom_quote_logs_raw", JSON.stringify(savedLogs));
-      localStorage.setItem("custom_quote_quick_btns_v2", JSON.stringify(quickButtons));
+      localStorage.setItem("custom_quote_quick_btns_v3", JSON.stringify(quickButtons));
     }
 
     function curShow() { return shows[activeShowIdx]; }
+
+    function calcMixCost(size, sTier, mTier) {
+      return sTier.rate + Math.max(0, size - 1) * mTier.rate;
+    }
+
+    function applyLineup(size, sTier, mTier, padItem = null) {
+      selectedBandSize = size;
+      selectedSingerTier = sTier;
+      selectedMusicianTier = mTier;
+      activePadId = padItem ? padItem.id : null;
+      activeTargetBudget = padItem ? padItem.target : 0;
+
+      curShow().roles = BAND_ROLES.slice(0, size).map((name, i) => ({
+        id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
+        name,
+        count: "1",
+        rate: String(i === 0 ? sTier.rate : mTier.rate),
+        active: true
+      }));
+
+      curShow().category = `${size} Performers on Stage · Singer ${sTier.label} + Band ${mTier.label}`;
+      document.getElementById("showCategory").value = curShow().category;
+
+      buildBudgetPad();
+      buildMenuControls();
+      buildRoleTable();
+      recalc();
+    }
+
+    function buildBudgetPad() {
+      const grid = document.getElementById("budgetPadGrid");
+      grid.innerHTML = "";
+      BUDGET_PAD.forEach((item) => {
+        const sTier = SINGER_TIERS[item.sKey];
+        const mTier = MUSICIAN_TIERS[item.mKey];
+        const baseCost = calcMixCost(item.size, sTier, mTier);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pad-btn" + (activePadId === item.id ? " active" : "");
+        btn.innerHTML = `
+          <span class="pad-amt">₹${item.label}</span>
+          <span class="pad-stage">${item.size} Performers</span>
+          <span class="pad-tier">Base ${fmt(baseCost)}</span>
+        `;
+        btn.onclick = () => applyLineup(item.size, sTier, mTier, item);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateMenuPreview() {
+      const preview = document.getElementById("menuPreview");
+      const musCount = Math.max(0, selectedBandSize - 1);
+      const total = calcMixCost(selectedBandSize, selectedSingerTier, selectedMusicianTier);
+      preview.textContent = `${selectedBandSize} Performers: Singer ${fmt(selectedSingerTier.rate)} + ${musCount}×${fmt(selectedMusicianTier.rate)} = ${fmt(total)}`;
+    }
+
+    function buildMenuControls() {
+      const grid = document.getElementById("bandSizeGrid");
+      grid.innerHTML = "";
+      for (let size = 2; size <= BAND_ROLES.length; size++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-btn" + (size === selectedBandSize ? " active" : "");
+        btn.textContent = `${size}`;
+        btn.onclick = () => {
+          selectedBandSize = size;
+          buildMenuControls();
+          updateMenuPreview();
+        };
+        grid.appendChild(btn);
+      }
+
+      document.querySelectorAll("#singerTierGrid .tier-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === selectedSingerTier.key);
+        btn.onclick = () => {
+          selectedSingerTier = SINGER_TIERS[btn.dataset.tier];
+          buildMenuControls();
+          updateMenuPreview();
+        };
+      });
+
+      document.querySelectorAll("#musicianTierGrid .tier-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === selectedMusicianTier.key);
+        btn.onclick = () => {
+          selectedMusicianTier = MUSICIAN_TIERS[btn.dataset.tier];
+          buildMenuControls();
+          updateMenuPreview();
+        };
+      });
+
+      updateMenuPreview();
+    }
+
+    document.getElementById("toggleAdvBtn").addEventListener("click", () => {
+      const box = document.getElementById("advancedSections");
+      const open = box.classList.toggle("open");
+      document.getElementById("toggleAdvBtn").textContent = open
+        ? "Hide Customization ▴"
+        : "Customize Lineup, Fees, Taxes & Shows ▾";
+    });
+
+    document.getElementById("applyMenuBtn").addEventListener("click", () => {
+      applyLineup(selectedBandSize, selectedSingerTier, selectedMusicianTier, null);
+    });
 
     function buildQuickButtons() {
       const box = document.getElementById("quickButtons");
@@ -356,7 +595,7 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
           <td><input type="text" class="role-label-input" value="${r.name}" data-idx="${idx}" data-field="name" style="width:160px;" /></td>
           <td><input type="text" inputmode="numeric" class="cnt-input" value="${r.count}" data-idx="${idx}" data-field="count" /></td>
           <td><input type="text" inputmode="numeric" class="rate-input" value="${r.rate}" data-idx="${idx}" data-field="rate" /></td>
-          <td><strong class="subcell" data-subidx="${idx}">0</strong></td>
+          <td><strong class="subcell" data-subidx="${idx}">₹0</strong></td>
           <td><button type="button" class="del" data-idx="${idx}" data-action="delRole">✕</button></td>
         `;
         tbody.appendChild(tr);
@@ -450,7 +689,7 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
         if (cell) cell.textContent = fmt(sub);
       });
 
-      let allBase = 0, allQuoteFlat = 0;
+      let allBase = 0, allQuoteFlat = 0, activePerformers = 0;
       const showBlocks = [];
 
       shows.forEach((sh, sIdx) => {
@@ -462,6 +701,7 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
           const rt = parseNum(r.rate);
           const sub = c * rt;
           shBase += sub;
+          activePerformers += c;
           itemLines.push(`${r.name || "Item"} (${c} x ${fmt(rt)} = ${fmt(sub)})`);
         });
         sh.flats.forEach((f) => {
@@ -509,10 +749,21 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       const advAmt = finalTotal * (advPct / 100);
       const balAmt = finalTotal - advAmt;
 
-      document.getElementById("showCount").textContent = shows.length;
-      document.getElementById("baseTotal").textContent = fmt(allBase);
-      document.getElementById("flatTotal").textContent = fmt(allQuoteFlat);
+      document.getElementById("stageSummary").textContent = activePerformers > 0
+        ? `${activePerformers} Performers on Stage · Base ${fmt(allBase)}${allQuoteFlat > 0 ? " + Fees " + fmt(allQuoteFlat) : ""}`
+        : "Select a tier from the pad";
       document.getElementById("grandTotal").textContent = fmt(finalTotal);
+
+      const gapEl = document.getElementById("liveBudgetGap");
+      if (activeTargetBudget > 0 && finalTotal > 0) {
+        const diff = activeTargetBudget - finalTotal;
+        gapEl.innerHTML = diff >= 0
+          ? `Tier ${fmt(activeTargetBudget)}: <span class="gap-ok">${fmt(diff)} headroom left</span>`
+          : `Tier ${fmt(activeTargetBudget)}: <span class="gap-over">${fmt(Math.abs(diff))} over tier</span>`;
+      } else {
+        gapEl.innerHTML = "";
+      }
+
       document.getElementById("taxAdvSummary").textContent =
         (taxPct !== 0 ? `${taxLabel} (${taxPct}%): ${fmt(taxAmt)} · ` : "") +
         (advPct !== 0 ? `${advLabel} (${advPct}%): ${fmt(advAmt)} · Balance: ${fmt(balAmt)}` : "");
@@ -787,14 +1038,15 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       });
       navigator.clipboard.writeText(
         lines.join("\n\n") +
-        "\n\nItems Base: " + document.getElementById("baseTotal").textContent +
-        "\nQuote Flat Fees: " + document.getElementById("flatTotal").textContent +
+        "\n\nStage Summary: " + document.getElementById("stageSummary").textContent +
         "\nAdjustments: " + document.getElementById("adjSummary").textContent +
         "\n" + document.getElementById("taxAdvSummary").textContent +
         "\nTotal: " + document.getElementById("grandTotal").textContent
       );
     });
 
+    buildBudgetPad();
+    buildMenuControls();
     buildQuickButtons();
     buildAdjList();
     renderLogs();
@@ -802,5 +1054,4 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
   </script>
 </body>
 </html>
-EOF
-cp ~/quote-app/index.html ~/mehfil-quote-builder.html && pbcopy < ~/quote-app/index.html && open ~/quote-app/index.html
+
