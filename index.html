@@ -12,9 +12,10 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
     .wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
     @media (max-width: 940px) { .wrap { grid-template-columns: 1fr; } }
     .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
-    h2 { margin: 16px 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    h2 { margin: 14px 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
     h2:first-child { margin-top: 0; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 100%; }
     button { cursor: pointer; font-weight: 600; min-height: 38px; }
     button.primary { background: var(--accent); color: #111317; border: none; }
@@ -22,38 +23,47 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
     button.del { color: var(--danger); padding: 4px 8px; }
     button.tab { padding: 6px 11px; border-radius: 8px; font-size: 12px; }
     button.tab.active { background: var(--accent); color: #111317; border-color: var(--accent); }
-    .chip-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .chip-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; min-height: 34px; }
-    .chip-btn:hover { border-color: var(--accent); }
-    .chip-x { color: var(--danger); font-weight: 700; cursor: pointer; padding: 0 2px; }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 440px; }
-    th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); }
+    .chip-wrap { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .chip-pill { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; min-height: 34px; }
+    .chip-add { background: transparent; border: none; color: var(--text); padding: 6px 9px; font-size: 12px; min-height: 34px; font-weight: 600; }
+    .chip-add:hover { color: var(--accent); }
+    .chip-x { background: transparent; border: none; border-left: 1px solid var(--border); color: var(--danger); padding: 6px 8px; font-size: 12px; min-height: 34px; font-weight: 700; }
+    .table-wrap { width: 100%; overflow-x: auto; padding-left: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; font-size: 12px; }
     .rate-input { width: 96px; }
     .cnt-input { width: 60px; }
     input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
     .total-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
     .big { font-size: 25px; font-weight: 700; color: var(--accent); margin: 4px 0; }
-    textarea { width: 100%; min-height: 320px; line-height: 1.45; margin-top: 8px; }
+    textarea { width: 100%; min-height: 300px; line-height: 1.45; margin-top: 8px; }
     .hint { font-size: 12px; color: var(--muted); }
     .adj-item { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
     .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
+    #logsSection { display: none; }
+    #logsSection.has-logs { display: block; }
     @media (max-width: 640px) {
       body { padding: 8px; }
       .wrap { gap: 12px; }
       .panel { padding: 12px; border-radius: 10px; }
-      .row { gap: 6px; }
+      h2 { margin: 12px 0 6px; }
+      .row { gap: 6px; margin-bottom: 8px; }
+      .pair-row { gap: 6px; margin-bottom: 8px; }
       .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
+      .pair-row > input[type="text"], .pair-row > select { width: 100% !important; min-width: 0; }
       .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
       .row > input.rate-input { flex: 1 1 110px; width: auto !important; }
       .row > button { flex: 1 1 auto; }
+      .role-label-input { width: 125px !important; }
+      .cnt-input { width: 52px !important; }
+      .rate-input { width: 78px !important; }
       .adj-item > input[type="text"] { flex: 1 1 100%; width: 100% !important; }
-      .adj-item > input.rate-input { flex: 1 1 110px; width: auto !important; }
+      .adj-item > input.rate-input { flex: 1 1 100px; width: auto !important; }
       .adj-item > select { flex: 1 1 120px; }
       .big { font-size: 22px; }
-      textarea { min-height: 240px; font-size: 14px; }
+      textarea { min-height: 220px; font-size: 14px; }
     }
   </style>
 </head>
@@ -63,14 +73,20 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       <h2>Header & Terms</h2>
       <div class="row">
         <input id="quoteTitle" type="text" placeholder="Document / Brand heading" style="width:220px;" />
-        <input id="clientName" type="text" placeholder="Client label" style="width:165px;" />
-        <input id="venueName" type="text" placeholder="Location / Venue label" style="width:165px;" />
+      </div>
+      <div class="pair-row">
+        <input id="clientName" type="text" placeholder="Client label" />
+        <input id="venueName" type="text" placeholder="Location / Venue label" />
+      </div>
+      <div class="pair-row">
+        <input id="advLabel" type="text" placeholder="Advance label" />
+        <input id="advPct" type="text" inputmode="decimal" placeholder="Advance %" />
+      </div>
+      <div class="pair-row">
+        <input id="taxLabel" type="text" placeholder="Tax label" />
+        <input id="taxPct" type="text" inputmode="decimal" placeholder="Tax %" />
       </div>
       <div class="row">
-        <input id="advLabel" type="text" placeholder="Advance label" style="width:130px;" />
-        <input id="advPct" class="rate-input" type="text" inputmode="decimal" placeholder="Advance %" style="width:76px;" />
-        <input id="taxLabel" type="text" placeholder="Tax label" style="width:120px;" />
-        <input id="taxPct" class="rate-input" type="text" inputmode="decimal" placeholder="Tax %" style="width:70px;" />
         <button class="ghost" id="exportBtn">Export JSON</button>
         <button class="ghost" id="importBtn">Import JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" />
@@ -80,13 +96,17 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       <div class="row" id="showTabs"></div>
       <div class="row">
         <input id="showTitle" type="text" placeholder="Show / Block label" style="width:190px;" />
-        <input id="showDate" type="text" placeholder="Date / Time label" style="width:155px;" />
-        <input id="showCategory" type="text" placeholder="Category / Format label" style="width:185px;" />
+      </div>
+      <div class="pair-row">
+        <input id="showDate" type="text" placeholder="Date / Time label" />
+        <input id="showCategory" type="text" placeholder="Category / Format label" />
       </div>
 
-      <div class="row">
+      <div class="pair-row">
         <select id="presetSelect"></select>
-        <input id="newPresetName" type="text" placeholder="Custom preset name" style="width:165px;" />
+        <input id="newPresetName" type="text" placeholder="Custom preset name" />
+      </div>
+      <div class="row">
         <button id="savePresetBtn">Save Preset</button>
         <button class="del" id="delPresetBtn">Delete Preset</button>
       </div>
@@ -95,9 +115,11 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       <div id="quickButtons" class="chip-wrap"></div>
       <div class="row">
         <input id="newBtnLabel" type="text" placeholder="Button label" style="width:165px;" />
+      </div>
+      <div class="row">
         <input id="newBtnCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
         <input id="newBtnRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
-        <select id="newBtnRow">
+        <select id="newBtnRow" style="width:92px;">
           <option value="0">Row 1</option>
           <option value="1">Row 2</option>
         </select>
@@ -108,13 +130,15 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Active</th><th>Label</th><th>Count</th><th>Rate Each</th><th>Subtotal</th><th></th></tr>
+            <tr><th>Use</th><th>Label</th><th>Qty</th><th>Rate</th><th>Subtotal</th><th></th></tr>
           </thead>
           <tbody id="roleRows"></tbody>
         </table>
       </div>
       <div class="row" style="margin-top:8px;">
         <input id="newRoleName" type="text" placeholder="Item / Role label" style="width:190px;" />
+      </div>
+      <div class="row">
         <input id="newRoleCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
         <input id="newRoleRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
         <button id="addRoleBtn">+ Add Item</button>
@@ -122,9 +146,11 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 
       <h2>Flat Fees / Expenses</h2>
       <div id="flatList"></div>
+      <div class="pair-row">
+        <input id="newFlatName" type="text" placeholder="Flat fee label" />
+        <input id="newFlatAmt" type="text" inputmode="numeric" placeholder="Amount" />
+      </div>
       <div class="row">
-        <input id="newFlatName" type="text" placeholder="Flat fee label" style="width:170px;" />
-        <input id="newFlatAmt" class="rate-input" type="text" inputmode="numeric" placeholder="Amount" />
         <select id="newFlatScope">
           <option value="quote">Included in Quote</option>
           <option value="internal">Internal Only</option>
@@ -134,9 +160,11 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 
       <h2>Percentage Adjustments</h2>
       <div id="adjList"></div>
+      <div class="pair-row">
+        <input id="newAdjLabel" type="text" placeholder="Adjustment label" />
+        <input id="newAdjPct" type="text" inputmode="decimal" placeholder="%" />
+      </div>
       <div class="row">
-        <input id="newAdjLabel" type="text" placeholder="Adjustment label" style="width:170px;" />
-        <input id="newAdjPct" class="rate-input" type="text" inputmode="decimal" placeholder="%" style="width:68px;" />
         <select id="newAdjDir">
           <option value="add">Add (+)</option>
           <option value="deduct">Deduct (-)</option>
@@ -167,8 +195,10 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 
       <textarea id="quoteOutput"></textarea>
 
-      <h2>Saved Logs</h2>
-      <div id="logList" class="hint"></div>
+      <div id="logsSection">
+        <h2>Saved Logs</h2>
+        <div id="logList" class="hint"></div>
+      </div>
     </div>
   </div>
 
@@ -227,12 +257,13 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
         rowDiv.className = "chip-row";
         quickButtons.forEach((b, idx) => {
           if ((b.row ?? 0) !== rowIdx) return;
-          const wrap = document.createElement("span");
-          wrap.className = "chip-btn";
-          const addSpan = document.createElement("span");
-          addSpan.textContent = `+ ${b.label || "Item"}`;
-          addSpan.style.cursor = "pointer";
-          addSpan.onclick = () => {
+          const pill = document.createElement("span");
+          pill.className = "chip-pill";
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "chip-add";
+          addBtn.textContent = `+ ${b.label || "Item"}`;
+          addBtn.onclick = () => {
             curShow().roles.push({
               id: "role_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
               name: b.label || "",
@@ -243,18 +274,19 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
             buildRoleTable();
             recalc();
           };
-          const delSpan = document.createElement("span");
-          delSpan.className = "chip-x";
-          delSpan.textContent = "×";
-          delSpan.onclick = (ev) => {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "chip-x";
+          delBtn.textContent = "×";
+          delBtn.onclick = (ev) => {
             ev.stopPropagation();
             quickButtons.splice(idx, 1);
             saveLocal();
             buildQuickButtons();
           };
-          wrap.appendChild(addSpan);
-          wrap.appendChild(delSpan);
-          rowDiv.appendChild(wrap);
+          pill.appendChild(addBtn);
+          pill.appendChild(delBtn);
+          rowDiv.appendChild(pill);
         });
         if (rowDiv.childNodes.length) box.appendChild(rowDiv);
       });
@@ -265,12 +297,14 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
       box.innerHTML = "";
       shows.forEach((s, idx) => {
         const b = document.createElement("button");
+        b.type = "button";
         b.className = "tab" + (idx === activeShowIdx ? " active" : "");
         b.textContent = s.title || `#${idx + 1}`;
         b.onclick = () => { activeShowIdx = idx; loadShowUI(); };
         box.appendChild(b);
       });
       const addBtn = document.createElement("button");
+      addBtn.type = "button";
       addBtn.className = "tab";
       addBtn.textContent = "+ Add Block";
       addBtn.onclick = () => {
@@ -282,6 +316,7 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
 
       if (shows.length > 1) {
         const delBtn = document.createElement("button");
+        delBtn.type = "button";
         delBtn.className = "del";
         delBtn.textContent = "Remove";
         delBtn.onclick = () => {
@@ -318,11 +353,11 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><input type="checkbox" ${r.active ? "checked" : ""} data-idx="${idx}" data-field="active" /></td>
-          <td><input type="text" value="${r.name}" data-idx="${idx}" data-field="name" style="width:170px;" /></td>
+          <td><input type="text" class="role-label-input" value="${r.name}" data-idx="${idx}" data-field="name" style="width:160px;" /></td>
           <td><input type="text" inputmode="numeric" class="cnt-input" value="${r.count}" data-idx="${idx}" data-field="count" /></td>
           <td><input type="text" inputmode="numeric" class="rate-input" value="${r.rate}" data-idx="${idx}" data-field="rate" /></td>
           <td><strong class="subcell" data-subidx="${idx}">0</strong></td>
-          <td><button class="del" data-idx="${idx}" data-action="delRole">✕</button></td>
+          <td><button type="button" class="del" data-idx="${idx}" data-action="delRole">✕</button></td>
         `;
         tbody.appendChild(tr);
       });
@@ -342,7 +377,7 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
             <option value="quote" ${f.scope === "quote" ? "selected" : ""}>Included in Quote</option>
             <option value="internal" ${f.scope === "internal" ? "selected" : ""}>Internal Only</option>
           </select>
-          <button class="del" data-fidx="${idx}" data-action="delFlat">✕</button>
+          <button type="button" class="del" data-fidx="${idx}" data-action="delFlat">✕</button>
         `;
         box.appendChild(div);
       });
@@ -363,15 +398,21 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
             <option value="deduct" ${a.dir === "deduct" ? "selected" : ""}>Deduct (-)</option>
           </select>
           <span class="hint" data-adelta="${idx}"></span>
-          <button class="del" data-aidx="${idx}" data-action="delAdj">✕</button>
+          <button type="button" class="del" data-aidx="${idx}" data-action="delAdj">✕</button>
         `;
         box.appendChild(div);
       });
     }
 
     function renderLogs() {
+      const sec = document.getElementById("logsSection");
       const box = document.getElementById("logList");
-      if (!savedLogs.length) { box.innerHTML = ""; return; }
+      if (!savedLogs.length) {
+        sec.classList.remove("has-logs");
+        box.innerHTML = "";
+        return;
+      }
+      sec.classList.add("has-logs");
       box.innerHTML = "";
       savedLogs.forEach((entry, idx) => {
         const div = document.createElement("div");
@@ -379,8 +420,8 @@ mkdir -p ~/quote-app && cat <<'EOF' > ~/quote-app/index.html
         div.innerHTML = `
           <div><strong>${entry.client || entry.title || `#${idx + 1}`}</strong> · <span style="color:var(--accent)">${entry.totalFmt}</span><br><span class="hint">${entry.savedAt}</span></div>
           <div style="display:flex;gap:5px;">
-            <button data-lidx="${idx}" data-laction="load">Load</button>
-            <button class="del" data-lidx="${idx}" data-laction="del">✕</button>
+            <button type="button" data-lidx="${idx}" data-laction="load">Load</button>
+            <button type="button" class="del" data-lidx="${idx}" data-laction="del">✕</button>
           </div>
         `;
         box.appendChild(div);
