@@ -21,15 +21,33 @@
     .pad-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 3px; background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 8px; min-height: 78px; text-align: center;
+      border-radius: 12px; padding: 13px 8px; min-height: 76px; text-align: center;
       transition: border-color 0.15s, background 0.15s;
     }
     .pad-btn:hover { border-color: var(--accent); }
     .pad-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); }
     .pad-amt { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-    .pad-stage { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .pad-tier { font-size: 10px; color: var(--muted); opacity: 0.9; }
-    .pad-btn.active .pad-stage, .pad-btn.active .pad-tier { color: #111317; }
+    .pad-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .pad-btn.active .pad-sub { color: #111317; }
+
+    /* Lineup Choices for Selected Budget Key */
+    .choices-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .choices-hdr { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .choices-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .choice-list { display: flex; flex-direction: column; gap: 7px; }
+    .choice-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; text-align: left; min-height: 48px;
+    }
+    .choice-card:hover { border-color: var(--accent); }
+    .choice-card.active { border-color: var(--accent); background: #262219; }
+    .choice-main { font-size: 13px; font-weight: 700; }
+    .choice-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .choice-price { font-size: 14px; font-weight: 800; color: var(--accent); white-space: nowrap; }
 
     .customize-toggle {
       width: 100%; background: var(--card); color: var(--muted); border: 1px solid var(--border);
@@ -86,10 +104,9 @@
       .wrap { gap: 12px; }
       .panel { padding: 12px; border-radius: 12px; }
       .pad-grid { gap: 7px; }
-      .pad-btn { padding: 12px 6px; min-height: 74px; border-radius: 10px; }
+      .pad-btn { padding: 12px 6px; min-height: 72px; border-radius: 10px; }
       .pad-amt { font-size: 16px; }
-      .pad-stage { font-size: 11px; }
-      .pad-tier { font-size: 10px; }
+      .pad-sub { font-size: 10px; }
       .row { gap: 6px; margin-bottom: 8px; }
       .pair-row { gap: 6px; margin-bottom: 8px; }
       .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
@@ -111,15 +128,23 @@
 <body>
   <div class="wrap">
     <div class="panel">
-      <h2>Select Budget Tier</h2>
+      <h2>1. Tap Budget Key</h2>
       <div class="pad-grid" id="budgetPadGrid"></div>
+
+      <div class="choices-box">
+        <div class="choices-hdr">
+          <span class="choices-title" id="choicesTitle">Lineup Choices</span>
+          <span class="hint" id="choicesCount"></span>
+        </div>
+        <div class="choice-list" id="budgetChoiceList"></div>
+      </div>
 
       <div class="pair-row">
         <input id="clientName" type="text" placeholder="Client name" />
         <input id="venueName" type="text" placeholder="City / Venue" />
       </div>
 
-      <button type="button" class="customize-toggle" id="toggleAdvBtn">Customize Lineup, Fees, Taxes & Shows ▾</button>
+      <button type="button" class="customize-toggle" id="toggleAdvBtn">Customize Roles, Fees, Taxes & Shows ▾</button>
 
       <div id="advancedSections">
         <h2>Custom Band & Tier Mix</h2>
@@ -271,7 +296,7 @@
 
     <div class="panel">
       <div class="total-box">
-        <div class="hint" id="stageSummary">Select a tier from the pad</div>
+        <div class="hint" id="stageSummary">Tap a budget key to see choices</div>
         <div class="big" id="grandTotal">₹0</div>
         <div class="hint" id="liveBudgetGap"></div>
         <div class="hint" id="taxAdvSummary"></div>
@@ -324,16 +349,117 @@
       high: { key: "high", label: "High", rate: 25000 }
     };
 
-    const BUDGET_PAD = [
-      { id: "30k",  label: "30K",  target: 30000,  size: 2, sKey: "low",    mKey: "low" },
-      { id: "60k",  label: "60K",  target: 60000,  size: 3, sKey: "medium", mKey: "low" },
-      { id: "90k",  label: "90K",  target: 90000,  size: 4, sKey: "medium", mKey: "medium" },
-      { id: "120k", label: "120K", target: 120000, size: 5, sKey: "medium", mKey: "medium" },
-      { id: "150k", label: "150K", target: 150000, size: 5, sKey: "high",   mKey: "medium" },
-      { id: "200k", label: "200K", target: 200000, size: 7, sKey: "high",   mKey: "medium" },
-      { id: "250k", label: "250K", target: 250000, size: 7, sKey: "high",   mKey: "high" },
-      { id: "300k", label: "300K", target: 300000, size: 9, sKey: "high",   mKey: "high" },
-      { id: "350k", label: "350K", target: 350000, size: 10, sKey: "high",  mKey: "high" }
+    const BUDGET_KEYS = [
+      {
+        id: "30k",
+        label: "30K",
+        sub: "2 Artists",
+        target: 30000,
+        isPlus: false,
+        options: [
+          { title: "2 Performers · Singer Low + Band Low", size: 2, sKey: "low", mKey: "low" }
+        ]
+      },
+      {
+        id: "60k",
+        label: "60K",
+        sub: "2–4 Artists",
+        target: 60000,
+        isPlus: false,
+        options: [
+          { title: "3 Performers · Singer Mid + Band Low", size: 3, sKey: "medium", mKey: "low" },
+          { title: "4 Performers · Singer Mid + Band Low", size: 4, sKey: "medium", mKey: "low" },
+          { title: "2 Performers · Singer Mid + Band Low", size: 2, sKey: "medium", mKey: "low" },
+          { title: "4 Performers · Singer Low + Band Mid", size: 4, sKey: "low", mKey: "medium" }
+        ]
+      },
+      {
+        id: "90k",
+        label: "90K",
+        sub: "3–5 Artists",
+        target: 90000,
+        isPlus: false,
+        options: [
+          { title: "4 Performers · Singer Mid + Band Mid", size: 4, sKey: "medium", mKey: "medium" },
+          { title: "3 Performers · Singer Mid + Band Mid", size: 3, sKey: "medium", mKey: "medium" },
+          { title: "5 Performers · Singer Mid + Band Low", size: 5, sKey: "medium", mKey: "low" }
+        ]
+      },
+      {
+        id: "120k",
+        label: "120K",
+        sub: "5–6 Artists",
+        target: 120000,
+        isPlus: false,
+        options: [
+          { title: "5 Performers · Singer Mid + Band Mid", size: 5, sKey: "medium", mKey: "medium" },
+          { title: "6 Performers · Singer Mid + Band Mid", size: 6, sKey: "medium", mKey: "medium" },
+          { title: "4 Performers · Singer High + Band Low", size: 4, sKey: "high", mKey: "low" }
+        ]
+      },
+      {
+        id: "150k",
+        label: "150K",
+        sub: "5–7 Artists",
+        target: 150000,
+        isPlus: false,
+        options: [
+          { title: "5 Performers · Singer High + Band Mid", size: 5, sKey: "high", mKey: "medium" },
+          { title: "7 Performers · Singer Mid + Band Mid", size: 7, sKey: "medium", mKey: "medium" },
+          { title: "4 Performers · Singer High + Band Mid", size: 4, sKey: "high", mKey: "medium" }
+        ]
+      },
+      {
+        id: "200k",
+        label: "200K",
+        sub: "6–8 Artists",
+        target: 200000,
+        isPlus: false,
+        options: [
+          { title: "7 Performers · Singer High + Band Mid", size: 7, sKey: "high", mKey: "medium" },
+          { title: "6 Performers · Singer High + Band Mid", size: 6, sKey: "high", mKey: "medium" },
+          { title: "8 Performers · Singer High + Band Mid", size: 8, sKey: "high", mKey: "medium" },
+          { title: "6 Performers · Singer High + Band High", size: 6, sKey: "high", mKey: "high" }
+        ]
+      },
+      {
+        id: "250k",
+        label: "250K",
+        sub: "7–9 Artists",
+        target: 250000,
+        isPlus: false,
+        options: [
+          { title: "7 Performers · Singer High + Band High", size: 7, sKey: "high", mKey: "high" },
+          { title: "9 Performers · Singer High + Band Mid", size: 9, sKey: "high", mKey: "medium" },
+          { title: "6 Performers · Singer High + Band High", size: 6, sKey: "high", mKey: "high" }
+        ]
+      },
+      {
+        id: "300k",
+        label: "300K",
+        sub: "8–9 Artists",
+        target: 300000,
+        isPlus: false,
+        options: [
+          { title: "9 Performers · Singer High + Band High", size: 9, sKey: "high", mKey: "high" },
+          { title: "8 Performers · Singer High + Band High", size: 8, sKey: "high", mKey: "high" },
+          { title: "10 Performers · Singer High + Band Mid", size: 10, sKey: "high", mKey: "medium" }
+        ]
+      },
+      {
+        id: "350k",
+        label: "350K+",
+        sub: "7–10 Artists",
+        target: 350000,
+        isPlus: true,
+        options: [
+          { title: "10 Performers · Singer High + Band High", size: 10, sKey: "high", mKey: "high" },
+          { title: "9 Performers · Singer High + Band High", size: 9, sKey: "high", mKey: "high" },
+          { title: "8 Performers · Singer High + Band High + Extra Add-ons", size: 8, sKey: "high", mKey: "high" },
+          { title: "7 Performers · Singer High + Band High + Premium Add-ons", size: 7, sKey: "high", mKey: "high" },
+          { title: "10 Performers · Singer High + Band Mid + Production", size: 10, sKey: "high", mKey: "medium" }
+        ]
+      }
     ];
 
     const DEFAULT_QUICK_BUTTONS = [
@@ -349,11 +475,13 @@
       { label: "Violin", count: "1", rate: "6000", row: 0 }
     ];
 
-    let activePadId = null;
-    let activeTargetBudget = 0;
-    let selectedBandSize = 4;
-    let selectedSingerTier = SINGER_TIERS.medium;
-    let selectedMusicianTier = MUSICIAN_TIERS.medium;
+    let activeKeyId = BUDGET_KEYS[0].id;
+    let activeChoiceIdx = 0;
+    let activeTargetBudget = BUDGET_KEYS[0].target;
+    let activeIsPlus = false;
+    let selectedBandSize = 2;
+    let selectedSingerTier = SINGER_TIERS.low;
+    let selectedMusicianTier = MUSICIAN_TIERS.low;
 
     let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
     let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
@@ -388,12 +516,10 @@
       return sTier.rate + Math.max(0, size - 1) * mTier.rate;
     }
 
-    function applyLineup(size, sTier, mTier, padItem = null) {
+    function applyOptionToShow(size, sTier, mTier, labelText) {
       selectedBandSize = size;
       selectedSingerTier = sTier;
       selectedMusicianTier = mTier;
-      activePadId = padItem ? padItem.id : null;
-      activeTargetBudget = padItem ? padItem.target : 0;
 
       curShow().roles = BAND_ROLES.slice(0, size).map((name, i) => ({
         id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
@@ -403,31 +529,75 @@
         active: true
       }));
 
-      curShow().category = `${size} Performers on Stage · Singer ${sTier.label} + Band ${mTier.label}`;
+      curShow().category = labelText || `${size} Performers on Stage · Singer ${sTier.label} + Band ${mTier.label}`;
       document.getElementById("showCategory").value = curShow().category;
 
-      buildBudgetPad();
       buildMenuControls();
       buildRoleTable();
       recalc();
     }
 
+    function buildChoiceList() {
+      const keyObj = BUDGET_KEYS.find((k) => k.id === activeKeyId) || BUDGET_KEYS[0];
+      activeTargetBudget = keyObj.target;
+      activeIsPlus = Boolean(keyObj.isPlus);
+
+      document.getElementById("choicesTitle").textContent = activeIsPlus
+        ? `₹${keyObj.label} Choices`
+        : `₹${keyObj.label} Budget Choices`;
+      document.getElementById("choicesCount").textContent = `${keyObj.options.length} ${keyObj.options.length === 1 ? "option" : "options"}`;
+
+      const listEl = document.getElementById("budgetChoiceList");
+      listEl.innerHTML = "";
+
+      keyObj.options.forEach((opt, idx) => {
+        const sTier = SINGER_TIERS[opt.sKey];
+        const mTier = MUSICIAN_TIERS[opt.mKey];
+        const cost = calcMixCost(opt.size, sTier, mTier);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card" + (idx === activeChoiceIdx ? " active" : "");
+        btn.innerHTML = `
+          <div>
+            <div class="choice-main">${opt.size} Performers on Stage</div>
+            <div class="choice-meta">Singer ${sTier.label} (${fmt(sTier.rate)}) + ${opt.size - 1} Band ${mTier.label} (${fmt(mTier.rate)} each)</div>
+          </div>
+          <div class="choice-price">${fmt(cost)}</div>
+        `;
+        btn.onclick = () => {
+          activeChoiceIdx = idx;
+          buildChoiceList();
+          applyOptionToShow(opt.size, sTier, mTier, opt.title);
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    function selectBudgetKey(keyId, autoApplyFirst = true) {
+      const keyObj = BUDGET_KEYS.find((k) => k.id === keyId) || BUDGET_KEYS[0];
+      activeKeyId = keyObj.id;
+      activeChoiceIdx = 0;
+      buildBudgetPad();
+      buildChoiceList();
+
+      if (autoApplyFirst && keyObj.options.length) {
+        const first = keyObj.options[0];
+        applyOptionToShow(first.size, SINGER_TIERS[first.sKey], MUSICIAN_TIERS[first.mKey], first.title);
+      }
+    }
+
     function buildBudgetPad() {
       const grid = document.getElementById("budgetPadGrid");
       grid.innerHTML = "";
-      BUDGET_PAD.forEach((item) => {
-        const sTier = SINGER_TIERS[item.sKey];
-        const mTier = MUSICIAN_TIERS[item.mKey];
-        const baseCost = calcMixCost(item.size, sTier, mTier);
+      BUDGET_KEYS.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pad-btn" + (activePadId === item.id ? " active" : "");
+        btn.className = "pad-btn" + (activeKeyId === item.id ? " active" : "");
         btn.innerHTML = `
           <span class="pad-amt">₹${item.label}</span>
-          <span class="pad-stage">${item.size} Performers</span>
-          <span class="pad-tier">Base ${fmt(baseCost)}</span>
+          <span class="pad-sub">${item.sub}</span>
         `;
-        btn.onclick = () => applyLineup(item.size, sTier, mTier, item);
+        btn.onclick = () => selectBudgetKey(item.id, true);
         grid.appendChild(btn);
       });
     }
@@ -481,11 +651,13 @@
       const open = box.classList.toggle("open");
       document.getElementById("toggleAdvBtn").textContent = open
         ? "Hide Customization ▴"
-        : "Customize Lineup, Fees, Taxes & Shows ▾";
+        : "Customize Roles, Fees, Taxes & Shows ▾";
     });
 
     document.getElementById("applyMenuBtn").addEventListener("click", () => {
-      applyLineup(selectedBandSize, selectedSingerTier, selectedMusicianTier, null);
+      activeChoiceIdx = -1;
+      buildChoiceList();
+      applyOptionToShow(selectedBandSize, selectedSingerTier, selectedMusicianTier, null);
     });
 
     function buildQuickButtons() {
@@ -751,15 +923,22 @@
 
       document.getElementById("stageSummary").textContent = activePerformers > 0
         ? `${activePerformers} Performers on Stage · Base ${fmt(allBase)}${allQuoteFlat > 0 ? " + Fees " + fmt(allQuoteFlat) : ""}`
-        : "Select a tier from the pad";
+        : "Tap a budget key to see choices";
       document.getElementById("grandTotal").textContent = fmt(finalTotal);
 
       const gapEl = document.getElementById("liveBudgetGap");
       if (activeTargetBudget > 0 && finalTotal > 0) {
-        const diff = activeTargetBudget - finalTotal;
-        gapEl.innerHTML = diff >= 0
-          ? `Tier ${fmt(activeTargetBudget)}: <span class="gap-ok">${fmt(diff)} headroom left</span>`
-          : `Tier ${fmt(activeTargetBudget)}: <span class="gap-over">${fmt(Math.abs(diff))} over tier</span>`;
+        if (activeIsPlus) {
+          const above = finalTotal - activeTargetBudget;
+          gapEl.innerHTML = above >= 0
+            ? `350K+ Tier: <span class="gap-ok">${fmt(above)} above ₹3,50,000 floor</span>`
+            : `350K+ Tier: <span class="gap-over">${fmt(Math.abs(above))} below ₹3,50,000 floor</span>`;
+        } else {
+          const diff = activeTargetBudget - finalTotal;
+          gapEl.innerHTML = diff >= 0
+            ? `Budget ${fmt(activeTargetBudget)}: <span class="gap-ok">${fmt(diff)} headroom left</span>`
+            : `Budget ${fmt(activeTargetBudget)}: <span class="gap-over">${fmt(Math.abs(diff))} over budget</span>`;
+        }
       } else {
         gapEl.innerHTML = "";
       }
@@ -1046,12 +1225,13 @@
     });
 
     buildBudgetPad();
+    buildChoiceList();
     buildMenuControls();
     buildQuickButtons();
     buildAdjList();
     renderLogs();
     loadShowUI();
+    selectBudgetKey(BUDGET_KEYS[0].id, true);
   </script>
 </body>
 </html>
-
