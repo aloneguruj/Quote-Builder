@@ -15,16 +15,6 @@
     h2:first-child { margin-top: 0; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .menu-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
-    .menu-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
-    .menu-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .menu-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; min-height: 36px; }
-    .menu-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); font-weight: 700; }
-    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .tier-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; text-align: left; min-height: 48px; }
-    .tier-btn span.sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .tier-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); }
-    .tier-btn.active span.sub { color: #111317; }
     select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 100%; }
     button { cursor: pointer; font-weight: 600; min-height: 38px; }
     button.primary { background: var(--accent); color: #111317; border: none; }
@@ -60,7 +50,6 @@
       h2 { margin: 12px 0 6px; }
       .row { gap: 6px; margin-bottom: 8px; }
       .pair-row { gap: 6px; margin-bottom: 8px; }
-      .tier-grid { grid-template-columns: 1fr; gap: 6px; }
       .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
       .pair-row > input[type="text"], .pair-row > select { width: 100% !important; min-width: 0; }
       .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
@@ -80,33 +69,6 @@
 <body>
   <div class="wrap">
     <div class="panel">
-      <h2>Quick Menu Builder</h2>
-      <div class="menu-box">
-        <div class="menu-label">1. Band Size</div>
-        <div class="menu-grid" id="bandSizeGrid"></div>
-
-        <div class="menu-label">2. Artist Payment Range (Per Artist)</div>
-        <div class="tier-grid" id="tierGrid">
-          <button type="button" class="tier-btn" data-tier="low" data-rate="6000">
-            <span>Low</span>
-            <span class="sub">₹6,000 / artist</span>
-          </button>
-          <button type="button" class="tier-btn" data-tier="medium" data-rate="15000">
-            <span>Medium</span>
-            <span class="sub">₹15,000 / artist</span>
-          </button>
-          <button type="button" class="tier-btn" data-tier="high" data-rate="25000">
-            <span>High</span>
-            <span class="sub">₹25,000 / artist</span>
-          </button>
-        </div>
-
-        <div class="row" style="margin-bottom:0;">
-          <button type="button" class="primary" id="applyMenuBtn">Apply to Active Block</button>
-          <span class="hint" id="menuPreview">Select band size & payment range</span>
-        </div>
-      </div>
-
       <h2>Header & Terms</h2>
       <div class="row">
         <input id="quoteTitle" type="text" placeholder="Document / Brand heading" style="width:220px;" />
@@ -218,7 +180,7 @@
     <div class="panel">
       <div class="total-box">
         <div class="hint">Blocks: <strong id="showCount">1</strong> · Items Base: <strong id="baseTotal">0</strong> · Quote Flat Fees: <strong id="flatTotal">0</strong></div>
-        <div class="big" id="grandTotal">₹0</div>
+        <div class="big" id="grandTotal">0</div>
         <div class="hint" id="taxAdvSummary"></div>
         <div class="hint" id="adjSummary" style="margin-top:3px;"></div>
       </div>
@@ -240,7 +202,7 @@
   </div>
 
   <script>
-    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const fmt = (n) => Math.round(n).toLocaleString("en-IN");
     const parseNum = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.-]/g, "")); return Number.isFinite(n) ? n : 0; };
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -256,22 +218,6 @@
       { label: "Sarangi", count: "1", rate: "0", row: 0 },
       { label: "Violin", count: "1", rate: "0", row: 0 }
     ];
-
-    const BAND_ROLES = [
-      "Lead Vocal",
-      "Backing Vocal",
-      "Keyboard",
-      "Rhythm Guitar",
-      "Lead Guitar",
-      "Bass Guitar",
-      "Tabla",
-      "Drums",
-      "Sarangi",
-      "Violin"
-    ];
-
-    let selectedBandSize = 2;
-    let selectedTier = { key: "low", label: "Low", rate: 6000 };
 
     let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
     let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
@@ -301,60 +247,6 @@
     }
 
     function curShow() { return shows[activeShowIdx]; }
-
-    function updateMenuPreview() {
-      const preview = document.getElementById("menuPreview");
-      const total = selectedBandSize * selectedTier.rate;
-      preview.textContent = `${selectedBandSize} Piece × ${fmt(selectedTier.rate)} (${selectedTier.label}) = ${fmt(total)}`;
-    }
-
-    function buildMenuControls() {
-      const grid = document.getElementById("bandSizeGrid");
-      grid.innerHTML = "";
-      for (let size = 2; size <= BAND_ROLES.length; size++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "menu-btn" + (size === selectedBandSize ? " active" : "");
-        btn.textContent = `${size} Piece`;
-        btn.onclick = () => {
-          selectedBandSize = size;
-          buildMenuControls();
-          updateMenuPreview();
-        };
-        grid.appendChild(btn);
-      }
-
-      document.querySelectorAll("#tierGrid .tier-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tier === selectedTier.key);
-        btn.onclick = () => {
-          const key = btn.dataset.tier;
-          const rate = Number(btn.dataset.rate);
-          const label = key === "low" ? "Low" : key === "medium" ? "Medium" : "High";
-          selectedTier = { key, label, rate };
-          buildMenuControls();
-          updateMenuPreview();
-        };
-      });
-
-      updateMenuPreview();
-    }
-
-    document.getElementById("applyMenuBtn").addEventListener("click", () => {
-      const chosenRoles = BAND_ROLES.slice(0, selectedBandSize).map((name, i) => ({
-        id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
-        name,
-        count: "1",
-        rate: String(selectedTier.rate),
-        active: true
-      }));
-      curShow().roles = chosenRoles;
-      if (!curShow().category) {
-        curShow().category = `${selectedBandSize} Piece · ${selectedTier.label} (${fmt(selectedTier.rate)})`;
-        document.getElementById("showCategory").value = curShow().category;
-      }
-      buildRoleTable();
-      recalc();
-    });
 
     function buildQuickButtons() {
       const box = document.getElementById("quickButtons");
@@ -463,7 +355,7 @@
           <td><input type="text" class="role-label-input" value="${r.name}" data-idx="${idx}" data-field="name" style="width:160px;" /></td>
           <td><input type="text" inputmode="numeric" class="cnt-input" value="${r.count}" data-idx="${idx}" data-field="count" /></td>
           <td><input type="text" inputmode="numeric" class="rate-input" value="${r.rate}" data-idx="${idx}" data-field="rate" /></td>
-          <td><strong class="subcell" data-subidx="${idx}">₹0</strong></td>
+          <td><strong class="subcell" data-subidx="${idx}">0</strong></td>
           <td><button type="button" class="del" data-idx="${idx}" data-action="delRole">✕</button></td>
         `;
         tbody.appendChild(tr);
@@ -902,7 +794,6 @@
       );
     });
 
-    buildMenuControls();
     buildQuickButtons();
     buildAdjList();
     renderLogs();
@@ -910,4 +801,3 @@
   </script>
 </body>
 </html>
-
