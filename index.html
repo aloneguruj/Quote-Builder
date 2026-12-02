@@ -30,7 +30,7 @@
     .pad-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
     .pad-btn.active .pad-sub { color: #111317; }
 
-    /* Lineup Choices for Selected Budget Key */
+    /* Equal-Cost Lineup Choices for Selected Budget Key */
     .choices-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; margin-bottom: 12px;
@@ -152,7 +152,7 @@
           <div class="menu-label">1. Performers on Stage</div>
           <div class="menu-grid" id="bandSizeGrid"></div>
 
-          <div class="menu-label">2. Lead Singer Tier (Mandatory)</div>
+          <div class="menu-label">2. Lead Singer Rate (Always Higher Than Musicians)</div>
           <div class="tier-grid" id="singerTierGrid">
             <button type="button" class="tier-btn" data-tier="low" data-rate="20000">
               <span>Low</span>
@@ -168,7 +168,7 @@
             </button>
           </div>
 
-          <div class="menu-label">3. Accompanying Musicians Tier (Each)</div>
+          <div class="menu-label">3. Accompanying Musicians Rate (Each)</div>
           <div class="tier-grid" id="musicianTierGrid">
             <button type="button" class="tier-btn" data-tier="low" data-rate="6000">
               <span>Low</span>
@@ -349,115 +349,122 @@
       high: { key: "high", label: "High", rate: 25000 }
     };
 
+    // Every sub-option within a budget key has the exact same base total,
+    // and singerRate is always strictly greater than musicianRate.
     const BUDGET_KEYS = [
       {
         id: "30k",
         label: "30K",
-        sub: "2 Artists",
+        sub: "2 Artists · ₹26k",
+        baseTotal: 26000,
         target: 30000,
         isPlus: false,
         options: [
-          { title: "2 Performers · Singer Low + Band Low", size: 2, sKey: "low", mKey: "low" }
+          { title: "2 Performers · Singer ₹20,000 + 1 Artist ₹6,000", size: 2, singerRate: 20000, artistRate: 6000, sKey: "low", mKey: "low" }
         ]
       },
       {
         id: "60k",
         label: "60K",
-        sub: "2–4 Artists",
+        sub: "3–4 Artists · ₹60k",
+        baseTotal: 60000,
         target: 60000,
         isPlus: false,
         options: [
-          { title: "3 Performers · Singer Mid + Band Low", size: 3, sKey: "medium", mKey: "low" },
-          { title: "4 Performers · Singer Mid + Band Low", size: 4, sKey: "medium", mKey: "low" },
-          { title: "2 Performers · Singer Mid + Band Low", size: 2, sKey: "medium", mKey: "low" },
-          { title: "4 Performers · Singer Low + Band Mid", size: 4, sKey: "low", mKey: "medium" }
+          { title: "3 Performers · Singer ₹36,000 + 2 Artists ₹12,000", size: 3, singerRate: 36000, artistRate: 12000, sKey: "medium", mKey: "low" },
+          { title: "4 Performers · Singer ₹30,000 + 3 Artists ₹10,000", size: 4, singerRate: 30000, artistRate: 10000, sKey: "low", mKey: "medium" }
         ]
       },
       {
         id: "90k",
         label: "90K",
-        sub: "3–5 Artists",
+        sub: "3–5 Artists · ₹90k",
+        baseTotal: 90000,
         target: 90000,
         isPlus: false,
         options: [
-          { title: "4 Performers · Singer Mid + Band Mid", size: 4, sKey: "medium", mKey: "medium" },
-          { title: "3 Performers · Singer Mid + Band Mid", size: 3, sKey: "medium", mKey: "medium" },
-          { title: "5 Performers · Singer Mid + Band Low", size: 5, sKey: "medium", mKey: "low" }
+          { title: "3 Performers · Singer ₹54,000 + 2 Artists ₹18,000", size: 3, singerRate: 54000, artistRate: 18000, sKey: "medium", mKey: "medium" },
+          { title: "4 Performers · Singer ₹45,000 + 3 Artists ₹15,000", size: 4, singerRate: 45000, artistRate: 15000, sKey: "medium", mKey: "medium" },
+          { title: "5 Performers · Singer ₹42,000 + 4 Artists ₹12,000", size: 5, singerRate: 42000, artistRate: 12000, sKey: "medium", mKey: "low" }
         ]
       },
       {
         id: "120k",
         label: "120K",
-        sub: "5–6 Artists",
+        sub: "4–6 Artists · ₹1,20,000",
+        baseTotal: 120000,
         target: 120000,
         isPlus: false,
         options: [
-          { title: "5 Performers · Singer Mid + Band Mid", size: 5, sKey: "medium", mKey: "medium" },
-          { title: "6 Performers · Singer Mid + Band Mid", size: 6, sKey: "medium", mKey: "medium" },
-          { title: "4 Performers · Singer High + Band Low", size: 4, sKey: "high", mKey: "low" }
+          { title: "4 Performers · Singer ₹60,000 + 3 Artists ₹20,000", size: 4, singerRate: 60000, artistRate: 20000, sKey: "medium", mKey: "medium" },
+          { title: "5 Performers · Singer ₹56,000 + 4 Artists ₹16,000", size: 5, singerRate: 56000, artistRate: 16000, sKey: "medium", mKey: "medium" },
+          { title: "6 Performers · Singer ₹50,000 + 5 Artists ₹14,000", size: 6, singerRate: 50000, artistRate: 14000, sKey: "medium", mKey: "low" }
         ]
       },
       {
         id: "150k",
         label: "150K",
-        sub: "5–7 Artists",
+        sub: "5–7 Artists · ₹1,50,000",
+        baseTotal: 150000,
         target: 150000,
         isPlus: false,
         options: [
-          { title: "5 Performers · Singer High + Band Mid", size: 5, sKey: "high", mKey: "medium" },
-          { title: "7 Performers · Singer Mid + Band Mid", size: 7, sKey: "medium", mKey: "medium" },
-          { title: "4 Performers · Singer High + Band Mid", size: 4, sKey: "high", mKey: "medium" }
+          { title: "5 Performers · Singer ₹70,000 + 4 Artists ₹20,000", size: 5, singerRate: 70000, artistRate: 20000, sKey: "high", mKey: "medium" },
+          { title: "6 Performers · Singer ₹65,000 + 5 Artists ₹17,000", size: 6, singerRate: 65000, artistRate: 17000, sKey: "medium", mKey: "medium" },
+          { title: "7 Performers · Singer ₹60,000 + 6 Artists ₹15,000", size: 7, singerRate: 60000, artistRate: 15000, sKey: "medium", mKey: "medium" }
         ]
       },
       {
         id: "200k",
         label: "200K",
-        sub: "6–8 Artists",
+        sub: "6–8 Artists · ₹2,00,000",
+        baseTotal: 200000,
         target: 200000,
         isPlus: false,
         options: [
-          { title: "7 Performers · Singer High + Band Mid", size: 7, sKey: "high", mKey: "medium" },
-          { title: "6 Performers · Singer High + Band Mid", size: 6, sKey: "high", mKey: "medium" },
-          { title: "8 Performers · Singer High + Band Mid", size: 8, sKey: "high", mKey: "medium" },
-          { title: "6 Performers · Singer High + Band High", size: 6, sKey: "high", mKey: "high" }
+          { title: "6 Performers · Singer ₹80,000 + 5 Artists ₹24,000", size: 6, singerRate: 80000, artistRate: 24000, sKey: "high", mKey: "high" },
+          { title: "7 Performers · Singer ₹80,000 + 6 Artists ₹20,000", size: 7, singerRate: 80000, artistRate: 20000, sKey: "high", mKey: "medium" },
+          { title: "8 Performers · Singer ₹74,000 + 7 Artists ₹18,000", size: 8, singerRate: 74000, artistRate: 18000, sKey: "high", mKey: "medium" }
         ]
       },
       {
         id: "250k",
         label: "250K",
-        sub: "7–9 Artists",
+        sub: "7–9 Artists · ₹2,50,000",
+        baseTotal: 250000,
         target: 250000,
         isPlus: false,
         options: [
-          { title: "7 Performers · Singer High + Band High", size: 7, sKey: "high", mKey: "high" },
-          { title: "9 Performers · Singer High + Band Mid", size: 9, sKey: "high", mKey: "medium" },
-          { title: "6 Performers · Singer High + Band High", size: 6, sKey: "high", mKey: "high" }
+          { title: "7 Performers · Singer ₹1,00,000 + 6 Artists ₹25,000", size: 7, singerRate: 100000, artistRate: 25000, sKey: "high", mKey: "high" },
+          { title: "8 Performers · Singer ₹96,000 + 7 Artists ₹22,000", size: 8, singerRate: 96000, artistRate: 22000, sKey: "high", mKey: "high" },
+          { title: "9 Performers · Singer ₹90,000 + 8 Artists ₹20,000", size: 9, singerRate: 90000, artistRate: 20000, sKey: "high", mKey: "medium" }
         ]
       },
       {
         id: "300k",
         label: "300K",
-        sub: "8–9 Artists",
+        sub: "8–10 Artists · ₹3,00,000",
+        baseTotal: 300000,
         target: 300000,
         isPlus: false,
         options: [
-          { title: "9 Performers · Singer High + Band High", size: 9, sKey: "high", mKey: "high" },
-          { title: "8 Performers · Singer High + Band High", size: 8, sKey: "high", mKey: "high" },
-          { title: "10 Performers · Singer High + Band Mid", size: 10, sKey: "high", mKey: "medium" }
+          { title: "8 Performers · Singer ₹1,04,000 + 7 Artists ₹28,000", size: 8, singerRate: 104000, artistRate: 28000, sKey: "high", mKey: "high" },
+          { title: "9 Performers · Singer ₹1,00,000 + 8 Artists ₹25,000", size: 9, singerRate: 100000, artistRate: 25000, sKey: "high", mKey: "high" },
+          { title: "10 Performers · Singer ₹1,02,000 + 9 Artists ₹22,000", size: 10, singerRate: 102000, artistRate: 22000, sKey: "high", mKey: "high" }
         ]
       },
       {
         id: "350k",
         label: "350K+",
-        sub: "7–10 Artists",
+        sub: "7–10 Artists · ₹3,50,000",
+        baseTotal: 350000,
         target: 350000,
         isPlus: true,
         options: [
-          { title: "10 Performers · Singer High + Band High", size: 10, sKey: "high", mKey: "high" },
-          { title: "9 Performers · Singer High + Band High", size: 9, sKey: "high", mKey: "high" },
-          { title: "8 Performers · Singer High + Band High + Extra Add-ons", size: 8, sKey: "high", mKey: "high" },
-          { title: "7 Performers · Singer High + Band High + Premium Add-ons", size: 7, sKey: "high", mKey: "high" },
-          { title: "10 Performers · Singer High + Band Mid + Production", size: 10, sKey: "high", mKey: "medium" }
+          { title: "7 Performers · Singer ₹1,10,000 + 6 Artists ₹40,000", size: 7, singerRate: 110000, artistRate: 40000, sKey: "high", mKey: "high" },
+          { title: "8 Performers · Singer ₹1,12,000 + 7 Artists ₹34,000", size: 8, singerRate: 112000, artistRate: 34000, sKey: "high", mKey: "high" },
+          { title: "9 Performers · Singer ₹1,10,000 + 8 Artists ₹30,000", size: 9, singerRate: 110000, artistRate: 30000, sKey: "high", mKey: "high" },
+          { title: "10 Performers · Singer ₹1,07,000 + 9 Artists ₹27,000", size: 10, singerRate: 107000, artistRate: 27000, sKey: "high", mKey: "high" }
         ]
       }
     ];
@@ -512,24 +519,24 @@
 
     function curShow() { return shows[activeShowIdx]; }
 
-    function calcMixCost(size, sTier, mTier) {
-      return sTier.rate + Math.max(0, size - 1) * mTier.rate;
+    function calcOptionTotal(size, singerRate, artistRate) {
+      return singerRate + Math.max(0, size - 1) * artistRate;
     }
 
-    function applyOptionToShow(size, sTier, mTier, labelText) {
+    function applyOptionToShow(size, singerRate, artistRate, labelText, sKey = "medium", mKey = "medium") {
       selectedBandSize = size;
-      selectedSingerTier = sTier;
-      selectedMusicianTier = mTier;
+      selectedSingerTier = SINGER_TIERS[sKey] || SINGER_TIERS.medium;
+      selectedMusicianTier = MUSICIAN_TIERS[mKey] || MUSICIAN_TIERS.medium;
 
       curShow().roles = BAND_ROLES.slice(0, size).map((name, i) => ({
         id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
         name,
         count: "1",
-        rate: String(i === 0 ? sTier.rate : mTier.rate),
+        rate: String(i === 0 ? singerRate : artistRate),
         active: true
       }));
 
-      curShow().category = labelText || `${size} Performers on Stage · Singer ${sTier.label} + Band ${mTier.label}`;
+      curShow().category = labelText || `${size} Performers on Stage · Singer ${fmt(singerRate)} + ${size - 1} Artists ${fmt(artistRate)} each`;
       document.getElementById("showCategory").value = curShow().category;
 
       buildMenuControls();
@@ -543,31 +550,29 @@
       activeIsPlus = Boolean(keyObj.isPlus);
 
       document.getElementById("choicesTitle").textContent = activeIsPlus
-        ? `₹${keyObj.label} Choices`
-        : `₹${keyObj.label} Budget Choices`;
-      document.getElementById("choicesCount").textContent = `${keyObj.options.length} ${keyObj.options.length === 1 ? "option" : "options"}`;
+        ? `₹${keyObj.label} Choices (${fmt(keyObj.baseTotal)} Base)`
+        : `₹${keyObj.label} Choices (${fmt(keyObj.baseTotal)} Base)`;
+      document.getElementById("choicesCount").textContent = "Same cost · Different stage size";
 
       const listEl = document.getElementById("budgetChoiceList");
       listEl.innerHTML = "";
 
       keyObj.options.forEach((opt, idx) => {
-        const sTier = SINGER_TIERS[opt.sKey];
-        const mTier = MUSICIAN_TIERS[opt.mKey];
-        const cost = calcMixCost(opt.size, sTier, mTier);
+        const cost = calcOptionTotal(opt.size, opt.singerRate, opt.artistRate);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-card" + (idx === activeChoiceIdx ? " active" : "");
         btn.innerHTML = `
           <div>
             <div class="choice-main">${opt.size} Performers on Stage</div>
-            <div class="choice-meta">Singer ${sTier.label} (${fmt(sTier.rate)}) + ${opt.size - 1} Band ${mTier.label} (${fmt(mTier.rate)} each)</div>
+            <div class="choice-meta">Singer ${fmt(opt.singerRate)} · ${opt.size - 1} Artist${opt.size - 1 === 1 ? "" : "s"} ${fmt(opt.artistRate)} each</div>
           </div>
           <div class="choice-price">${fmt(cost)}</div>
         `;
         btn.onclick = () => {
           activeChoiceIdx = idx;
           buildChoiceList();
-          applyOptionToShow(opt.size, sTier, mTier, opt.title);
+          applyOptionToShow(opt.size, opt.singerRate, opt.artistRate, opt.title, opt.sKey, opt.mKey);
         };
         listEl.appendChild(btn);
       });
@@ -582,7 +587,7 @@
 
       if (autoApplyFirst && keyObj.options.length) {
         const first = keyObj.options[0];
-        applyOptionToShow(first.size, SINGER_TIERS[first.sKey], MUSICIAN_TIERS[first.mKey], first.title);
+        applyOptionToShow(first.size, first.singerRate, first.artistRate, first.title, first.sKey, first.mKey);
       }
     }
 
@@ -605,8 +610,9 @@
     function updateMenuPreview() {
       const preview = document.getElementById("menuPreview");
       const musCount = Math.max(0, selectedBandSize - 1);
-      const total = calcMixCost(selectedBandSize, selectedSingerTier, selectedMusicianTier);
-      preview.textContent = `${selectedBandSize} Performers: Singer ${fmt(selectedSingerTier.rate)} + ${musCount}×${fmt(selectedMusicianTier.rate)} = ${fmt(total)}`;
+      const sRate = Math.max(selectedSingerTier.rate, selectedMusicianTier.rate + 1000);
+      const total = calcOptionTotal(selectedBandSize, sRate, selectedMusicianTier.rate);
+      preview.textContent = `${selectedBandSize} Performers: Singer ${fmt(sRate)} + ${musCount}×${fmt(selectedMusicianTier.rate)} = ${fmt(total)}`;
     }
 
     function buildMenuControls() {
@@ -657,7 +663,15 @@
     document.getElementById("applyMenuBtn").addEventListener("click", () => {
       activeChoiceIdx = -1;
       buildChoiceList();
-      applyOptionToShow(selectedBandSize, selectedSingerTier, selectedMusicianTier, null);
+      const sRate = Math.max(selectedSingerTier.rate, selectedMusicianTier.rate + 1000);
+      applyOptionToShow(
+        selectedBandSize,
+        sRate,
+        selectedMusicianTier.rate,
+        null,
+        selectedSingerTier.key,
+        selectedMusicianTier.key
+      );
     });
 
     function buildQuickButtons() {
