@@ -176,9 +176,23 @@
     const parseNum = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.-]/g, "")); return Number.isFinite(n) ? n : 0; };
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
+    const DEFAULT_QUICK_BUTTONS = [
+      { label: "Lead Vocal", count: "1", rate: "0", row: 0 },
+      { label: "Backing Vocal", count: "1", rate: "0", row: 0 },
+      { label: "Keyboard", count: "1", rate: "0", row: 0 },
+      { label: "Rhythm Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Lead Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Bass Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Tabla", count: "1", rate: "0", row: 0 },
+      { label: "Drums", count: "1", rate: "0", row: 0 },
+      { label: "Sarangi", count: "1", rate: "0", row: 0 },
+      { label: "Violin", count: "1", rate: "0", row: 0 }
+    ];
+
     let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
     let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
-    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns") || "[]");
+    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v2") || "null");
+    if (!Array.isArray(quickButtons)) quickButtons = clone(DEFAULT_QUICK_BUTTONS);
 
     function makeBlankShow(title = "") {
       return {
@@ -199,7 +213,7 @@
     function saveLocal() {
       localStorage.setItem("custom_quote_presets_raw", JSON.stringify(customPresets));
       localStorage.setItem("custom_quote_logs_raw", JSON.stringify(savedLogs));
-      localStorage.setItem("custom_quote_quick_btns", JSON.stringify(quickButtons));
+      localStorage.setItem("custom_quote_quick_btns_v2", JSON.stringify(quickButtons));
     }
 
     function curShow() { return shows[activeShowIdx]; }
