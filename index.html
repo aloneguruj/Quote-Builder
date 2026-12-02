@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Quote Builder</title>
+  <style>
+    :root { --bg: #111317; --panel: #191d24; --card: #202530; --text: #eef1f6; --muted: #9aa3b2; --accent: #e0a954; --border: #2e3544; --danger: #d96b6b; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
+    @media (max-width: 940px) { .wrap { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
+    h2 { margin: 14px 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    h2:first-child { margin-top: 0; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .menu-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+    .menu-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+    .menu-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .menu-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; min-height: 36px; }
+    .menu-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); font-weight: 700; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .tier-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; text-align: left; min-height: 48px; }
+    .tier-btn span.sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .tier-btn.active { background: var(--accent); color: #111317; border-color: var(--accent); }
+    .tier-btn.active span.sub { color: #111317; }
+    select, input, button, textarea { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 100%; }
+    button { cursor: pointer; font-weight: 600; min-height: 38px; }
+    button.primary { background: var(--accent); color: #111317; border: none; }
+    button.ghost { background: transparent; color: var(--muted); }
+    button.del { color: var(--danger); padding: 4px 8px; }
+    button.tab { padding: 6px 11px; border-radius: 8px; font-size: 12px; }
+    button.tab.active { background: var(--accent); color: #111317; border-color: var(--accent); }
+    .chip-wrap { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .chip-pill { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; min-height: 34px; }
+    .chip-add { background: transparent; border: none; color: var(--text); padding: 6px 9px; font-size: 12px; min-height: 34px; font-weight: 600; }
+    .chip-add:hover { color: var(--accent); }
+    .chip-x { background: transparent; border: none; border-left: 1px solid var(--border); color: var(--danger); padding: 6px 8px; font-size: 12px; min-height: 34px; font-weight: 700; }
+    .table-wrap { width: 100%; overflow-x: auto; padding-left: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .rate-input { width: 96px; }
+    .cnt-input { width: 60px; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+    .total-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .big { font-size: 25px; font-weight: 700; color: var(--accent); margin: 4px 0; }
+    textarea { width: 100%; min-height: 300px; line-height: 1.45; margin-top: 8px; }
+    .hint { font-size: 12px; color: var(--muted); }
+    .adj-item { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; }
+    .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
+    #logsSection { display: none; }
+    #logsSection.has-logs { display: block; }
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      .wrap { gap: 12px; }
+      .panel { padding: 12px; border-radius: 10px; }
+      h2 { margin: 12px 0 6px; }
+      .row { gap: 6px; margin-bottom: 8px; }
+      .pair-row { gap: 6px; margin-bottom: 8px; }
+      .tier-grid { grid-template-columns: 1fr; gap: 6px; }
+      .row > input[type="text"], .row > select { flex: 1 1 100%; width: 100% !important; }
+      .pair-row > input[type="text"], .pair-row > select { width: 100% !important; min-width: 0; }
+      .row > input.cnt-input { flex: 0 0 68px; width: 68px !important; }
+      .row > input.rate-input { flex: 1 1 110px; width: auto !important; }
+      .row > button { flex: 1 1 auto; }
+      .role-label-input { width: 125px !important; }
+      .cnt-input { width: 52px !important; }
+      .rate-input { width: 78px !important; }
+      .adj-item > input[type="text"] { flex: 1 1 100%; width: 100% !important; }
+      .adj-item > input.rate-input { flex: 1 1 100px; width: auto !important; }
+      .adj-item > select { flex: 1 1 120px; }
+      .big { font-size: 22px; }
+      textarea { min-height: 220px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h2>Quick Menu Builder</h2>
+      <div class="menu-box">
+        <div class="menu-label">1. Band Size</div>
+        <div class="menu-grid" id="bandSizeGrid"></div>
+
+        <div class="menu-label">2. Artist Payment Range (Per Artist)</div>
+        <div class="tier-grid" id="tierGrid">
+          <button type="button" class="tier-btn" data-tier="low" data-rate="6000">
+            <span>Low</span>
+            <span class="sub">₹6,000 / artist</span>
+          </button>
+          <button type="button" class="tier-btn" data-tier="medium" data-rate="15000">
+            <span>Medium</span>
+            <span class="sub">₹15,000 / artist</span>
+          </button>
+          <button type="button" class="tier-btn" data-tier="high" data-rate="25000">
+            <span>High</span>
+            <span class="sub">₹25,000 / artist</span>
+          </button>
+        </div>
+
+        <div class="row" style="margin-bottom:0;">
+          <button type="button" class="primary" id="applyMenuBtn">Apply to Active Block</button>
+          <span class="hint" id="menuPreview">Select band size & payment range</span>
+        </div>
+      </div>
+
+      <h2>Header & Terms</h2>
+      <div class="row">
+        <input id="quoteTitle" type="text" placeholder="Document / Brand heading" style="width:220px;" />
+      </div>
+      <div class="pair-row">
+        <input id="clientName" type="text" placeholder="Client label" />
+        <input id="venueName" type="text" placeholder="Location / Venue label" />
+      </div>
+      <div class="pair-row">
+        <input id="advLabel" type="text" placeholder="Advance label" />
+        <input id="advPct" type="text" inputmode="decimal" placeholder="Advance %" />
+      </div>
+      <div class="pair-row">
+        <input id="taxLabel" type="text" placeholder="Tax label" />
+        <input id="taxPct" type="text" inputmode="decimal" placeholder="Tax %" />
+      </div>
+      <div class="row">
+        <button class="ghost" id="exportBtn">Export JSON</button>
+        <button class="ghost" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+      </div>
+
+      <h2>Shows / Blocks</h2>
+      <div class="row" id="showTabs"></div>
+      <div class="row">
+        <input id="showTitle" type="text" placeholder="Show / Block label" style="width:190px;" />
+      </div>
+      <div class="pair-row">
+        <input id="showDate" type="text" placeholder="Date / Time label" />
+        <input id="showCategory" type="text" placeholder="Category / Format label" />
+      </div>
+
+      <div class="pair-row">
+        <select id="presetSelect"></select>
+        <input id="newPresetName" type="text" placeholder="Custom preset name" />
+      </div>
+      <div class="row">
+        <button id="savePresetBtn">Save Preset</button>
+        <button class="del" id="delPresetBtn">Delete Preset</button>
+      </div>
+
+      <h2>Quick-Add Buttons</h2>
+      <div id="quickButtons" class="chip-wrap"></div>
+      <div class="row">
+        <input id="newBtnLabel" type="text" placeholder="Button label" style="width:165px;" />
+      </div>
+      <div class="row">
+        <input id="newBtnCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
+        <input id="newBtnRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
+        <select id="newBtnRow" style="width:92px;">
+          <option value="0">Row 1</option>
+          <option value="1">Row 2</option>
+        </select>
+        <button id="addQuickBtn">+ Button</button>
+      </div>
+
+      <h2>Line Items / Roles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Use</th><th>Label</th><th>Qty</th><th>Rate</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody id="roleRows"></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input id="newRoleName" type="text" placeholder="Item / Role label" style="width:190px;" />
+      </div>
+      <div class="row">
+        <input id="newRoleCount" class="cnt-input" type="text" inputmode="numeric" placeholder="Qty" />
+        <input id="newRoleRate" class="rate-input" type="text" inputmode="numeric" placeholder="Rate" />
+        <button id="addRoleBtn">+ Add Item</button>
+      </div>
+
+      <h2>Flat Fees / Expenses</h2>
+      <div id="flatList"></div>
+      <div class="pair-row">
+        <input id="newFlatName" type="text" placeholder="Flat fee label" />
+        <input id="newFlatAmt" type="text" inputmode="numeric" placeholder="Amount" />
+      </div>
+      <div class="row">
+        <select id="newFlatScope">
+          <option value="quote">Included in Quote</option>
+          <option value="internal">Internal Only</option>
+        </select>
+        <button id="addFlatBtn">+ Add Fee</button>
+      </div>
+
+      <h2>Percentage Adjustments</h2>
+      <div id="adjList"></div>
+      <div class="pair-row">
+        <input id="newAdjLabel" type="text" placeholder="Adjustment label" />
+        <input id="newAdjPct" type="text" inputmode="decimal" placeholder="%" />
+      </div>
+      <div class="row">
+        <select id="newAdjDir">
+          <option value="add">Add (+)</option>
+          <option value="deduct">Deduct (-)</option>
+        </select>
+        <button id="addAdjBtn">+ Add %</button>
+      </div>
+
+      <h2>Footer / Notes</h2>
+      <div class="row">
+        <input id="notesText" type="text" placeholder="Custom notes / exclusions / terms" style="width:100%;" />
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="total-box">
+        <div class="hint">Blocks: <strong id="showCount">1</strong> · Items Base: <strong id="baseTotal">0</strong> · Quote Flat Fees: <strong id="flatTotal">0</strong></div>
+        <div class="big" id="grandTotal">₹0</div>
+        <div class="hint" id="taxAdvSummary"></div>
+        <div class="hint" id="adjSummary" style="margin-top:3px;"></div>
+      </div>
+
+      <div class="row">
+        <button class="primary" id="copyQuoteBtn">Copy Output</button>
+        <button id="exportQuoteBtn">Export Quote (.txt)</button>
+        <button id="copyPayoutBtn">Copy Breakdown</button>
+        <button id="saveLogBtn">Save to Log</button>
+      </div>
+
+      <textarea id="quoteOutput"></textarea>
+
+      <div id="logsSection">
+        <h2>Saved Logs</h2>
+        <div id="logList" class="hint"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const parseNum = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.-]/g, "")); return Number.isFinite(n) ? n : 0; };
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+
+    const DEFAULT_QUICK_BUTTONS = [
+      { label: "Lead Vocal", count: "1", rate: "0", row: 0 },
+      { label: "Backing Vocal", count: "1", rate: "0", row: 0 },
+      { label: "Keyboard", count: "1", rate: "0", row: 0 },
+      { label: "Rhythm Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Lead Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Bass Guitar", count: "1", rate: "0", row: 0 },
+      { label: "Tabla", count: "1", rate: "0", row: 0 },
+      { label: "Drums", count: "1", rate: "0", row: 0 },
+      { label: "Sarangi", count: "1", rate: "0", row: 0 },
+      { label: "Violin", count: "1", rate: "0", row: 0 }
+    ];
+
+    const BAND_ROLES = [
+      "Lead Vocal",
+      "Backing Vocal",
+      "Keyboard",
+      "Rhythm Guitar",
+      "Lead Guitar",
+      "Bass Guitar",
+      "Tabla",
+      "Drums",
+      "Sarangi",
+      "Violin"
+    ];
+
+    let selectedBandSize = 2;
+    let selectedTier = { key: "low", label: "Low", rate: 6000 };
+
+    let customPresets = JSON.parse(localStorage.getItem("custom_quote_presets_raw") || "{}");
+    let savedLogs = JSON.parse(localStorage.getItem("custom_quote_logs_raw") || "[]");
+    let quickButtons = JSON.parse(localStorage.getItem("custom_quote_quick_btns_v2") || "null");
+    if (!Array.isArray(quickButtons)) quickButtons = clone(DEFAULT_QUICK_BUTTONS);
+
+    function makeBlankShow(title = "") {
+      return {
+        id: "block_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        date: "",
+        category: "",
+        presetName: "",
+        roles: [],
+        flats: []
+      };
+    }
+
+    let shows = [makeBlankShow("")];
+    let activeShowIdx = 0;
+    let adjs = [];
+
+    function saveLocal() {
+      localStorage.setItem("custom_quote_presets_raw", JSON.stringify(customPresets));
+      localStorage.setItem("custom_quote_logs_raw", JSON.stringify(savedLogs));
+      localStorage.setItem("custom_quote_quick_btns_v2", JSON.stringify(quickButtons));
+    }
+
+    function curShow() { return shows[activeShowIdx]; }
+
+    function updateMenuPreview() {
+      const preview = document.getElementById("menuPreview");
+      const total = selectedBandSize * selectedTier.rate;
+      preview.textContent = `${selectedBandSize} Piece × ${fmt(selectedTier.rate)} (${selectedTier.label}) = ${fmt(total)}`;
+    }
+
+    function buildMenuControls() {
+      const grid = document.getElementById("bandSizeGrid");
+      grid.innerHTML = "";
+      for (let size = 2; size <= BAND_ROLES.length; size++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-btn" + (size === selectedBandSize ? " active" : "");
+        btn.textContent = `${size} Piece`;
+        btn.onclick = () => {
+          selectedBandSize = size;
+          buildMenuControls();
+          updateMenuPreview();
+        };
+        grid.appendChild(btn);
+      }
+
+      document.querySelectorAll("#tierGrid .tier-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === selectedTier.key);
+        btn.onclick = () => {
+          const key = btn.dataset.tier;
+          const rate = Number(btn.dataset.rate);
+          const label = key === "low" ? "Low" : key === "medium" ? "Medium" : "High";
+          selectedTier = { key, label, rate };
+          buildMenuControls();
+          updateMenuPreview();
+        };
+      });
+
+      updateMenuPreview();
+    }
+
+    document.getElementById("applyMenuBtn").addEventListener("click", () => {
+      const chosenRoles = BAND_ROLES.slice(0, selectedBandSize).map((name, i) => ({
+        id: "role_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
+        name,
+        count: "1",
+        rate: String(selectedTier.rate),
+        active: true
+      }));
+      curShow().roles = chosenRoles;
+      if (!curShow().category) {
+        curShow().category = `${selectedBandSize} Piece · ${selectedTier.label} (${fmt(selectedTier.rate)})`;
+        document.getElementById("showCategory").value = curShow().category;
+      }
+      buildRoleTable();
+      recalc();
+    });
+
+    function buildQuickButtons() {
+      const box = document.getElementById("quickButtons");
+      box.innerHTML = "";
+      [0, 1].forEach((rowIdx) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "chip-row";
+        quickButtons.forEach((b, idx) => {
+          if ((b.row ?? 0) !== rowIdx) return;
+          const pill = document.createElement("span");
+          pill.className = "chip-pill";
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "chip-add";
+          addBtn.textContent = `+ ${b.label || "Item"}`;
+          addBtn.onclick = () => {
+            curShow().roles.push({
+              id: "role_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+              name: b.label || "",
+              count: b.count || "1",
+              rate: b.rate || "0",
+              active: true
+            });
+            buildRoleTable();
+            recalc();
+          };
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "chip-x";
+          delBtn.textContent = "×";
+          delBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            quickButtons.splice(idx, 1);
+            saveLocal();
+            buildQuickButtons();
+          };
+          pill.appendChild(addBtn);
+          pill.appendChild(delBtn);
+          rowDiv.appendChild(pill);
+        });
+        if (rowDiv.childNodes.length) box.appendChild(rowDiv);
+      });
+    }
+
+    function buildShowTabs() {
+      const box = document.getElementById("showTabs");
+      box.innerHTML = "";
+      shows.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab" + (idx === activeShowIdx ? " active" : "");
+        b.textContent = s.title || `#${idx + 1}`;
+        b.onclick = () => { activeShowIdx = idx; loadShowUI(); };
+        box.appendChild(b);
+      });
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "tab";
+      addBtn.textContent = "+ Add Block";
+      addBtn.onclick = () => {
+        shows.push(makeBlankShow(""));
+        activeShowIdx = shows.length - 1;
+        loadShowUI();
+      };
+      box.appendChild(addBtn);
+
+      if (shows.length > 1) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del";
+        delBtn.textContent = "Remove";
+        delBtn.onclick = () => {
+          shows.splice(activeShowIdx, 1);
+          activeShowIdx = Math.max(0, activeShowIdx - 1);
+          loadShowUI();
+        };
+        box.appendChild(delBtn);
+      }
+    }
+
+    function loadPresetList(selectedName = "") {
+      const sel = document.getElementById("presetSelect");
+      sel.innerHTML = "";
+      const emptyOpt = document.createElement("option");
+      emptyOpt.value = "";
+      emptyOpt.textContent = "— Custom Presets —";
+      if (!selectedName) emptyOpt.selected = true;
+      sel.appendChild(emptyOpt);
+
+      Object.keys(customPresets).forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === selectedName) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function buildRoleTable() {
+      const tbody = document.getElementById("roleRows");
+      tbody.innerHTML = "";
+      curShow().roles.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="checkbox" ${r.active ? "checked" : ""} data-idx="${idx}" data-field="active" /></td>
+          <td><input type="text" class="role-label-input" value="${r.name}" data-idx="${idx}" data-field="name" style="width:160px;" /></td>
+          <td><input type="text" inputmode="numeric" class="cnt-input" value="${r.count}" data-idx="${idx}" data-field="count" /></td>
+          <td><input type="text" inputmode="numeric" class="rate-input" value="${r.rate}" data-idx="${idx}" data-field="rate" /></td>
+          <td><strong class="subcell" data-subidx="${idx}">₹0</strong></td>
+          <td><button type="button" class="del" data-idx="${idx}" data-action="delRole">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function buildFlatList() {
+      const box = document.getElementById("flatList");
+      box.innerHTML = "";
+      curShow().flats.forEach((f, idx) => {
+        const div = document.createElement("div");
+        div.className = "adj-item";
+        div.innerHTML = `
+          <input type="checkbox" ${f.active ? "checked" : ""} data-fidx="${idx}" data-ffield="active" />
+          <input type="text" value="${f.name}" data-fidx="${idx}" data-ffield="name" style="width:150px;" />
+          <input type="text" inputmode="numeric" class="rate-input" value="${f.amt}" data-fidx="${idx}" data-ffield="amt" />
+          <select data-fidx="${idx}" data-ffield="scope">
+            <option value="quote" ${f.scope === "quote" ? "selected" : ""}>Included in Quote</option>
+            <option value="internal" ${f.scope === "internal" ? "selected" : ""}>Internal Only</option>
+          </select>
+          <button type="button" class="del" data-fidx="${idx}" data-action="delFlat">✕</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function buildAdjList() {
+      const box = document.getElementById("adjList");
+      box.innerHTML = "";
+      adjs.forEach((a, idx) => {
+        const div = document.createElement("div");
+        div.className = "adj-item";
+        div.innerHTML = `
+          <input type="text" value="${a.label}" data-aidx="${idx}" data-afield="label" style="width:150px;" />
+          <input type="text" inputmode="decimal" class="rate-input" value="${a.pct}" data-aidx="${idx}" data-afield="pct" style="width:66px;" />
+          <span>%</span>
+          <select data-aidx="${idx}" data-afield="dir">
+            <option value="add" ${a.dir === "add" ? "selected" : ""}>Add (+)</option>
+            <option value="deduct" ${a.dir === "deduct" ? "selected" : ""}>Deduct (-)</option>
+          </select>
+          <span class="hint" data-adelta="${idx}"></span>
+          <button type="button" class="del" data-aidx="${idx}" data-action="delAdj">✕</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function renderLogs() {
+      const sec = document.getElementById("logsSection");
+      const box = document.getElementById("logList");
+      if (!savedLogs.length) {
+        sec.classList.remove("has-logs");
+        box.innerHTML = "";
+        return;
+      }
+      sec.classList.add("has-logs");
+      box.innerHTML = "";
+      savedLogs.forEach((entry, idx) => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `
+          <div><strong>${entry.client || entry.title || `#${idx + 1}`}</strong> · <span style="color:var(--accent)">${entry.totalFmt}</span><br><span class="hint">${entry.savedAt}</span></div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" data-lidx="${idx}" data-laction="load">Load</button>
+            <button type="button" class="del" data-lidx="${idx}" data-laction="del">✕</button>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function loadShowUI() {
+      const s = curShow();
+      buildShowTabs();
+      document.getElementById("showTitle").value = s.title;
+      document.getElementById("showDate").value = s.date;
+      document.getElementById("showCategory").value = s.category;
+      loadPresetList(s.presetName);
+      buildRoleTable();
+      buildFlatList();
+      recalc();
+    }
+
+    function recalc() {
+      const sCur = curShow();
+      sCur.roles.forEach((r, idx) => {
+        const c = Math.max(0, parseNum(r.count));
+        const rt = parseNum(r.rate);
+        const sub = r.active ? c * rt : 0;
+        const cell = document.querySelector(`[data-subidx="${idx}"]`);
+        if (cell) cell.textContent = fmt(sub);
+      });
+
+      let allBase = 0, allQuoteFlat = 0;
+      const showBlocks = [];
+
+      shows.forEach((sh, sIdx) => {
+        let shBase = 0, shFlat = 0;
+        const itemLines = [], flatLines = [];
+        sh.roles.forEach((r) => {
+          if (!r.active) return;
+          const c = Math.max(0, parseNum(r.count));
+          const rt = parseNum(r.rate);
+          const sub = c * rt;
+          shBase += sub;
+          itemLines.push(`${r.name || "Item"} (${c} x ${fmt(rt)} = ${fmt(sub)})`);
+        });
+        sh.flats.forEach((f) => {
+          if (!f.active || f.scope !== "quote") return;
+          const amt = parseNum(f.amt);
+          shFlat += amt;
+          flatLines.push(`${f.name || "Fee"}: ${fmt(amt)}`);
+        });
+        allBase += shBase;
+        allQuoteFlat += shFlat;
+
+        const titleParts = [
+          sh.title || (shows.length > 1 ? `Block ${sIdx + 1}` : ""),
+          sh.date,
+          sh.category
+        ].filter(Boolean);
+
+        const bodyParts = [];
+        if (titleParts.length) bodyParts.push(titleParts.join(" | "));
+        if (itemLines.length) bodyParts.push(itemLines.join("\n"));
+        if (flatLines.length) bodyParts.push(flatLines.join("\n"));
+        if (shows.length > 1) bodyParts.push(`Subtotal: ${fmt(shBase + shFlat)}`);
+        if (bodyParts.length) showBlocks.push(bodyParts.join("\n"));
+      });
+
+      let running = allBase + allQuoteFlat;
+      const adjLines = [];
+      adjs.forEach((a, idx) => {
+        const pctVal = parseNum(a.pct);
+        const delta = running * (pctVal / 100);
+        const signed = a.dir === "deduct" ? -delta : delta;
+        running += signed;
+        const signStr = a.dir === "deduct" ? "-" : "+";
+        adjLines.push(`${a.label || "Adjustment"} (${signStr}${pctVal}%): ${signStr}${fmt(Math.abs(delta))}`);
+        const dEl = document.querySelector(`[data-adelta="${idx}"]`);
+        if (dEl) dEl.textContent = `${signStr}${fmt(Math.abs(delta))}`;
+      });
+
+      const taxLabel = document.getElementById("taxLabel").value.trim() || "Tax";
+      const advLabel = document.getElementById("advLabel").value.trim() || "Advance";
+      const taxPct = parseNum(document.getElementById("taxPct").value);
+      const advPct = parseNum(document.getElementById("advPct").value);
+      const taxAmt = running * (taxPct / 100);
+      const finalTotal = running + taxAmt;
+      const advAmt = finalTotal * (advPct / 100);
+      const balAmt = finalTotal - advAmt;
+
+      document.getElementById("showCount").textContent = shows.length;
+      document.getElementById("baseTotal").textContent = fmt(allBase);
+      document.getElementById("flatTotal").textContent = fmt(allQuoteFlat);
+      document.getElementById("grandTotal").textContent = fmt(finalTotal);
+      document.getElementById("taxAdvSummary").textContent =
+        (taxPct !== 0 ? `${taxLabel} (${taxPct}%): ${fmt(taxAmt)} · ` : "") +
+        (advPct !== 0 ? `${advLabel} (${advPct}%): ${fmt(advAmt)} · Balance: ${fmt(balAmt)}` : "");
+      document.getElementById("adjSummary").textContent = adjLines.join(" · ");
+
+      const docTitle = document.getElementById("quoteTitle").value.trim();
+      const client = document.getElementById("clientName").value.trim();
+      const venue = document.getElementById("venueName").value.trim();
+      const notes = document.getElementById("notesText").value.trim();
+
+      const outParts = [];
+      if (docTitle) outParts.push(docTitle);
+      const headerLine = [client, venue].filter(Boolean).join(" | ");
+      if (headerLine) outParts.push(headerLine);
+      if (showBlocks.length) outParts.push(showBlocks.join("\n\n"));
+      if (adjLines.length) outParts.push(adjLines.join("\n"));
+      if (taxPct !== 0) outParts.push(`${taxLabel} (${taxPct}%): ${fmt(taxAmt)}`);
+      outParts.push(`Total: ${fmt(finalTotal)}`);
+      if (advPct !== 0) outParts.push(`${advLabel} (${advPct}%): ${fmt(advAmt)} | Balance: ${fmt(balAmt)}`);
+      if (notes) outParts.push(notes);
+
+      document.getElementById("quoteOutput").value = outParts.join("\n\n");
+    }
+
+    document.getElementById("addQuickBtn").addEventListener("click", () => {
+      const label = document.getElementById("newBtnLabel").value.trim();
+      if (!label) return;
+      quickButtons.push({
+        label,
+        count: document.getElementById("newBtnCount").value || "1",
+        rate: document.getElementById("newBtnRate").value || "0",
+        row: Number(document.getElementById("newBtnRow").value || 0)
+      });
+      document.getElementById("newBtnLabel").value = "";
+      document.getElementById("newBtnCount").value = "";
+      document.getElementById("newBtnRate").value = "";
+      saveLocal();
+      buildQuickButtons();
+    });
+
+    document.getElementById("showTitle").addEventListener("input", (e) => {
+      curShow().title = e.target.value;
+      const activeTab = document.querySelector("#showTabs .tab.active");
+      if (activeTab) activeTab.textContent = e.target.value || `#${activeShowIdx + 1}`;
+      recalc();
+    });
+    document.getElementById("showDate").addEventListener("input", (e) => { curShow().date = e.target.value; recalc(); });
+    document.getElementById("showCategory").addEventListener("input", (e) => { curShow().category = e.target.value; recalc(); });
+
+    document.getElementById("presetSelect").addEventListener("change", (e) => {
+      const name = e.target.value;
+      curShow().presetName = name;
+      if (name && customPresets[name]) {
+        curShow().roles = clone(customPresets[name].roles || []);
+        curShow().flats = clone(customPresets[name].flats || []);
+        if (customPresets[name].category !== undefined) {
+          curShow().category = customPresets[name].category;
+          document.getElementById("showCategory").value = customPresets[name].category;
+        }
+        buildRoleTable();
+        buildFlatList();
+      }
+      recalc();
+    });
+
+    document.getElementById("savePresetBtn").addEventListener("click", () => {
+      const name = document.getElementById("newPresetName").value.trim() || document.getElementById("presetSelect").value;
+      if (!name) return;
+      customPresets[name] = {
+        category: curShow().category,
+        roles: clone(curShow().roles),
+        flats: clone(curShow().flats)
+      };
+      curShow().presetName = name;
+      saveLocal();
+      document.getElementById("newPresetName").value = "";
+      loadPresetList(name);
+      recalc();
+    });
+
+    document.getElementById("delPresetBtn").addEventListener("click", () => {
+      const name = document.getElementById("presetSelect").value;
+      if (!name || !customPresets[name]) return;
+      delete customPresets[name];
+      curShow().presetName = "";
+      saveLocal();
+      loadPresetList("");
+      recalc();
+    });
+
+    document.getElementById("roleRows").addEventListener("input", (e) => {
+      const idx = Number(e.target.dataset.idx), field = e.target.dataset.field;
+      if (Number.isNaN(idx) || !field) return;
+      const r = curShow().roles[idx];
+      if (field === "active") r.active = e.target.checked;
+      if (field === "name") r.name = e.target.value;
+      if (field === "count") r.count = e.target.value;
+      if (field === "rate") r.rate = e.target.value;
+      recalc();
+    });
+    document.getElementById("roleRows").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "delRole") {
+        curShow().roles.splice(Number(e.target.dataset.idx), 1);
+        buildRoleTable(); recalc();
+      }
+    });
+    document.getElementById("addRoleBtn").addEventListener("click", () => {
+      const name = document.getElementById("newRoleName").value.trim();
+      const count = document.getElementById("newRoleCount").value;
+      const rate = document.getElementById("newRoleRate").value;
+      curShow().roles.push({
+        id: "role_" + Date.now(),
+        name,
+        count: count === "" ? "1" : count,
+        rate: rate === "" ? "0" : rate,
+        active: true
+      });
+      document.getElementById("newRoleName").value = "";
+      document.getElementById("newRoleCount").value = "";
+      document.getElementById("newRoleRate").value = "";
+      buildRoleTable(); recalc();
+    });
+
+    document.getElementById("flatList").addEventListener("input", (e) => {
+      const idx = Number(e.target.dataset.fidx), field = e.target.dataset.ffield;
+      if (Number.isNaN(idx) || !field) return;
+      const f = curShow().flats[idx];
+      if (field === "active") f.active = e.target.checked;
+      if (field === "name") f.name = e.target.value;
+      if (field === "amt") f.amt = e.target.value;
+      recalc();
+    });
+    document.getElementById("flatList").addEventListener("change", (e) => {
+      const idx = Number(e.target.dataset.fidx), field = e.target.dataset.ffield;
+      if (!Number.isNaN(idx) && field === "scope") { curShow().flats[idx].scope = e.target.value; recalc(); }
+    });
+    document.getElementById("flatList").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "delFlat") {
+        curShow().flats.splice(Number(e.target.dataset.fidx), 1);
+        buildFlatList(); recalc();
+      }
+    });
+    document.getElementById("addFlatBtn").addEventListener("click", () => {
+      const name = document.getElementById("newFlatName").value.trim();
+      const amt = document.getElementById("newFlatAmt").value;
+      curShow().flats.push({
+        id: "flat_" + Date.now(),
+        name,
+        amt: amt === "" ? "0" : amt,
+        scope: document.getElementById("newFlatScope").value,
+        active: true
+      });
+      document.getElementById("newFlatName").value = "";
+      document.getElementById("newFlatAmt").value = "";
+      buildFlatList(); recalc();
+    });
+
+    document.getElementById("adjList").addEventListener("input", (e) => {
+      const idx = Number(e.target.dataset.aidx), field = e.target.dataset.afield;
+      if (Number.isNaN(idx) || !field) return;
+      if (field === "label") adjs[idx].label = e.target.value;
+      if (field === "pct") adjs[idx].pct = e.target.value;
+      recalc();
+    });
+    document.getElementById("adjList").addEventListener("change", (e) => {
+      const idx = Number(e.target.dataset.aidx), field = e.target.dataset.afield;
+      if (!Number.isNaN(idx) && field === "dir") { adjs[idx].dir = e.target.value; recalc(); }
+    });
+    document.getElementById("adjList").addEventListener("click", (e) => {
+      if (e.target.dataset.action === "delAdj") { adjs.splice(Number(e.target.dataset.aidx), 1); buildAdjList(); recalc(); }
+    });
+    document.getElementById("addAdjBtn").addEventListener("click", () => {
+      adjs.push({
+        id: "adj_" + Date.now(),
+        label: document.getElementById("newAdjLabel").value.trim(),
+        pct: document.getElementById("newAdjPct").value || "0",
+        dir: document.getElementById("newAdjDir").value
+      });
+      document.getElementById("newAdjLabel").value = "";
+      document.getElementById("newAdjPct").value = "";
+      buildAdjList(); recalc();
+    });
+
+    document.getElementById("saveLogBtn").addEventListener("click", () => {
+      savedLogs.unshift({
+        id: Date.now(),
+        savedAt: new Date().toLocaleString("en-IN"),
+        title: document.getElementById("quoteTitle").value.trim(),
+        client: document.getElementById("clientName").value.trim(),
+        venue: document.getElementById("venueName").value.trim(),
+        advLabel: document.getElementById("advLabel").value,
+        advPct: document.getElementById("advPct").value,
+        taxLabel: document.getElementById("taxLabel").value,
+        taxPct: document.getElementById("taxPct").value,
+        notes: document.getElementById("notesText").value,
+        totalFmt: document.getElementById("grandTotal").textContent,
+        snapshot: clone({ shows, adjs })
+      });
+      saveLocal();
+      renderLogs();
+    });
+
+    document.getElementById("logList").addEventListener("click", (e) => {
+      const idx = Number(e.target.dataset.lidx), act = e.target.dataset.laction;
+      if (Number.isNaN(idx) || !act) return;
+      if (act === "del") { savedLogs.splice(idx, 1); saveLocal(); renderLogs(); }
+      if (act === "load") {
+        const entry = savedLogs[idx];
+        document.getElementById("quoteTitle").value = entry.title || "";
+        document.getElementById("clientName").value = entry.client || "";
+        document.getElementById("venueName").value = entry.venue || "";
+        document.getElementById("advLabel").value = entry.advLabel || "";
+        document.getElementById("advPct").value = entry.advPct || "";
+        document.getElementById("taxLabel").value = entry.taxLabel || "";
+        document.getElementById("taxPct").value = entry.taxPct || "";
+        document.getElementById("notesText").value = entry.notes || "";
+        shows = clone(entry.snapshot.shows);
+        adjs = clone(entry.snapshot.adjs);
+        activeShowIdx = 0;
+        buildAdjList();
+        loadShowUI();
+      }
+    });
+
+    document.getElementById("exportQuoteBtn").addEventListener("click", () => {
+      const client = (document.getElementById("clientName").value.trim() || "quotation")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const blob = new Blob([document.getElementById("quoteOutput").value], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${client || "quotation"}.txt`;
+      a.click();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ customPresets, savedLogs, quickButtons }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "quote-builder-data.json";
+      a.click();
+    });
+    document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      file.text().then((txt) => {
+        const data = JSON.parse(txt);
+        if (data.customPresets) customPresets = { ...customPresets, ...data.customPresets };
+        if (Array.isArray(data.savedLogs)) savedLogs = [...data.savedLogs, ...savedLogs];
+        if (Array.isArray(data.quickButtons)) quickButtons = data.quickButtons;
+        saveLocal();
+        renderLogs();
+        buildQuickButtons();
+        loadShowUI();
+      });
+    });
+
+    ["quoteTitle", "clientName", "venueName", "advLabel", "advPct", "taxLabel", "taxPct", "notesText"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", recalc);
+    });
+
+    document.getElementById("copyQuoteBtn").addEventListener("click", () => navigator.clipboard.writeText(document.getElementById("quoteOutput").value));
+    document.getElementById("copyPayoutBtn").addEventListener("click", () => {
+      const lines = shows.map((sh, i) => {
+        const rLines = sh.roles.filter((r) => r.active).map((r) => {
+          const c = Math.max(0, parseNum(r.count));
+          const rt = parseNum(r.rate);
+          return `  ${r.name || "Item"}: ${c} x ${fmt(rt)} = ${fmt(c * rt)}`;
+        });
+        const fLines = sh.flats.filter((f) => f.active).map((f) => `  [${f.scope}] ${f.name || "Fee"}: ${fmt(parseNum(f.amt))}`);
+        return `${sh.title || "Block " + (i + 1)}:\n${[...rLines, ...fLines].join("\n")}`;
+      });
+      navigator.clipboard.writeText(
+        lines.join("\n\n") +
+        "\n\nItems Base: " + document.getElementById("baseTotal").textContent +
+        "\nQuote Flat Fees: " + document.getElementById("flatTotal").textContent +
+        "\nAdjustments: " + document.getElementById("adjSummary").textContent +
+        "\n" + document.getElementById("taxAdvSummary").textContent +
+        "\nTotal: " + document.getElementById("grandTotal").textContent
+      );
+    });
+
+    buildMenuControls();
+    buildQuickButtons();
+    buildAdjList();
+    renderLogs();
+    loadShowUI();
+  </script>
+</body>
+</html>
