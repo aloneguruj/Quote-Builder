@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Live Ensemble Configurator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -26,48 +28,60 @@
     };
   </script>
   <style>
-    /* Apple Human Interface Guidelines Semantic Design Tokens */
+    /* Tactile Leica & Apple Store Studio Design Tokens */
     :root {
-      --bg-grouped: #f2f2f7;
-      --bg-surface: #ffffff;
-      --bg-secondary: #e5e5ea;
-      --bg-fill: rgba(120, 120, 128, 0.12);
-      --bg-glass: rgba(255, 255, 255, 0.88);
-      --text-primary: #1c1c1e;
-      --text-secondary: #48484a;
-      --text-tertiary: #6e6e73;
-      --hairline: rgba(60, 60, 67, 0.14);
-      --accent: #007aff;
-      --accent-soft: rgba(0, 122, 255, 0.12);
-      --green: #1e7e34;
-      --green-soft: rgba(52, 199, 89, 0.15);
-      --amber: #a34800;
-      --amber-soft: rgba(255, 159, 10, 0.16);
-      --track-bg: rgba(120, 120, 128, 0.22);
-      --thumb-bg: #ffffff;
-      --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.25);
+      --bg-canvas: #f3f1ec;
+      --bg-card: #ffffff;
+      --bg-elevated: #faf8f4;
+      --bg-control: rgba(24, 24, 27, 0.065);
+      --bg-glass: rgba(250, 248, 244, 0.88);
+      --ink-primary: #141416;
+      --ink-secondary: #3f3f46;
+      --ink-muted: #636369;
+      --border-hairline: rgba(24, 24, 27, 0.12);
+      --accent-gold: #b47b2b;
+      --accent-gold-bright: #d4943a;
+      --accent-gold-soft: rgba(180, 123, 43, 0.12);
+      --accent-ink: #ffffff;
+      --stage-bg-start: #231d18;
+      --stage-bg-end: #14110e;
+      --stage-rim: rgba(212, 148, 58, 0.34);
+      --good: #166534;
+      --good-soft: rgba(22, 101, 52, 0.12);
+      --warm: #9a3412;
+      --warm-soft: rgba(154, 52, 18, 0.12);
+      --dial-surface: #ece9e1;
+      --dial-tick-major: #18181b;
+      --dial-tick-mid: rgba(24, 24, 27, 0.55);
+      --dial-tick-minor: rgba(24, 24, 27, 0.25);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg-grouped: #000000;
-        --bg-surface: #1c1c1e;
-        --bg-secondary: #2c2c2e;
-        --bg-fill: rgba(120, 120, 128, 0.24);
-        --bg-glass: rgba(28, 28, 30, 0.88);
-        --text-primary: #f5f5f7;
-        --text-secondary: #aeaeb2;
-        --text-tertiary: #8e8e93;
-        --hairline: rgba(255, 255, 255, 0.14);
-        --accent: #0a84ff;
-        --accent-soft: rgba(10, 132, 255, 0.22);
-        --green: #30d158;
-        --green-soft: rgba(48, 209, 88, 0.18);
-        --amber: #ff9f0a;
-        --amber-soft: rgba(255, 159, 10, 0.20);
-        --track-bg: rgba(120, 120, 128, 0.36);
-        --thumb-bg: #ffffff;
-        --thumb-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        --bg-canvas: #0b0b0d;
+        --bg-card: #161619;
+        --bg-elevated: #1e1e22;
+        --bg-control: rgba(255, 255, 255, 0.09);
+        --bg-glass: rgba(22, 22, 25, 0.88);
+        --ink-primary: #f5f5f7;
+        --ink-secondary: #d1d1d6;
+        --ink-muted: #98989f;
+        --border-hairline: rgba(255, 255, 255, 0.14);
+        --accent-gold: #dfa34c;
+        --accent-gold-bright: #f0b762;
+        --accent-gold-soft: rgba(223, 163, 76, 0.18);
+        --accent-ink: #12100d;
+        --stage-bg-start: #1f1a15;
+        --stage-bg-end: #100e0c;
+        --stage-rim: rgba(223, 163, 76, 0.38);
+        --good: #4ade80;
+        --good-soft: rgba(74, 222, 128, 0.16);
+        --warm: #fb923c;
+        --warm-soft: rgba(251, 146, 60, 0.18);
+        --dial-surface: #111114;
+        --dial-tick-major: #f5f5f7;
+        --dial-tick-mid: rgba(245, 245, 247, 0.55);
+        --dial-tick-minor: rgba(245, 245, 247, 0.24);
       }
     }
 
@@ -76,7 +90,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Prevent iOS Safari / WebKit scroll anchoring jumps during dynamic updates */
+    /* Prevent iOS Safari scroll-anchoring jumps on dynamic DOM updates */
     html,
     body,
     main,
@@ -85,93 +99,155 @@
     }
 
     body {
-      background-color: var(--bg-grouped);
-      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 17px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    .hig-surface {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--hairline);
+    .studio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
     }
 
-    .hig-fill {
-      background-color: var(--bg-fill);
+    .studio-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
     }
 
-    .hig-secondary {
-      background-color: var(--bg-secondary);
+    .studio-control {
+      background-color: var(--bg-control);
     }
 
-    .hig-glass {
+    .studio-glass {
       background-color: var(--bg-glass);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-color: var(--hairline);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-color: var(--border-hairline);
     }
 
-    .hig-hairline-b { border-bottom: 1px solid var(--hairline); }
-    .hig-hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
 
-    .text-hig-primary { color: var(--text-primary); }
-    .text-hig-secondary { color: var(--text-secondary); }
-    .text-hig-tertiary { color: var(--text-tertiary); }
-    .text-hig-accent { color: var(--accent); }
-    .bg-hig-accent { background-color: var(--accent); }
-    .bg-hig-accent-soft { background-color: var(--accent-soft); }
+    .text-primary-ink { color: var(--ink-primary); }
+    .text-secondary-ink { color: var(--ink-secondary); }
+    .text-muted-ink { color: var(--ink-muted); }
+    .text-gold { color: var(--accent-gold); }
+    .bg-gold-solid { background-color: var(--accent-gold); color: var(--accent-ink); }
+    .bg-gold-soft { background-color: var(--accent-gold-soft); }
 
-    /* Tactile iOS Slider */
-    input[type="range"].apple-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 44px;
-      background: transparent;
-      cursor: pointer;
-      touch-action: manipulation;
+    /* Precision Vernier Ruler Dial */
+    .vernier-shell {
+      position: relative;
+      height: 82px;
+      border-radius: 20px;
+      background-color: var(--dial-surface);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
-    input[type="range"].apple-slider::-webkit-slider-runnable-track {
-      height: 5px;
+    .vernier-shell:active {
+      cursor: grabbing;
+    }
+
+    .vernier-shell:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .vernier-fade-left,
+    .vernier-fade-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vernier-fade-left {
+      left: 0;
+      background: linear-gradient(to right, var(--dial-surface), transparent);
+    }
+
+    .vernier-fade-right {
+      right: 0;
+      background: linear-gradient(to left, var(--dial-surface), transparent);
+    }
+
+    .vernier-needle {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      transform: translateX(-50%);
+      background: var(--accent-gold);
       border-radius: 999px;
-      background: var(--track-bg);
+      z-index: 3;
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(212, 148, 58, 0.45);
     }
 
-    input[type="range"].apple-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 28px;
-      width: 28px;
+    .vernier-needle::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--thumb-bg);
-      box-shadow: var(--thumb-shadow);
-      margin-top: -11.5px;
-      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background: var(--accent-gold);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
-    input[type="range"].apple-slider:active::-webkit-slider-thumb {
-      transform: scale(1.08);
+    /* Warm Acoustic Stage Visualizer */
+    .acoustic-stage {
+      background: radial-gradient(120% 100% at 50% 0%, var(--stage-bg-start) 0%, var(--stage-bg-end) 100%);
+      border: 1px solid var(--stage-rim);
+      position: relative;
+      overflow: hidden;
     }
 
-    input[type="range"].apple-slider::-moz-range-track {
-      height: 5px;
-      border-radius: 999px;
-      background: var(--track-bg);
+    .acoustic-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 22%, rgba(223, 163, 76, 0.16), transparent 65%);
+      pointer-events: none;
     }
 
-    input[type="range"].apple-slider::-moz-range-thumb {
-      height: 28px;
-      width: 28px;
-      border: none;
-      border-radius: 50%;
-      background: var(--thumb-bg);
-      box-shadow: var(--thumb-shadow);
+    .stage-arc-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -48px;
+      height: 92px;
+      border-top: 1px dashed rgba(223, 163, 76, 0.28);
+      border-radius: 50% 50% 0 0;
+      pointer-events: none;
     }
 
-    /* Smooth Apple HIG Accordion Grid Transition */
-    .accordion-shell {
+    @keyframes nodeAppear {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stage-node {
+      animation: nodeAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Smooth accordion animation */
+    .expand-shell {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
@@ -180,23 +256,23 @@
         opacity 0.24s ease;
     }
 
-    .accordion-shell.is-open {
+    .expand-shell.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
     }
 
-    .accordion-inner {
+    .expand-inner {
       overflow: hidden;
       min-height: 0;
     }
 
-    /* Rounded Pill Chevron Disclosure Badge */
-    .disclosure-pill {
-      width: 30px;
-      height: 30px;
+    /* Balanced SF-style chevron inside circular pill */
+    .chevron-pill {
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
-      background-color: var(--bg-fill);
-      color: var(--text-secondary);
+      background-color: var(--bg-control);
+      color: var(--ink-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -207,53 +283,29 @@
         transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .disclosure-pill.is-open {
-      background-color: var(--accent-soft);
-      color: var(--accent);
+    .chevron-pill.is-open {
+      background-color: var(--accent-gold-soft);
+      color: var(--accent-gold);
       transform: rotate(180deg);
     }
 
-    /* Safe-area aware floating bottom dock */
-    .liquid-dock {
+    .safe-dock {
       padding-bottom: calc(14px + env(safe-area-inset-bottom));
     }
 
-    /* Modal sheet bottom padding for iPhone Safari */
     .sheet-scroll {
       padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
 
-    /* 2x2 Mobile Grid on iPhone <= 520px, 4-col on larger screens */
-    .rate-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .rate-tier-grid {
+    .rate-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.5rem;
+      gap: 0.625rem;
     }
 
-    .rate-tier-cell {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.375rem;
-    }
-
-    @media (max-width: 520px) {
-      .rate-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.125rem;
-      }
-
-      .rate-tier-grid {
+    @media (max-width: 540px) {
+      .rate-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.625rem;
       }
     }
 
@@ -261,180 +313,269 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-32 sm:pb-36">
+<body class="min-h-screen flex flex-col pb-40 sm:pb-44">
 
-  <!-- Top Navigation Bar with Obvious Interactive Brand Entry Field, Client View Toggle & Rates -->
-  <header id="topHeader" class="sticky top-0 z-30 hig-glass border-b">
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 min-h-[64px] py-2 flex items-center justify-between gap-2.5">
-      <!-- Blank Default Brand Entry Field waiting for user input -->
-      <div class="min-w-0 flex-1 max-w-[330px]">
-        <div class="relative flex items-center">
-          <svg class="w-4 h-4 text-hig-accent absolute left-3 pointer-events-none shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
-          <input id="brandInput" type="text" value=""
-            placeholder="Enter production / artist name..."
-            aria-label="Production or artist name"
-            class="w-full min-h-[42px] pl-9 pr-8 rounded-2xl bg-[var(--bg-fill)] border border-[var(--hairline)] text-sm sm:text-[15px] font-semibold tracking-tight text-hig-primary placeholder:text-hig-tertiary placeholder:font-normal focus:bg-[var(--bg-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition" />
-          <button id="clearBrandBtn" type="button" aria-label="Clear production or artist name"
-            class="hidden absolute right-2 w-6 h-6 rounded-full hig-secondary text-hig-tertiary hover:text-hig-primary text-[11px] font-semibold items-center justify-center transition">
-            ✕
+  <!-- ===================================================================== -->
+  <!-- TOP STUDIO BAR: BLANK-BY-DEFAULT BRAND FIELD + HAPTIC SOUND + CLIENT VIEW + RATES -->
+  <!-- ===================================================================== -->
+  <header id="topHeader" class="sticky top-0 z-30 studio-glass border-b">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <span class="text-xs font-bold uppercase tracking-[0.14em] text-muted-ink">Ensemble Studio</span>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Tactile Click Sound Toggle -->
+          <button id="soundToggleBtn" type="button" aria-pressed="true" aria-label="Toggle tactile dial click sound"
+            class="min-h-[44px] px-3 rounded-full studio-control hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-primary-ink transition inline-flex items-center gap-1.5">
+            <svg id="soundOnIcon" class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="soundOffIcon" class="hidden w-4 h-4 text-muted-ink shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+            <span id="soundToggleLabel" class="hidden sm:inline">Ticks On</span>
+          </button>
+
+          <!-- Client View Toggle -->
+          <button id="clientViewBtn" type="button" aria-pressed="false" aria-label="Toggle Client View"
+            class="min-h-[44px] px-3.5 rounded-full studio-control hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span id="clientViewLabel">Client View</span>
+          </button>
+
+          <!-- Start Over -->
+          <button id="startOverBtn" type="button" aria-label="Start Over"
+            class="min-h-[44px] px-3 rounded-full studio-control hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Start Over</span>
+          </button>
+
+          <!-- Rate Settings -->
+          <button id="openRatesBtn" type="button" aria-label="Rate Settings"
+            class="min-h-[44px] px-3.5 rounded-full studio-control hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-primary-ink transition inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Rates</span>
           </button>
         </div>
-        <p class="text-[11px] text-hig-tertiary leading-tight mt-1 px-1 truncate">Live Ensemble Configurator</p>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Client View Toggle -->
-        <button id="clientViewToggleBtn" type="button" aria-pressed="false"
-          title="Toggle Client View (hides internal margins and rate controls)"
-          class="min-h-[42px] px-3 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs font-semibold text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
-          <svg id="clientViewIcon" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-          </svg>
-          <span id="clientViewLabel" class="hidden sm:inline">Client View</span>
-        </button>
-
-        <!-- Rates Settings Button (Hidden in Client View) -->
-        <button id="openRatesBtn" type="button"
-          class="min-h-[42px] px-3.5 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition inline-flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
-          <span>Rates</span>
+      <!-- Blank-by-Default Production / Artist Name Pill Entry Field -->
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-gold absolute left-4 pointer-events-none shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        <input id="brandInput" type="text" value=""
+          placeholder="Enter production or artist name..."
+          aria-label="Production or artist name"
+          class="w-full min-h-[52px] pl-11 pr-11 rounded-full studio-card text-base font-semibold text-primary-ink placeholder:text-muted-ink placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)] transition" />
+        <button id="clearBrandBtn" type="button" aria-label="Clear production name"
+          class="hidden absolute right-2.5 w-8 h-8 rounded-full studio-control text-muted-ink hover:text-primary-ink text-xs font-bold items-center justify-center transition">
+          ✕
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Floating Status Toast -->
+  <!-- Confirmation Toast -->
   <div id="toast" role="status" aria-live="polite"
-    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-1">
-    <div class="px-4 py-2 rounded-full hig-glass border shadow-lg text-xs font-medium text-hig-primary flex items-center gap-2 whitespace-nowrap">
-      <span id="toastIcon" class="text-hig-accent font-bold">✓</span>
-      <span id="toastMsg">Copied to clipboard</span>
+    class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
+    <div class="px-5 py-3 rounded-full studio-glass border shadow-xl text-sm font-semibold text-primary-ink flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon" class="text-gold font-bold">✓</span>
+      <span id="toastMsg">Ready</span>
     </div>
   </div>
 
-  <!-- Main Workspace -->
-  <main id="app" class="max-w-2xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 space-y-5">
+  <!-- Main Configurator Surface -->
+  <main id="app" class="max-w-2xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-6">
 
     <!-- =================================================================== -->
-    <!-- STEP 1: BUDGET, GENRE & ENSEMBLE SIZE SELECTOR                      -->
+    <!-- 1. PRECISION BUDGET DIAL (₹1,000 GRADUATIONS + HAPTICS) & STEPPERS  -->
     <!-- =================================================================== -->
-    <section aria-label="Budget and Vibe Selector" class="hig-surface rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Client Budget</span>
+    <section aria-label="Target Budget Dial" class="studio-card rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink">Target Budget · ₹1,000 Steps</span>
+        <span class="text-xs font-semibold text-gold">Swipe dial or tap</span>
+      </div>
 
-        <div class="relative shrink-0" style="min-width: 138px; width: 150px;">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-hig-tertiary text-sm font-semibold pointer-events-none">₹</span>
+      <!-- Hero Rolling Rupee Readout + Direct Tap-to-Type Box -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div id="budgetHeroDisplay" class="text-[38px] sm:text-[42px] leading-none font-bold tracking-tight tabular-nums text-primary-ink">₹1,00,000</div>
+          <p id="budgetStatusLine" class="text-sm sm:text-base font-semibold text-secondary-ink mt-2">
+            Sufi Full-Rhythm Septet (7 Artists) · ₹2,000 under budget
+          </p>
+        </div>
+
+        <div class="relative shrink-0" style="min-width: 162px;">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-ink text-lg font-bold pointer-events-none">₹</span>
           <input id="budgetInput" type="text" inputmode="numeric" value="1,00,000"
-            aria-label="Enter client budget in rupees"
-            class="w-full min-h-[44px] pl-8 pr-3.5 rounded-2xl hig-fill text-right text-base font-bold text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            aria-label="Direct target budget input"
+            class="w-full min-h-[52px] pl-9 pr-4 rounded-2xl studio-control text-right text-lg font-bold text-primary-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]" />
         </div>
       </div>
 
-      <div>
-        <div id="budgetHeroDisplay" class="text-[36px] leading-none font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</div>
-        <p id="budgetStatusLine" class="text-xs sm:text-sm font-medium text-hig-secondary mt-2">
-          Sufi Full-Rhythm Septet (7P) · ₹2,000 under budget
-        </p>
-      </div>
+      <!-- Bespoke Horizontal Vernier Precision Dial -->
+      <div class="space-y-3">
+        <div id="vernierDial" role="slider" tabindex="0"
+          aria-label="Precision budget ruler dial in 1,000 rupee graduations"
+          aria-valuemin="23000" aria-valuemax="600000" aria-valuenow="100000"
+          class="vernier-shell">
+          <div class="vernier-fade-left"></div>
+          <div class="vernier-fade-right"></div>
+          <div class="vernier-needle" aria-hidden="true"></div>
+          <canvas id="vernierCanvas" class="w-full h-full block"></canvas>
+        </div>
 
-      <div class="space-y-2">
-        <input id="budgetSlider" type="range" min="23100" max="600000" step="1000" value="100000"
-          aria-label="Client budget slider" class="apple-slider" />
+        <!-- Flanking Precision Steppers (-₹5k, -₹1k, +₹1k, +₹5k) -->
+        <div class="grid grid-cols-4 gap-2">
+          <button id="stepDown5kBtn" type="button" aria-label="Decrease budget by 5,000 rupees"
+            class="min-h-[52px] rounded-2xl studio-control hover:opacity-85 active:scale-[0.98] text-sm font-bold text-primary-ink tabular-nums transition">
+            − ₹5,000
+          </button>
+          <button id="stepDown1kBtn" type="button" aria-label="Decrease budget by 1,000 rupees"
+            class="min-h-[52px] rounded-2xl studio-control hover:opacity-85 active:scale-[0.98] text-sm font-bold text-secondary-ink hover:text-primary-ink tabular-nums transition">
+            − ₹1,000
+          </button>
+          <button id="stepUp1kBtn" type="button" aria-label="Increase budget by 1,000 rupees"
+            class="min-h-[52px] rounded-2xl studio-control hover:opacity-85 active:scale-[0.98] text-sm font-bold text-secondary-ink hover:text-primary-ink tabular-nums transition">
+            + ₹1,000
+          </button>
+          <button id="stepUp5kBtn" type="button" aria-label="Increase budget by 5,000 rupees"
+            class="min-h-[52px] rounded-2xl studio-control hover:opacity-85 active:scale-[0.98] text-sm font-bold text-primary-ink tabular-nums transition">
+            + ₹5,000
+          </button>
+        </div>
 
+        <!-- 4 Quick-Pick Budget Landmarks -->
         <div class="grid grid-cols-4 gap-2">
           <button type="button" data-budget="35000"
-            class="budget-chip min-h-[44px] rounded-2xl hig-fill text-xs sm:text-sm font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">
+            class="budget-chip min-h-[52px] rounded-2xl studio-control text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums">
             ₹35k
           </button>
           <button type="button" data-budget="60000"
-            class="budget-chip min-h-[44px] rounded-2xl hig-fill text-xs sm:text-sm font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">
+            class="budget-chip min-h-[52px] rounded-2xl studio-control text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums">
             ₹60k
           </button>
           <button type="button" data-budget="100000"
-            class="budget-chip min-h-[44px] rounded-2xl bg-hig-accent text-white text-xs sm:text-sm font-semibold transition tabular-nums">
+            class="budget-chip min-h-[52px] rounded-2xl bg-gold-solid text-sm font-bold transition tabular-nums">
             ₹1L
           </button>
           <button type="button" data-budget="150000"
-            class="budget-chip min-h-[44px] rounded-2xl hig-fill text-xs sm:text-sm font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">
+            class="budget-chip min-h-[52px] rounded-2xl studio-control text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums">
             ₹1.5L
           </button>
         </div>
       </div>
 
-      <!-- Genre Pills & Ensemble Size Strip (All Sizes + 2P..10P) -->
-      <div class="pt-2 hig-hairline-t space-y-2.5">
-        <div id="genreSegments" role="tablist" aria-label="Musical genre"
-          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <!-- Genre & Stage Size Filter Strips -->
+      <div class="pt-4 hairline-t space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink">Genre</span>
+          <span class="text-xs font-medium text-muted-ink">2P to 10P Ensembles</span>
+        </div>
+
+        <div id="genreSegments" role="tablist" aria-label="Musical Genre"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar">
           <button type="button" data-genre="All" role="tab" aria-selected="true"
-            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
             <span>All</span>
           </button>
           <button type="button" data-genre="Ghazal" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
             </svg>
             <span>Ghazal</span>
           </button>
           <button type="button" data-genre="Sufi" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
             <span>Sufi</span>
           </button>
           <button type="button" data-genre="Bollywood" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
             </svg>
             <span>Bollywood</span>
           </button>
           <button type="button" data-genre="Fusion" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-9 2 3h4" />
             </svg>
             <span>Fusion</span>
           </button>
         </div>
 
-        <div id="sizeSegments" role="tablist" aria-label="Ensemble size"
-          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div id="sizeSegments" role="tablist" aria-label="Stage Size"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
           <!-- Populated dynamically -->
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 2: NAMED CATALOG LINEUPS SORTED BY CLOSEST BUDGET MATCH        -->
+    <!-- 2. INTERACTIVE ACOUSTIC STAGE FORMATION PREVIEW                     -->
     <!-- =================================================================== -->
-    <section aria-label="Catalog Lineups Sorted by Budget Fit" class="space-y-3">
-      <div class="flex items-center justify-between px-1 gap-2">
-        <span id="catalogSectionHeader" class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">
-          All Genres · Sorted by Budget Match
-        </span>
-        <span id="catalogCountLabel" class="text-[11px] font-medium text-hig-tertiary tabular-nums">
+    <section aria-label="Live Stage Formation Preview" class="acoustic-stage rounded-3xl p-5 sm:p-6 shadow-md text-white space-y-4">
+      <div class="flex items-start justify-between gap-3 relative z-10">
+        <div>
+          <span id="stageGenreTag" class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#f0b762]">
+            Sufi · 7-Piece Ensemble
+          </span>
+          <h2 id="stageEnsembleTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+            Sufi Full-Rhythm Septet
+          </h2>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-[11px] uppercase tracking-wider text-white/60 block">Estimate</span>
+          <span id="stageEstimateBadge" class="text-lg sm:text-xl font-bold text-[#f0b762] tabular-nums">₹98,000</span>
+        </div>
+      </div>
+
+      <!-- Acoustic Stage Musician Nodes -->
+      <div id="stageFormationCanvas" class="relative z-10 space-y-2.5 pt-1 pb-2">
+        <!-- Populated dynamically with front, mid, and rhythm stage arcs -->
+      </div>
+
+      <div class="stage-arc-line" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. NAMED CATALOG LINEUPS SORTED BY CLOSEST BUDGET FIT               -->
+    <!-- =================================================================== -->
+    <section aria-label="Matching Catalog Lineups" class="space-y-3">
+      <div class="flex items-center justify-between px-1 gap-2 flex-wrap">
+        <h2 id="catalogSectionHeader" class="text-base sm:text-lg font-bold text-primary-ink">
+          Closest Catalog Lineups
+        </h2>
+        <span id="catalogCountLabel" class="text-xs sm:text-sm font-semibold text-muted-ink tabular-nums">
           Showing 4 of 41
         </span>
       </div>
 
-      <div id="catalogCardsContainer" class="space-y-2.5">
+      <div id="catalogCardsContainer" class="space-y-3">
         <!-- Populated dynamically -->
       </div>
 
       <button id="toggleShowAllBtn" type="button" aria-expanded="false"
-        class="hidden w-full min-h-[48px] px-4 rounded-2xl hig-surface hover:opacity-85 active:scale-[0.99] text-xs sm:text-sm font-semibold text-hig-accent transition shadow-sm items-center justify-center gap-2">
-        <span id="toggleShowAllChevron" class="disclosure-pill w-6 h-6">
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        class="hidden w-full min-h-[54px] px-5 rounded-3xl studio-card hover:opacity-90 active:scale-[0.99] text-sm sm:text-base font-bold text-gold transition shadow-sm items-center justify-center gap-2.5">
+        <span id="toggleShowAllChevron" class="chevron-pill w-8 h-8">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5.5 7.75L10 12.25L14.5 7.75" />
           </svg>
         </span>
@@ -443,60 +584,60 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 3: ENSEMBLE ARTISTS, EVENT DETAILS & INTERNAL BREAKDOWN       -->
+    <!-- 4. COLLAPSIBLE STUDIO DRAWERS (VIEWPORT-CENTERED ON EXPAND)         -->
     <!-- =================================================================== -->
-    <section aria-label="Ensemble Customization, Event Details and Breakdown" class="space-y-3">
+    <section aria-label="Studio Fine-Tuning and Proposal Tools" class="space-y-3.5">
 
-      <!-- Panel 1: Customize Artist Tiers (Smooth Expand + Centering on Expand) -->
-      <div id="fineTuneCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+      <!-- Drawer 1: Adjust Artist Pay & Hold Selection -->
+      <div id="fineTuneCard" class="studio-card rounded-3xl overflow-hidden shadow-sm">
         <button id="toggleFineTuneBtn" type="button" aria-expanded="false"
-          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          class="w-full min-h-[70px] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left hover:opacity-90 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-sm sm:text-base font-semibold text-hig-primary">Customize Artist Tiers</span>
-                <span id="fineTuneBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">Held</span>
+                <span class="text-base font-bold text-primary-ink">Adjust Artist Pay</span>
+                <span id="fineTuneBadge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--warm-soft)] text-[var(--warm)]">Held</span>
               </div>
-              <span id="fineTuneSubtitle" class="text-xs text-hig-secondary block mt-0.5">Adjust individual musician honorariums or hold selections</span>
+              <span id="fineTuneSubtitle" class="text-xs sm:text-sm text-secondary-ink block mt-0.5">Ensemble balance, individual slabs & Hold selection</span>
             </div>
           </div>
 
-          <span id="fineTuneChevron" class="disclosure-pill" aria-hidden="true">
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <span id="fineTuneChevron" class="chevron-pill" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5.5 7.75L10 12.25L14.5 7.75" />
             </svg>
           </span>
         </button>
 
-        <div id="fineTuneAccordion" class="accordion-shell">
-          <div class="accordion-inner">
-            <div class="hig-hairline-t">
-              <!-- Ensemble Balance Selector -->
-              <div class="p-4 sm:px-6 hig-fill hig-hairline-b space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Balance</span>
+        <div id="fineTuneAccordion" class="expand-shell">
+          <div class="expand-inner">
+            <div class="hairline-t">
+              <!-- Two-Level Hold Selection: Ensemble Balance Bar -->
+              <div class="p-5 sm:px-6 studio-elevated hairline-b space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink">Ensemble Balance</span>
                   <button id="resetHoldsBtn" type="button"
-                    class="hidden min-h-[34px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-accent hover:opacity-85 transition">
+                    class="hidden min-h-[44px] px-4 rounded-full studio-card text-xs sm:text-sm font-bold text-gold hover:opacity-85 transition">
                     Release Holds
                   </button>
                 </div>
 
-                <div role="group" aria-label="Ensemble Balance" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-surface">
-                  <button type="button" data-balance-level="auto" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold transition">Auto</button>
-                  <button type="button" data-balance-level="base" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Base</button>
-                  <button type="button" data-balance-level="mid" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Mid</button>
-                  <button type="button" data-balance-level="senior" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Senior</button>
-                  <button type="button" data-balance-level="peak" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Peak</button>
+                <div role="group" aria-label="Ensemble balance level" class="grid grid-cols-5 gap-1.5 p-1.5 rounded-2xl studio-card">
+                  <button type="button" data-balance-level="auto" class="ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-bold transition">Auto</button>
+                  <button type="button" data-balance-level="base" class="ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-semibold transition">Base</button>
+                  <button type="button" data-balance-level="mid" class="ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-semibold transition">Mid</button>
+                  <button type="button" data-balance-level="senior" class="ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-semibold transition">Senior</button>
+                  <button type="button" data-balance-level="peak" class="ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-semibold transition">Peak</button>
                 </div>
               </div>
 
-              <!-- Individual Ensemble Musician Rows -->
-              <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
+              <!-- Musician Rows -->
+              <div id="artistRowsContainer" class="divide-y divide-[var(--border-hairline)]">
                 <!-- Populated dynamically -->
               </div>
             </div>
@@ -504,117 +645,115 @@
         </div>
       </div>
 
-      <!-- Panel 2: Event Details & Quote Preview (Smooth Expand + Centering on Expand) -->
-      <div id="eventDetailsCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+      <!-- Drawer 2: Event Notes & Quote Preview -->
+      <div id="eventDetailsCard" class="studio-card rounded-3xl overflow-hidden shadow-sm">
         <button id="toggleEventPanelBtn" type="button" aria-expanded="false"
-          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          class="w-full min-h-[70px] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left hover:opacity-90 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
             <div class="min-w-0">
-              <span class="text-sm sm:text-base font-semibold text-hig-primary block">Event Details & Quote Preview</span>
-              <span class="text-xs text-hig-secondary block mt-0.5">Show type presets, venue, local vs. outstation & client message</span>
+              <span class="text-base font-bold text-primary-ink block">Event Notes & Quote Preview</span>
+              <span class="text-xs sm:text-sm text-secondary-ink block mt-0.5">Show format, travel logistics, client name & message preview</span>
             </div>
           </div>
 
-          <span id="eventPanelChevron" class="disclosure-pill" aria-hidden="true">
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <span id="eventPanelChevron" class="chevron-pill" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5.5 7.75L10 12.25L14.5 7.75" />
             </svg>
           </span>
         </button>
 
-        <div id="eventDetailsAccordion" class="accordion-shell">
-          <div class="accordion-inner">
-            <div class="p-4 sm:p-6 hig-hairline-t space-y-4">
-              <!-- Quick Show-Type Presets -->
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary block">Show Format Preset</span>
-                <div id="showPresetChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  <button type="button" data-show-preset="House Baithak" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">House Baithak</button>
-                  <button type="button" data-show-preset="Wedding / Sangeet" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Wedding / Sangeet</button>
-                  <button type="button" data-show-preset="Corporate Gala" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Corporate Gala</button>
-                  <button type="button" data-show-preset="Club / Lounge" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Club / Lounge</button>
+        <div id="eventDetailsAccordion" class="expand-shell">
+          <div class="expand-inner">
+            <div class="p-5 sm:p-6 hairline-t space-y-5">
+              <!-- Show-Type Presets -->
+              <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink block">Show Format</span>
+                <div id="showPresetChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  <button type="button" data-show-preset="House Baithak" class="show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">House Baithak</button>
+                  <button type="button" data-show-preset="Wedding / Sangeet" class="show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">Wedding / Sangeet</button>
+                  <button type="button" data-show-preset="Corporate Gala" class="show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">Corporate Gala</button>
+                  <button type="button" data-show-preset="Club / Lounge" class="show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">Club / Lounge</button>
                 </div>
               </div>
 
-              <!-- Local vs Outstation Toggle -->
-              <div class="flex items-center justify-between gap-3 flex-wrap">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Travel Zone</span>
-                <div role="tablist" aria-label="Travel zone" class="grid grid-cols-2 p-1 rounded-xl hig-fill">
+              <!-- Local vs Outstation Logistics Toggle -->
+              <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink block">Logistics</span>
+                <div role="tablist" aria-label="Travel logistics" class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl studio-control">
                   <button id="travelLocalBtn" type="button" role="tab" aria-selected="true"
-                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
+                    class="min-h-[48px] px-4 rounded-xl text-sm font-bold studio-card text-primary-ink shadow-sm transition">
                     Local · Mumbai
                   </button>
                   <button id="travelOutstationBtn" type="button" role="tab" aria-selected="false"
-                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+                    class="min-h-[48px] px-4 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">
                     Outstation · Travel & Stay Extra
                   </button>
                 </div>
               </div>
 
-              <!-- Client, Date & Venue Inputs -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Client Name & Event Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label for="clientNameInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Client Name</label>
+                  <label for="clientNameInput" class="block text-sm font-bold text-secondary-ink mb-1.5">Client Name</label>
                   <input id="clientNameInput" type="text" placeholder="e.g. Kapoor Family"
-                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                    class="w-full min-h-[52px] px-4 rounded-2xl studio-control text-base text-primary-ink focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]" />
                 </div>
                 <div>
-                  <label for="eventDateInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Event Date</label>
-                  <input id="eventDateInput" type="text" placeholder="e.g. 14 Dec 2026"
-                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
-                </div>
-                <div>
-                  <label for="venueCityInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Venue / City</label>
-                  <input id="venueCityInput" type="text" placeholder="e.g. Taj Palace, Mumbai"
-                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                  <label for="eventDateInput" class="block text-sm font-bold text-secondary-ink mb-1.5">Event Date & Venue</label>
+                  <input id="eventDateInput" type="text" placeholder="e.g. 18 Dec · Juhu, Mumbai"
+                    class="w-full min-h-[52px] px-4 rounded-2xl studio-control text-base text-primary-ink focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]" />
                 </div>
               </div>
 
               <!-- Formatted Client Proposal Preview -->
-              <pre id="clientQuotePreviewText"
-                class="p-4 rounded-2xl hig-fill text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
+              <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-muted-ink block">Client Proposal Preview</span>
+                <pre id="clientQuotePreviewText"
+                  class="p-4 sm:p-5 rounded-2xl studio-elevated text-sm sm:text-base leading-relaxed text-primary-ink whitespace-pre-wrap font-sans select-all"></pre>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Panel 3: Internal Margin Breakdown (Hidden in Client View, Smooth Expand + Centering) -->
-      <div id="internalBreakdownCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
-        <button id="toggleInternalPanelBtn" type="button" aria-expanded="false"
-          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <!-- Drawer 3: Internal Pay Split (Hidden in Client View) -->
+      <div id="paySplitCard" class="studio-card rounded-3xl overflow-hidden shadow-sm">
+        <button id="togglePaySplitBtn" type="button" aria-expanded="false"
+          class="w-full min-h-[70px] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left hover:opacity-90 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
               </svg>
             </div>
             <div class="min-w-0">
-              <span class="text-sm sm:text-base font-semibold text-hig-primary block">Internal Margin Breakdown</span>
-              <span id="internalBreakdownSubtitle" class="text-xs text-hig-secondary block mt-0.5">Net artist payouts & progressive agency margin</span>
+              <span class="text-base font-bold text-primary-ink block">Internal Pay Split</span>
+              <span id="paySplitSubtitle" class="text-xs sm:text-sm text-secondary-ink block mt-0.5">Artist Pay · Agency Share · Client Total</span>
             </div>
           </div>
 
-          <span id="internalPanelChevron" class="disclosure-pill" aria-hidden="true">
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <span id="paySplitChevron" class="chevron-pill" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5.5 7.75L10 12.25L14.5 7.75" />
             </svg>
           </span>
         </button>
 
-        <div id="internalBreakdownAccordion" class="accordion-shell">
-          <div class="accordion-inner">
-            <div class="p-4 sm:p-6 hig-hairline-t space-y-3">
-              <pre id="internalBreakdownText"
-                class="p-4 rounded-2xl hig-fill text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
+        <div id="paySplitAccordion" class="expand-shell">
+          <div class="expand-inner">
+            <div class="p-5 sm:p-6 hairline-t space-y-4">
+              <pre id="paySplitText"
+                class="p-4 sm:p-5 rounded-2xl studio-elevated text-sm sm:text-base leading-relaxed text-primary-ink whitespace-pre-wrap font-sans select-all"></pre>
               <div class="flex justify-end">
-                <button id="copyInternalBtn" type="button"
-                  class="min-h-[40px] px-4 rounded-full hig-fill text-xs font-semibold text-hig-primary hover:opacity-85 transition">
-                  Copy Internal Breakdown
+                <button id="copyPaySplitBtn" type="button"
+                  class="min-h-[52px] px-5 rounded-2xl studio-control text-sm font-bold text-primary-ink hover:opacity-85 transition">
+                  Copy Internal Split
                 </button>
               </div>
             </div>
@@ -626,170 +765,198 @@
 
   </main>
 
-  <!-- Floating Bottom Dock with Share, WhatsApp & Copy Quote -->
-  <footer id="bottomDock" class="fixed bottom-0 inset-x-0 z-30 hig-glass border-t pt-3 px-4 sm:px-6 liquid-dock">
+  <!-- ===================================================================== -->
+  <!-- FIXED LIQUID GLASS BOTTOM DOCK: ROLLING CLIENT TOTAL + WHATSAPP + SHARE + COPY -->
+  <!-- ===================================================================== -->
+  <footer id="bottomDock" class="fixed bottom-0 inset-x-0 z-30 studio-glass border-t pt-3 px-4 sm:px-6 safe-dock">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
       <div class="min-w-0">
-        <div id="dockTotalDisplay" class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-hig-primary">₹98,000</div>
-        <div id="dockSummaryDisplay" class="text-xs font-medium text-hig-secondary truncate mt-0.5">Sufi Full-Rhythm Septet · 7P</div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-ink">Client Total</div>
+        <div id="dockTotalDisplay" class="text-2xl sm:text-[28px] leading-tight font-bold tracking-tight tabular-nums text-primary-ink">₹98,000</div>
+        <div id="dockSummaryDisplay" class="text-xs sm:text-sm font-semibold text-secondary-ink truncate">Sufi Full-Rhythm Septet · 7 Artists</div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="whatsappQuoteLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send quote on WhatsApp"
+          class="min-h-[52px] px-3.5 sm:px-4 rounded-2xl bg-[#1f9d55] text-white text-sm font-bold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .11 5.35.11 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.28-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.46-8.41zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 201-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
         <button id="shareQuoteBtn" type="button" aria-label="Share quote"
-          class="min-h-[44px] px-3 sm:px-3.5 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          class="min-h-[52px] w-[52px] sm:w-auto sm:px-4 rounded-2xl studio-control text-primary-ink text-sm font-bold hover:opacity-85 active:scale-[0.98] transition inline-flex items-center justify-center gap-1.5">
+          <svg class="w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
           </svg>
           <span class="hidden sm:inline">Share</span>
         </button>
 
-        <a id="whatsappQuoteLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send quote on WhatsApp"
-          class="min-h-[44px] px-3 sm:px-3.5 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .11 5.35.11 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.28-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.46-8.41zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-
         <button id="copyQuoteBtn" type="button"
-          class="min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
+          class="min-h-[52px] px-4 sm:px-5 rounded-2xl bg-gold-solid text-sm font-bold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span>Copy Quote</span>
+          <span>Copy</span>
         </button>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- RATE SETTINGS MODAL (2x2 MOBILE TIER GRID & SAFE-AREA PADDING)        -->
+  <!-- RATE SETTINGS MODAL                                                   -->
   <!-- ===================================================================== -->
   <div id="ratesModal" role="dialog" aria-modal="true" aria-labelledby="ratesModalTitle"
-    class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
-    <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 sheet-scroll space-y-5 shadow-2xl max-h-[88dvh] overflow-y-auto">
+    class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm p-0 sm:p-4">
+    <div class="studio-card w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 sheet-scroll space-y-5 shadow-2xl max-h-[88dvh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="ratesModalTitle" class="text-lg font-bold text-hig-primary">Rate Settings</h2>
-          <p class="text-xs text-hig-secondary mt-0.5">Progressive agency margin and net artist honorariums (INR per show).</p>
+          <h2 id="ratesModalTitle" class="text-xl font-bold text-primary-ink">Rate Settings</h2>
+          <p class="text-sm text-secondary-ink mt-0.5">Agency share brackets and per-show artist slabs in INR.</p>
         </div>
         <button id="closeRatesBtn" type="button" aria-label="Close rate settings"
-          class="w-11 h-11 rounded-full hig-fill text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold shrink-0">✕</button>
+          class="w-12 h-12 rounded-full studio-control text-secondary-ink hover:text-primary-ink flex items-center justify-center text-base font-bold shrink-0">✕</button>
       </div>
 
-      <!-- Agency Margin: Auto Marginal (10% / 15% / 20%) vs. Manual Flat Override -->
-      <div class="p-4 rounded-2xl hig-fill space-y-3">
+      <!-- Agency Share: Progressive Marginal Brackets vs. Manual Flat Override -->
+      <div class="p-4 sm:p-5 rounded-2xl studio-elevated space-y-3.5">
         <div>
-          <span class="text-sm font-semibold text-hig-primary block">Agency Margin</span>
-          <span class="text-[11px] text-hig-tertiary block mt-0.5">Smooth progressive brackets across net artist payouts</span>
+          <span class="text-base font-bold text-primary-ink block">Agency Share</span>
+          <span class="text-sm text-secondary-ink block mt-0.5">Client totals round cleanly to the nearest ₹1,000</span>
         </div>
 
-        <div role="tablist" aria-label="Commission mode" class="grid grid-cols-2 p-1 rounded-xl hig-surface">
+        <div role="tablist" aria-label="Agency share mode" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1.5 rounded-2xl studio-card">
           <button id="commModeMarginalBtn" type="button" role="tab" aria-selected="true"
-            class="min-h-[40px] px-2 rounded-lg text-xs font-semibold bg-hig-accent text-white shadow-sm transition">
-            Auto Marginal (10/15/20%)
+            class="min-h-[48px] px-3 rounded-xl text-sm font-bold bg-gold-solid shadow-sm transition">
+            Marginal (10% / 15% / 20%)
           </button>
           <button id="commModeFlatBtn" type="button" role="tab" aria-selected="false"
-            class="min-h-[40px] px-2 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
-            Manual Flat Rate
+            class="min-h-[48px] px-3 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">
+            Manual Flat Override
           </button>
         </div>
 
-        <div id="marginalDetailsBox" class="p-3 rounded-xl hig-surface space-y-1.5 text-xs">
-          <div class="flex justify-between text-hig-secondary">
-            <span>First ₹40,000 net artist fees</span>
-            <span class="font-semibold text-hig-primary tabular-nums">10%</span>
+        <div id="marginalDetailsBox" class="p-3.5 rounded-2xl studio-card space-y-2 text-sm">
+          <div class="flex justify-between text-secondary-ink">
+            <span>First ₹40,000 of artist pay</span>
+            <span class="font-bold text-primary-ink tabular-nums">10%</span>
           </div>
-          <div class="flex justify-between text-hig-secondary">
-            <span>₹40,001 to ₹80,000 net</span>
-            <span class="font-semibold text-hig-primary tabular-nums">15%</span>
+          <div class="flex justify-between text-secondary-ink">
+            <span>₹40,001 to ₹80,000 of artist pay</span>
+            <span class="font-bold text-primary-ink tabular-nums">15%</span>
           </div>
-          <div class="flex justify-between text-hig-secondary">
-            <span>Above ₹80,000 net</span>
-            <span class="font-semibold text-hig-primary tabular-nums">20%</span>
+          <div class="flex justify-between text-secondary-ink">
+            <span>Above ₹80,000 of artist pay</span>
+            <span class="font-bold text-primary-ink tabular-nums">20%</span>
           </div>
         </div>
 
-        <div id="flatOverrideBox" class="hidden space-y-2.5 pt-1">
+        <div id="flatOverrideBox" class="hidden space-y-3 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-hig-secondary">Flat margin on net subtotal (5%–50%)</span>
-            <div class="relative shrink-0" style="width: 92px;">
+            <span class="text-sm font-semibold text-secondary-ink">Fixed agency percentage (5%–50%)</span>
+            <div class="relative shrink-0" style="width: 104px;">
               <input id="modalCommissionInput" type="number" min="5" max="50" step="1" value="15"
-                aria-label="Manual flat commission percentage"
-                class="w-full min-h-[44px] pl-3 pr-7 rounded-xl hig-surface text-right text-sm font-bold text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
-              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-hig-tertiary text-xs font-semibold pointer-events-none">%</span>
+                aria-label="Manual flat agency percentage"
+                class="w-full min-h-[52px] pl-3 pr-8 rounded-2xl studio-card text-right text-base font-bold text-primary-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-ink text-sm font-bold pointer-events-none">%</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" data-comm="10" class="modal-comm-chip min-h-[38px] px-3.5 rounded-full hig-surface text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">10% Flat</button>
-            <button type="button" data-comm="15" class="modal-comm-chip min-h-[38px] px-3.5 rounded-full bg-hig-accent text-white text-xs font-semibold transition tabular-nums">15% Flat</button>
-            <button type="button" data-comm="20" class="modal-comm-chip min-h-[38px] px-3.5 rounded-full hig-surface text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">20% Flat</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-comm="10" class="modal-comm-chip min-h-[46px] px-4 rounded-2xl studio-card text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums">10%</button>
+            <button type="button" data-comm="15" class="modal-comm-chip min-h-[46px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition tabular-nums">15%</button>
+            <button type="button" data-comm="20" class="modal-comm-chip min-h-[46px] px-4 rounded-2xl studio-card text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums">20%</button>
           </div>
         </div>
       </div>
 
-      <!-- Lead Vocalist 4-Step Honorarium Grid (2x2 on iPhone <= 520px) -->
-      <div class="p-4 rounded-2xl hig-fill space-y-3">
-        <div class="rate-card-header">
-          <span class="text-sm font-semibold text-hig-primary">Lead Vocals</span>
-          <span class="text-[11px] text-hig-tertiary">₹15,000 base · Editable tiers</span>
+      <!-- Lead Vocals 4-Step Slabs -->
+      <div class="p-4 sm:p-5 rounded-2xl studio-elevated space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-base font-bold text-primary-ink">Lead Vocals</span>
+          <span class="text-xs sm:text-sm font-medium text-muted-ink">₹15,000 minimum base</span>
         </div>
-        <div class="rate-tier-grid">
-          <div class="rate-tier-cell">
-            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Base</label>
-            <input data-lead-idx="0" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[44px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
+        <div class="rate-grid">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-muted-ink">Base</label>
+            <input data-lead-idx="0" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[50px] px-3 rounded-2xl studio-card text-base font-bold text-primary-ink tabular-nums" />
           </div>
-          <div class="rate-tier-cell">
-            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Mid</label>
-            <input data-lead-idx="1" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[44px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-muted-ink">Mid</label>
+            <input data-lead-idx="1" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[50px] px-3 rounded-2xl studio-card text-base font-bold text-primary-ink tabular-nums" />
           </div>
-          <div class="rate-tier-cell">
-            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Senior</label>
-            <input data-lead-idx="2" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[44px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-muted-ink">Senior</label>
+            <input data-lead-idx="2" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[50px] px-3 rounded-2xl studio-card text-base font-bold text-primary-ink tabular-nums" />
           </div>
-          <div class="rate-tier-cell">
-            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Peak</label>
-            <input data-lead-idx="3" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[44px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-muted-ink">Peak</label>
+            <input data-lead-idx="3" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[50px] px-3 rounded-2xl studio-card text-base font-bold text-primary-ink tabular-nums" />
           </div>
         </div>
       </div>
 
-      <!-- Ensemble Musicians Honorarium Reference (2x2 on iPhone <= 520px) -->
-      <div class="p-4 rounded-2xl hig-fill space-y-3">
-        <div class="rate-card-header">
-          <span class="text-sm font-semibold text-hig-primary">Ensemble Musicians</span>
-          <span class="text-[11px] text-hig-tertiary">Aligned with Lead Vocals</span>
+      <!-- Accompanying Artists Rate Reference -->
+      <div class="p-4 sm:p-5 rounded-2xl studio-elevated space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-base font-bold text-primary-ink">Accompanying Artists</span>
+          <span class="text-xs sm:text-sm font-medium text-muted-ink">Balanced with Lead Vocals</span>
         </div>
-        <div class="rate-tier-grid">
-          <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Tabla/Dholak, Sarangi, Keyboard</span>
-            <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹6k · ₹8k · ₹10k · ₹15k · ₹20k</span>
+        <div class="rate-grid">
+          <div class="p-3 rounded-2xl studio-card flex flex-col gap-1">
+            <span class="text-xs font-bold text-primary-ink leading-snug">Tabla or Dholak, Sarangi, Keyboard</span>
+            <span class="text-xs font-bold text-gold tabular-nums">₹6k · ₹8k · ₹10k · ₹15k · ₹20k</span>
           </div>
-          <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Rhythm/Lead Guitar</span>
-            <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹8k · ₹10k · ₹15k · ₹20k</span>
+          <div class="p-3 rounded-2xl studio-card flex flex-col gap-1">
+            <span class="text-xs font-bold text-primary-ink leading-snug">Rhythm or Lead Guitar</span>
+            <span class="text-xs font-bold text-gold tabular-nums">₹8k · ₹10k · ₹15k · ₹20k</span>
           </div>
-          <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Cajon</span>
-            <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹6k · ₹8k · ₹10k · ₹15k</span>
+          <div class="p-3 rounded-2xl studio-card flex flex-col gap-1">
+            <span class="text-xs font-bold text-primary-ink leading-snug">Cajon</span>
+            <span class="text-xs font-bold text-gold tabular-nums">₹6k · ₹8k · ₹10k · ₹15k</span>
           </div>
-          <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Drums, Bass, Violin, Featured Soloist</span>
-            <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹10k · ₹15k · ₹20k</span>
+          <div class="p-3 rounded-2xl studio-card flex flex-col gap-1">
+            <span class="text-xs font-bold text-primary-ink leading-snug">Drums, Bass, Violin, Featured Soloist</span>
+            <span class="text-xs font-bold text-gold tabular-nums">₹10k · ₹15k · ₹20k</span>
           </div>
         </div>
-        <div class="p-2.5 rounded-xl hig-surface flex items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold text-hig-primary">Backing Vocals (per vocalist)</span>
-          <span class="text-[11px] font-medium text-hig-accent tabular-nums">₹5k · ₹7k · ₹10k</span>
+        <div class="p-3 rounded-2xl studio-card flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-primary-ink">Backing Vocals (per vocalist)</span>
+          <span class="text-xs font-bold text-gold tabular-nums">₹5k · ₹7k · ₹10k</span>
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-3 pt-1">
-        <button id="resetRatesBtn" type="button" class="min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
+        <button id="resetRatesBtn" type="button" class="min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition">
           Reset Defaults
         </button>
-        <button id="saveRatesBtn" type="button" class="min-h-[44px] px-6 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition">
+        <button id="saveRatesBtn" type="button" class="min-h-[52px] px-6 rounded-2xl bg-gold-solid text-sm font-bold hover:opacity-90 transition">
           Save & Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FORGIVING START OVER CONFIRMATION MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="startOverModal" role="dialog" aria-modal="true" aria-labelledby="startOverModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="studio-card w-full max-w-sm rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div class="space-y-1.5">
+        <h2 id="startOverModalTitle" class="text-xl font-bold text-primary-ink">Start a fresh quote?</h2>
+        <p class="text-sm sm:text-base text-secondary-ink">
+          This resets the target budget to ₹1,00,000, clears holds and event notes, and returns to the default ensemble.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cancelStartOverBtn" type="button"
+          class="min-h-[52px] rounded-2xl studio-control text-sm sm:text-base font-bold text-primary-ink hover:opacity-85 transition">
+          Keep Current
+        </button>
+        <button id="confirmStartOverBtn" type="button"
+          class="min-h-[52px] rounded-2xl bg-gold-solid text-sm sm:text-base font-bold hover:opacity-90 transition">
+          Start Over
         </button>
       </div>
     </div>
@@ -800,7 +967,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. ARTIST PAYMENT LADDERS, FEATURED SOLOIST CHIPS & GENRE CATALOG (2P-10P)
+      // 1. ARTIST PAYMENT LADDERS, FEATURED SOLOISTS & COMPLETE 2P-10P CATALOG
       // =========================================================================
       const DEFAULT_LEAD_LADDER = [15000, 30000, 60000, 120000];
 
@@ -830,10 +997,10 @@
       ];
 
       const SHOW_FORMAT_NOTES = {
-        'House Baithak': 'Intimate baithak performance (up to 2 hours) with relaxed acoustic pacing',
-        'Wedding / Sangeet': 'Celebratory wedding / sangeet live set (2.5–3 hours) tailored to guest flow',
-        'Corporate Gala': 'Polished corporate dinner & gala set (2 hours) with stage cue alignment',
-        'Club / Lounge': 'Contemporary club & lounge live sets (two 55-minute sets)'
+        'House Baithak': 'Intimate baithak performance (approx. 2 hours) with acoustic warmth',
+        'Wedding / Sangeet': 'Celebratory wedding / sangeet live showcase (2.5 to 3 hours)',
+        'Corporate Gala': 'Curated corporate gala & dinner performance (approx. 2 hours)',
+        'Club / Lounge': 'High-energy club & lounge sets (two 55-minute sets)'
       };
 
       const ENSEMBLE_PRESETS = [
@@ -1435,38 +1602,38 @@
       ];
 
       // =========================================================================
-      // 2. MONOCHROME INLINE SVG CATEGORY ICONS
+      // 2. MONOCHROME VECTOR CATEGORY ICONS
       // =========================================================================
-      function getCategoryIconSVG(category) {
+      function getCategoryIconSVG(category, extraClasses = 'w-5 h-5 shrink-0') {
         if (category === 'lead' || category === 'backing') {
-          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          return `<svg class="${extraClasses}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0m5 5v4m-3 0h6" />
           </svg>`;
         }
         if (category === 'keyboard') {
-          return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          return `<svg class="${extraClasses}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path stroke-linecap="round" d="M7 5v8m4-8v8m4-8v8m4-8v8" />
           </svg>`;
         }
         if (category === 'percussion' || category === 'cajon' || category === 'drums') {
-          return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          return `<svg class="${extraClasses}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <ellipse cx="12" cy="8" rx="8" ry="3.5" />
             <path stroke-linecap="round" d="M4 8v8c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5V8M9 11.5v7.5m6-7.5v7.5" />
           </svg>`;
         }
         if (category === 'soloist') {
-          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          return `<svg class="${extraClasses}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5m-5 2l3 3m-7 2l3 3" />
           </svg>`;
         }
-        return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        return `<svg class="${extraClasses}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
         </svg>`;
       }
 
       // =========================================================================
-      // 3. STATE & STORAGE
+      // 3. STATE & LOCAL STORAGE
       // =========================================================================
       let leadLadder = loadLeadLadder();
       ROLE_LADDERS.lead = leadLadder;
@@ -1474,6 +1641,7 @@
 
       let state = {
         brandName: loadBrandName(),
+        soundEnabled: true,
         targetBudget: 100000,
         commissionMode: savedComm.mode, // 'marginal' | 'flat'
         flatCommissionPct: savedComm.flatPct,
@@ -1481,27 +1649,25 @@
         sizeFilter: 'All', // 'All' | 2..10
         showAllMatches: false,
         selectedPresetId: 'sufi-7p',
-        isCustomLineup: false,
         ensembleBalanceLevel: null, // null = Auto, or 'base' | 'mid' | 'senior' | 'peak'
         soloistChoice: 'Flute (Bansuri)',
         roster: [],
         clientView: false,
         fineTuneExpanded: false,
         eventPanelExpanded: false,
-        internalPanelExpanded: false,
+        paySplitExpanded: false,
         showPreset: '',
         travelMode: 'local', // 'local' | 'outstation'
         clientName: '',
-        eventDate: '',
-        venueCity: ''
+        eventDate: ''
       };
 
       function loadBrandName() {
         try {
-          const saved = localStorage.getItem('ensemble_brand_name_blank_v4');
+          const saved = localStorage.getItem('ensemble_studio_brand_v1');
           if (saved && saved.trim()) return saved.trim();
         } catch (e) {
-          console.warn('Unable to read saved brand name:', e);
+          console.warn('Unable to read saved brand:', e);
         }
         return '';
       }
@@ -1509,18 +1675,18 @@
       function saveBrandNameToStorage(name) {
         try {
           if (name && name.trim()) {
-            localStorage.setItem('ensemble_brand_name_blank_v4', name.trim());
+            localStorage.setItem('ensemble_studio_brand_v1', name.trim());
           } else {
-            localStorage.removeItem('ensemble_brand_name_blank_v4');
+            localStorage.removeItem('ensemble_studio_brand_v1');
           }
         } catch (e) {
-          console.warn('Unable to save brand name:', e);
+          console.warn('Unable to persist brand:', e);
         }
       }
 
       function loadLeadLadder() {
         try {
-          const saved = localStorage.getItem('ensemble_lead_ladder_v7');
+          const saved = localStorage.getItem('ensemble_studio_lead_ladder_v1');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length === 4) {
@@ -1535,7 +1701,7 @@
 
       function saveLeadLadderToStorage() {
         try {
-          localStorage.setItem('ensemble_lead_ladder_v7', JSON.stringify(leadLadder));
+          localStorage.setItem('ensemble_studio_lead_ladder_v1', JSON.stringify(leadLadder));
         } catch (e) {
           console.warn('Unable to save lead ladder:', e);
         }
@@ -1543,7 +1709,7 @@
 
       function loadCommissionSettings() {
         try {
-          const saved = localStorage.getItem('ensemble_comm_settings_v7');
+          const saved = localStorage.getItem('ensemble_studio_comm_v1');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && (parsed.mode === 'marginal' || parsed.mode === 'flat')) {
@@ -1552,19 +1718,19 @@
             }
           }
         } catch (e) {
-          console.warn('Unable to load commission settings:', e);
+          console.warn('Unable to load agency share settings:', e);
         }
         return { mode: 'marginal', flatPct: 15 };
       }
 
       function saveCommissionSettingsToStorage() {
         try {
-          localStorage.setItem('ensemble_comm_settings_v7', JSON.stringify({
+          localStorage.setItem('ensemble_studio_comm_v1', JSON.stringify({
             mode: state.commissionMode,
             flatPct: state.flatCommissionPct
           }));
         } catch (e) {
-          console.warn('Unable to save commission settings:', e);
+          console.warn('Unable to save agency share settings:', e);
         }
       }
 
@@ -1574,39 +1740,93 @@
       }
 
       // =========================================================================
-      // 4. PROGRESSIVE MARGINAL COMMISSION & EXACT INVERSE BUDGET MATCHING
+      // 4. WEB AUDIO MECHANICAL WATCH-ESCAPEMENT CLICK & HAPTIC PULSE ENGINE
       // =========================================================================
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function triggerTactileFeedback(isMajorLandmark = false) {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          try {
+            navigator.vibrate(isMajorLandmark ? 14 : 6);
+          } catch (e) {}
+        }
+
+        if (!state.soundEnabled) return;
+        try {
+          ensureAudioContext();
+          if (!audioCtx || audioCtx.state !== 'running') return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isMajorLandmark ? 980 : 1420, now);
+          osc.frequency.exponentialRampToValueAtTime(isMajorLandmark ? 240 : 320, now + 0.018);
+
+          gain.gain.setValueAtTime(isMajorLandmark ? 0.09 : 0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.022);
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 5. ₹1,000 ROUNDING, MARGINAL AGENCY SHARE & INVERSE BUDGET MATCHING
+      // =========================================================================
+      function roundToNearestThousand(amount) {
+        return Math.round((Number(amount) || 0) / 1000) * 1000;
+      }
+
       function calculateCommissionBreakdown(netAmount) {
         const N = Math.max(0, Math.round(Number(netAmount) || 0));
 
         if (state.commissionMode === 'flat') {
           const pct = Math.min(50, Math.max(5, Number(state.flatCommissionPct) || 15));
-          const commission = Math.round(N * (pct / 100));
-          const clientTotal = N + commission;
+          const rawCommission = Math.round(N * (pct / 100));
+          const clientTotal = roundToNearestThousand(N + rawCommission);
+          const commission = Math.max(0, clientTotal - N);
           const effectivePct = N > 0 ? (commission / N) * 100 : pct;
           return { netAmount: N, commission, clientTotal, effectivePct, slab1: 0, slab2: 0, slab3: 0 };
         }
 
-        let commission = 0;
+        let rawCommission = 0;
         let slab1 = 0;
         let slab2 = 0;
         let slab3 = 0;
 
         if (N <= 40000) {
           slab1 = Math.round(0.10 * N);
-          commission = slab1;
+          rawCommission = slab1;
         } else if (N <= 80000) {
           slab1 = 4000;
           slab2 = Math.round(0.15 * (N - 40000));
-          commission = Math.round(4000 + 0.15 * (N - 40000));
+          rawCommission = Math.round(4000 + 0.15 * (N - 40000));
         } else {
           slab1 = 4000;
           slab2 = 6000;
           slab3 = Math.round(0.20 * (N - 80000));
-          commission = Math.round(10000 + 0.20 * (N - 80000));
+          rawCommission = Math.round(10000 + 0.20 * (N - 80000));
         }
 
-        const clientTotal = N + commission;
+        const clientTotal = roundToNearestThousand(N + rawCommission);
+        const commission = Math.max(0, clientTotal - N);
         const effectivePct = N > 0 ? (commission / N) * 100 : 10;
         return { netAmount: N, commission, clientTotal, effectivePct, slab1, slab2, slab3 };
       }
@@ -1616,7 +1836,7 @@
       }
 
       function maxNetForBudget(clientBudget) {
-        const B = Math.max(0, Number(clientBudget) || 0);
+        const B = Math.max(0, Number(clientBudget) || 0) + 499;
 
         if (state.commissionMode === 'flat') {
           const pct = Math.min(50, Math.max(5, Number(state.flatCommissionPct) || 15));
@@ -1635,7 +1855,7 @@
       function getDynamicBudgetFloor() {
         const minLead = Number(leadLadder[0]) || 15000;
         const minKeyboard = ROLE_LADDERS.keyboard[0]; // 6000
-        return applyCommissionMarkup(minLead + minKeyboard);
+        return applyCommissionMarkup(minLead + minKeyboard); // ₹23,000
       }
 
       function formatINR(num) {
@@ -1667,7 +1887,6 @@
         return lead ? getArtistFee(lead) : (Number(leadLadder[leadLadder.length - 1]) || 120000);
       }
 
-      // Silent alignment: accompanyingFee <= leadVocalFee
       function alignMusiciansWithLeadVocals(roster = state.roster) {
         const leadFee = getLeadVocalsFee(roster);
         roster.forEach(m => {
@@ -1737,7 +1956,7 @@
           if (m.category === 'backing') {
             backingCount++;
             if (backingCount === 2) {
-              result.push('Backing Vocals 1 & 2');
+              result.push('Two Backing Vocalists');
             }
           } else if (m.category === 'soloist') {
             result.push(getDisplayRoleName(m));
@@ -1754,23 +1973,57 @@
       function formatBudgetDeltaLabel(clientTotal, targetBudget) {
         const diff = targetBudget - clientTotal;
         if (diff === 0) {
-          return { text: 'Exact match', tone: 'accent' };
+          return { text: 'Exact match', tone: 'gold' };
         }
         if (diff > 0) {
-          return { text: `${formatINR(diff)} under budget`, tone: 'green' };
+          return { text: `${formatINR(diff)} under budget`, tone: 'good' };
         }
-        return { text: `+${formatINR(Math.abs(diff))} above budget`, tone: 'amber' };
+        return { text: `+${formatINR(Math.abs(diff))} above budget`, tone: 'warm' };
       }
 
       // =========================================================================
-      // 5. SCROLL PRESERVATION & SMOOTH VIEWPORT CENTERING ON EXPAND
+      // 6. ROLLING NUMBER ANIMATION, SCROLL LOCK & VIEWPORT CENTERING
       // =========================================================================
+      let currentDisplayedDockTotal = 98000;
+      let dockRollFrame = null;
+
+      function animateRollingTotal(el, targetValue) {
+        const startValue = currentDisplayedDockTotal;
+        const endValue = Math.round(Number(targetValue) || 0);
+        if (startValue === endValue) {
+          el.textContent = formatINR(endValue);
+          return;
+        }
+        if (dockRollFrame) cancelAnimationFrame(dockRollFrame);
+
+        const duration = 220;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const interpolated = roundToNearestThousand(startValue + (endValue - startValue) * eased);
+          el.textContent = formatINR(interpolated);
+
+          if (progress < 1) {
+            dockRollFrame = requestAnimationFrame(step);
+          } else {
+            currentDisplayedDockTotal = endValue;
+            el.textContent = formatINR(endValue);
+            dockRollFrame = null;
+          }
+        }
+        dockRollFrame = requestAnimationFrame(step);
+      }
+
       function preserveScrollAcrossUpdate(domMutatorFn) {
         const prevY = window.scrollY;
         const active = document.activeElement;
         if (
           active &&
           active !== document.body &&
+          active.id !== 'vernierDial' &&
           active.tagName !== 'INPUT' &&
           active.tagName !== 'TEXTAREA' &&
           active.tagName !== 'SELECT' &&
@@ -1790,29 +2043,24 @@
       function centerCardInViewport(cardEl) {
         if (!cardEl) return;
 
-        // Wait for the CSS grid-template-rows animation (340ms) to finish expanding
-        // so the card's final bounding rect is accurate.
         setTimeout(() => {
           const headerEl = document.getElementById('topHeader');
           const dockEl = document.getElementById('bottomDock');
-          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
-          const dockHeight = dockEl ? dockEl.getBoundingClientRect().height : 84;
+          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 112;
+          const dockHeight = dockEl ? dockEl.getBoundingClientRect().height : 94;
 
           const rect = cardEl.getBoundingClientRect();
           const cardTopDoc = window.scrollY + rect.top;
           const cardHeight = rect.height;
 
-          // Available unobstructed screen height between sticky header and floating bottom dock
           const usableHeight = Math.max(240, window.innerHeight - headerHeight - dockHeight);
 
           let targetScrollY;
           if (cardHeight <= usableHeight) {
-            // Card fits completely inside usable area -> place its vertical center at the usable midpoint
             const cardCenterDoc = cardTopDoc + cardHeight / 2;
             const usableMidpointViewport = headerHeight + usableHeight / 2;
             targetScrollY = cardCenterDoc - usableMidpointViewport;
           } else {
-            // Card is taller than usable area -> align card top comfortably below sticky header
             targetScrollY = cardTopDoc - headerHeight - 16;
           }
 
@@ -1831,13 +2079,13 @@
         const toast = document.getElementById('toast');
         document.getElementById('toastMsg').textContent = msg;
         document.getElementById('toastIcon').textContent = icon;
-        toast.classList.remove('opacity-0', '-translate-y-1');
+        toast.classList.remove('opacity-0', '-translate-y-2');
         toast.classList.add('opacity-100', 'translate-y-0');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toast.classList.add('opacity-0', '-translate-y-1');
+          toast.classList.add('opacity-0', '-translate-y-2');
           toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
+        }, 2300);
       }
 
       function copyTextSafe(text, successMsg) {
@@ -1859,13 +2107,246 @@
           document.execCommand('copy');
           showToast(successMsg);
         } catch (err) {
-          showToast('Select proposal text to copy', '!');
+          showToast('Select text to copy', '!');
         }
         document.body.removeChild(ta);
       }
 
       // =========================================================================
-      // 6. BUDGET SOLVER & CLOSEST-BUDGET CATALOG MATCHING
+      // 7. VERNIER PRECISION RULER DIAL (₹1,000 GRADUATIONS + INERTIA)
+      // =========================================================================
+      const DIAL_MAX_BUDGET = 600000;
+      const DIAL_STEP = 1000;
+      const PX_PER_THOUSAND = 14;
+
+      let vernierState = {
+        visualBudget: 100000,
+        isDragging: false,
+        startX: 0,
+        startVisualBudget: 100000,
+        lastX: 0,
+        lastTime: 0,
+        velocityPxPerMs: 0,
+        inertiaFrame: null,
+        lastNotchBudget: 100000
+      };
+
+      function drawVernierDial() {
+        const dialEl = document.getElementById('vernierDial');
+        const canvas = document.getElementById('vernierCanvas');
+        if (!dialEl || !canvas) return;
+
+        const rect = dialEl.getBoundingClientRect();
+        const width = Math.max(200, Math.round(rect.width));
+        const height = Math.max(60, Math.round(rect.height));
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+        if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const styles = getComputedStyle(document.documentElement);
+        const majorColor = styles.getPropertyValue('--dial-tick-major').trim() || '#18181b';
+        const midColor = styles.getPropertyValue('--dial-tick-mid').trim() || 'rgba(24,24,27,0.55)';
+        const minorColor = styles.getPropertyValue('--dial-tick-minor').trim() || 'rgba(24,24,27,0.25)';
+        const goldColor = styles.getPropertyValue('--accent-gold').trim() || '#b47b2b';
+
+        const floor = getDynamicBudgetFloor();
+        const centerX = width / 2;
+        const centerBudget = vernierState.visualBudget;
+
+        const visibleThousands = Math.ceil(width / (2 * PX_PER_THOUSAND)) + 4;
+        const startK = Math.max(Math.floor(floor / 1000), Math.floor(centerBudget / 1000) - visibleThousands);
+        const endK = Math.min(Math.floor(DIAL_MAX_BUDGET / 1000), Math.ceil(centerBudget / 1000) + visibleThousands);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif';
+
+        for (let k = startK; k <= endK; k++) {
+          const val = k * 1000;
+          const x = centerX + ((val - centerBudget) / 1000) * PX_PER_THOUSAND;
+          const isTenK = val % 10000 === 0;
+          const isFiveK = !isTenK && val % 5000 === 0;
+          const isFloor = val === floor;
+          const isNearCenter = Math.abs(val - centerBudget) < 550;
+
+          ctx.beginPath();
+          if (isTenK || isFloor) {
+            ctx.strokeStyle = isNearCenter ? goldColor : majorColor;
+            ctx.lineWidth = isNearCenter ? 2 : 1.5;
+            ctx.moveTo(x, height - 30);
+            ctx.lineTo(x, height - 6);
+            ctx.stroke();
+
+            ctx.fillStyle = isNearCenter ? goldColor : majorColor;
+            ctx.fillText(formatCompactINR(val), x, 14);
+          } else if (isFiveK) {
+            ctx.strokeStyle = isNearCenter ? goldColor : midColor;
+            ctx.lineWidth = 1.3;
+            ctx.moveTo(x, height - 22);
+            ctx.lineTo(x, height - 6);
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = isNearCenter ? goldColor : minorColor;
+            ctx.lineWidth = 1;
+            ctx.moveTo(x, height - 15);
+            ctx.lineTo(x, height - 6);
+            ctx.stroke();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function applyDialBudgetChange(rawVisualBudget, emitHaptics = true) {
+        const floor = getDynamicBudgetFloor();
+        const clampedVisual = Math.min(DIAL_MAX_BUDGET, Math.max(floor, rawVisualBudget));
+        vernierState.visualBudget = clampedVisual;
+
+        const snapped = roundToNearestThousand(clampedVisual);
+        const safeSnapped = Math.min(DIAL_MAX_BUDGET, Math.max(floor, snapped));
+
+        if (safeSnapped !== vernierState.lastNotchBudget) {
+          vernierState.lastNotchBudget = safeSnapped;
+          if (emitHaptics) {
+            triggerTactileFeedback(safeSnapped % 10000 === 0);
+          }
+          state.targetBudget = safeSnapped;
+          const dialEl = document.getElementById('vernierDial');
+          if (dialEl) {
+            dialEl.setAttribute('aria-valuemin', String(floor));
+            dialEl.setAttribute('aria-valuenow', String(safeSnapped));
+          }
+          syncSelectionToClosestMatch();
+        }
+
+        drawVernierDial();
+      }
+
+      function syncDialVisualToTargetBudget() {
+        vernierState.visualBudget = state.targetBudget;
+        vernierState.lastNotchBudget = state.targetBudget;
+        const dialEl = document.getElementById('vernierDial');
+        if (dialEl) {
+          dialEl.setAttribute('aria-valuemin', String(getDynamicBudgetFloor()));
+          dialEl.setAttribute('aria-valuenow', String(state.targetBudget));
+        }
+        drawVernierDial();
+      }
+
+      function initVernierDialEvents() {
+        const dialEl = document.getElementById('vernierDial');
+        if (!dialEl) return;
+
+        dialEl.addEventListener('pointerdown', (e) => {
+          if (vernierState.inertiaFrame) {
+            cancelAnimationFrame(vernierState.inertiaFrame);
+            vernierState.inertiaFrame = null;
+          }
+          ensureAudioContext();
+          vernierState.isDragging = true;
+          vernierState.startX = e.clientX;
+          vernierState.startVisualBudget = vernierState.visualBudget;
+          vernierState.lastX = e.clientX;
+          vernierState.lastTime = performance.now();
+          vernierState.velocityPxPerMs = 0;
+          dialEl.setPointerCapture(e.pointerId);
+        });
+
+        dialEl.addEventListener('pointermove', (e) => {
+          if (!vernierState.isDragging) return;
+          const now = performance.now();
+          const dxFromStart = e.clientX - vernierState.startX;
+          const dt = Math.max(1, now - vernierState.lastTime);
+          const dxStep = e.clientX - vernierState.lastX;
+
+          vernierState.velocityPxPerMs = 0.7 * (dxStep / dt) + 0.3 * vernierState.velocityPxPerMs;
+          vernierState.lastX = e.clientX;
+          vernierState.lastTime = now;
+
+          const deltaBudget = (-dxFromStart / PX_PER_THOUSAND) * 1000;
+          applyDialBudgetChange(vernierState.startVisualBudget + deltaBudget, true);
+        });
+
+        function finishDialDrag(e) {
+          if (!vernierState.isDragging) return;
+          vernierState.isDragging = false;
+          try {
+            if (e && typeof e.pointerId === 'number') {
+              dialEl.releasePointerCapture(e.pointerId);
+            }
+          } catch (err) {}
+
+          let v = vernierState.velocityPxPerMs;
+          if (Math.abs(v) > 0.08) {
+            let lastFrameTime = performance.now();
+            function inertiaStep(now) {
+              const dt = Math.min(32, now - lastFrameTime);
+              lastFrameTime = now;
+              const deltaPx = v * dt;
+              const deltaBudget = (-deltaPx / PX_PER_THOUSAND) * 1000;
+              applyDialBudgetChange(vernierState.visualBudget + deltaBudget, true);
+
+              v *= Math.pow(0.92, dt / 16);
+              if (Math.abs(v) > 0.03) {
+                vernierState.inertiaFrame = requestAnimationFrame(inertiaStep);
+              } else {
+                vernierState.inertiaFrame = null;
+                vernierState.visualBudget = state.targetBudget;
+                drawVernierDial();
+              }
+            }
+            vernierState.inertiaFrame = requestAnimationFrame(inertiaStep);
+          } else {
+            vernierState.visualBudget = state.targetBudget;
+            drawVernierDial();
+          }
+        }
+
+        dialEl.addEventListener('pointerup', finishDialDrag);
+        dialEl.addEventListener('pointercancel', finishDialDrag);
+
+        dialEl.addEventListener('wheel', (e) => {
+          const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (Math.abs(dominantDelta) < 2) return;
+          e.preventDefault();
+          ensureAudioContext();
+          const stepDirection = dominantDelta > 0 ? 1000 : -1000;
+          applyDialBudgetChange(state.targetBudget + stepDirection, true);
+          vernierState.visualBudget = state.targetBudget;
+          drawVernierDial();
+        }, { passive: false });
+
+        dialEl.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            ensureAudioContext();
+            const jump = e.shiftKey ? 5000 : 1000;
+            applyDialBudgetChange(state.targetBudget + jump, true);
+            vernierState.visualBudget = state.targetBudget;
+            drawVernierDial();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            ensureAudioContext();
+            const jump = e.shiftKey ? 5000 : 1000;
+            applyDialBudgetChange(state.targetBudget - jump, true);
+            vernierState.visualBudget = state.targetBudget;
+            drawVernierDial();
+          }
+        });
+
+        window.addEventListener('resize', drawVernierDial);
+      }
+
+      // =========================================================================
+      // 8. BUDGET SOLVER & CLOSEST-BUDGET CATALOG MATCHING
       // =========================================================================
       function optimizeRosterForBudget(roster, targetClientBudget) {
         if (!roster || roster.length === 0) return [];
@@ -1999,7 +2480,7 @@
           : genrePool.filter(p => p.count === Number(state.sizeFilter));
 
         const evaluated = filtered.map(preset => {
-          const isSelected = !state.isCustomLineup && preset.id === state.selectedPresetId;
+          const isSelected = preset.id === state.selectedPresetId;
           const sim = evaluatePresetSimulation(preset);
           const clientTotal = isSelected ? getCurrentPriceInfo().clientTotal : sim.clientTotal;
           const withinBudget = clientTotal <= state.targetBudget;
@@ -2031,12 +2512,15 @@
       }
 
       // =========================================================================
-      // 7. ROSTER & BALANCE MUTATIONS
+      // 9. ROSTER & BALANCE MUTATIONS
       // =========================================================================
-      function applyPreset(presetId, fitBudget = true) {
+      function applyPreset(presetId, fitBudget = true, emitHaptics = false) {
         const preset = ENSEMBLE_PRESETS.find(p => p.id === presetId) || ENSEMBLE_PRESETS[0];
         state.selectedPresetId = preset.id;
-        state.isCustomLineup = false;
+
+        if (emitHaptics) {
+          triggerTactileFeedback(true);
+        }
 
         let nextRoster = preset.members.map((m, idx) => ({
           uid: 'artist_' + idx + '_' + Math.random().toString(36).slice(2, 7),
@@ -2065,11 +2549,12 @@
         }
         const matches = getSortedCatalogMatches();
         if (matches.length > 0) {
-          applyPreset(matches[0].preset.id, true);
+          applyPreset(matches[0].preset.id, true, false);
         }
       }
 
       function setEnsembleBalanceLevel(levelValue) {
+        triggerTactileFeedback(true);
         if (levelValue === 'auto') {
           state.ensembleBalanceLevel = null;
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
@@ -2086,7 +2571,7 @@
       }
 
       // =========================================================================
-      // 8. RENDERING (SCROLL-PRESERVED)
+      // 10. RENDERING & INTERACTIVE STAGE FORMATION VISUALIZER
       // =========================================================================
       function getCurrentPriceInfo() {
         const netSubtotal = getRosterSubtotal();
@@ -2120,6 +2605,49 @@
           : 'Live Ensemble Configurator';
       }
 
+      function renderStageVisualizer(activePreset, priceInfo) {
+        const genreText = activePreset.genres.join(' · ');
+        document.getElementById('stageGenreTag').textContent =
+          `${genreText} · ${state.roster.length}-Piece Ensemble`;
+        document.getElementById('stageEnsembleTitle').textContent = activePreset.name;
+        document.getElementById('stageEstimateBadge').textContent = formatINR(priceInfo.clientTotal);
+
+        const frontVocalists = state.roster.filter(m => m.category === 'lead' || m.category === 'backing');
+        const melodyHarmony = state.roster.filter(m =>
+          ['keyboard', 'guitar', 'sarangi', 'violin', 'soloist'].includes(m.category)
+        );
+        const rhythmSection = state.roster.filter(m =>
+          ['percussion', 'cajon', 'drums', 'bass'].includes(m.category)
+        );
+
+        const rows = [frontVocalists, melodyHarmony, rhythmSection].filter(row => row.length > 0);
+
+        const stageContainer = document.getElementById('stageFormationCanvas');
+        stageContainer.innerHTML = rows.map((row, rowIdx) => `
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            ${row.map((member, idx) => {
+              const isLead = member.category === 'lead';
+              const isSoloist = member.category === 'soloist';
+              const delayMs = (rowIdx * 3 + idx) * 28;
+              return `
+                <div style="animation-delay: ${delayMs}ms"
+                  class="stage-node px-3 py-2 rounded-2xl inline-flex items-center gap-2 border text-xs sm:text-sm ${
+                    isLead
+                      ? 'bg-[#dfa34c]/25 border-[#f0b762]/70 text-white font-bold shadow-sm'
+                      : isSoloist
+                        ? 'bg-[#dfa34c]/15 border-[#f0b762]/45 text-[#f9d89c] font-semibold'
+                        : 'bg-white/10 border-white/15 text-white/90 font-medium'
+                  }">
+                  ${getCategoryIconSVG(member.category, isLead ? 'w-4 h-4 text-[#f0b762] shrink-0' : 'w-4 h-4 text-white/75 shrink-0')}
+                  <span>${getDisplayRoleName(member)}</span>
+                  ${member.held ? '<span class="w-1.5 h-1.5 rounded-full bg-[#f0b762]" title="Held"></span>' : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+      }
+
       function renderAll() {
         preserveScrollAcrossUpdate(() => {
           const dynamicFloor = getDynamicBudgetFloor();
@@ -2129,31 +2657,34 @@
 
           syncBrandUI();
 
-          // Sync Client View Mode Visibility
-          const clientViewBtn = document.getElementById('clientViewToggleBtn');
+          // Tactile Sound Toggle UI
+          const soundBtn = document.getElementById('soundToggleBtn');
+          soundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+          document.getElementById('soundOnIcon').classList.toggle('hidden', !state.soundEnabled);
+          document.getElementById('soundOffIcon').classList.toggle('hidden', state.soundEnabled);
+          document.getElementById('soundToggleLabel').textContent = state.soundEnabled ? 'Ticks On' : 'Muted';
+
+          // Client View Toggle UI
+          const clientViewBtn = document.getElementById('clientViewBtn');
           const clientViewLabel = document.getElementById('clientViewLabel');
           const openRatesBtn = document.getElementById('openRatesBtn');
-          const internalBreakdownCard = document.getElementById('internalBreakdownCard');
+          const paySplitCard = document.getElementById('paySplitCard');
 
           clientViewBtn.setAttribute('aria-pressed', String(state.clientView));
-          clientViewLabel.textContent = state.clientView ? 'Advisor View' : 'Client View';
+          clientViewLabel.textContent = state.clientView ? 'Exit Client View' : 'Client View';
           clientViewBtn.className = state.clientView
-            ? 'min-h-[42px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition inline-flex items-center gap-1.5'
-            : 'min-h-[42px] px-3 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs font-semibold text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
+            ? 'min-h-[44px] px-3.5 rounded-full bg-gold-solid text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5'
+            : 'min-h-[44px] px-3.5 rounded-full studio-control hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-1.5';
 
           openRatesBtn.classList.toggle('hidden', state.clientView);
-          internalBreakdownCard.classList.toggle('hidden', state.clientView);
+          paySplitCard.classList.toggle('hidden', state.clientView);
 
           const count = state.roster.length;
           const activePreset = getActivePreset();
           const priceInfo = getCurrentPriceInfo();
           const deltaLabel = formatBudgetDeltaLabel(priceInfo.clientTotal, state.targetBudget);
 
-          // Step 1: Budget Card
-          const slider = document.getElementById('budgetSlider');
-          slider.min = String(dynamicFloor);
-          slider.value = String(Math.min(600000, Math.max(dynamicFloor, state.targetBudget)));
-
+          // Hero Budget Readout & Input
           document.getElementById('budgetHeroDisplay').textContent = formatINR(state.targetBudget);
           const budgetInput = document.getElementById('budgetInput');
           if (document.activeElement !== budgetInput) {
@@ -2163,30 +2694,35 @@
           document.querySelectorAll('.budget-chip').forEach(chip => {
             const isMatch = Number(chip.dataset.budget) === state.targetBudget;
             chip.className = isMatch
-              ? 'budget-chip min-h-[44px] rounded-2xl bg-hig-accent text-white text-xs sm:text-sm font-semibold transition tabular-nums'
-              : 'budget-chip min-h-[44px] rounded-2xl hig-fill text-xs sm:text-sm font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums';
+              ? 'budget-chip min-h-[52px] rounded-2xl bg-gold-solid text-sm font-bold transition tabular-nums'
+              : 'budget-chip min-h-[52px] rounded-2xl studio-control text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums';
           });
 
           const statusEl = document.getElementById('budgetStatusLine');
-          statusEl.textContent = `${activePreset.name} (${count}P) · ${deltaLabel.text}`;
-          if (deltaLabel.tone === 'accent') {
-            statusEl.className = 'text-xs sm:text-sm font-semibold text-hig-accent mt-2';
-          } else if (deltaLabel.tone === 'green') {
-            statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--green)] mt-2';
+          statusEl.textContent = `${activePreset.name} (${count} Artists) · ${deltaLabel.text}`;
+          if (deltaLabel.tone === 'gold') {
+            statusEl.className = 'text-sm sm:text-base font-bold text-gold mt-2';
+          } else if (deltaLabel.tone === 'good') {
+            statusEl.className = 'text-sm sm:text-base font-semibold text-[var(--good)] mt-2';
           } else {
-            statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--amber)] mt-2';
+            statusEl.className = 'text-sm sm:text-base font-semibold text-[var(--warm)] mt-2';
+          }
+
+          if (!vernierState.isDragging && !vernierState.inertiaFrame) {
+            syncDialVisualToTargetBudget();
           }
 
           renderSizePills();
+          renderStageVisualizer(activePreset, priceInfo);
           renderCatalogMatches();
           renderFineTunePanel();
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
 
-          // Bottom Dock
-          document.getElementById('dockTotalDisplay').textContent = formatINR(priceInfo.clientTotal);
-          document.getElementById('dockSummaryDisplay').textContent = `${activePreset.name} · ${count}P`;
+          // Rolling Client Total in Bottom Dock
+          animateRollingTotal(document.getElementById('dockTotalDisplay'), priceInfo.clientTotal);
+          document.getElementById('dockSummaryDisplay').textContent = `${activePreset.name} · ${count} Artists`;
         });
       }
 
@@ -2204,12 +2740,12 @@
           return `
             <button type="button" data-size="${sz}" role="tab" aria-selected="${isActive}"
               ${!isAvailable ? 'disabled aria-disabled="true"' : ''}
-              class="size-seg shrink-0 min-h-[38px] px-3 rounded-full text-xs font-semibold tabular-nums transition ${
+              class="size-seg shrink-0 min-h-[48px] px-4 rounded-2xl text-sm tabular-nums transition ${
                 isActive
-                  ? 'bg-hig-accent text-white shadow-sm'
+                  ? 'bg-gold-solid font-bold shadow-sm'
                   : !isAvailable
-                    ? 'hig-fill text-hig-tertiary opacity-35 cursor-default'
-                    : 'hig-fill text-hig-secondary hover:text-hig-primary'
+                    ? 'studio-control text-muted-ink opacity-35 cursor-default font-semibold'
+                    : 'studio-control text-secondary-ink hover:text-primary-ink font-semibold'
               }">
               ${isAll ? 'All Sizes' : `${sz}P`}
             </button>
@@ -2219,6 +2755,7 @@
         stripEl.querySelectorAll('.size-seg').forEach(btn => {
           btn.addEventListener('click', () => {
             if (btn.disabled) return;
+            triggerTactileFeedback(false);
             state.sizeFilter = btn.dataset.size;
             state.showAllMatches = false;
             syncSelectionToClosestMatch();
@@ -2235,7 +2772,7 @@
         const genreTitle = state.genreFilter === 'All' ? 'All Genres' : state.genreFilter;
         const sizeTitle = state.sizeFilter === 'All' ? '' : ` · ${state.sizeFilter}P`;
         document.getElementById('catalogSectionHeader').textContent =
-          `${genreTitle}${sizeTitle} · Sorted by Budget Match`;
+          `Closest Catalog Lineups (${genreTitle}${sizeTitle})`;
         document.getElementById('catalogCountLabel').textContent =
           `Showing ${visibleCount} of ${totalMatches}`;
 
@@ -2246,40 +2783,40 @@
           const instrumentList = formatPresetInstrumentList(preset.members);
           const genreBadge = preset.genres.join(' · ');
 
-          const deltaBadgeClass = delta.tone === 'accent'
-            ? 'bg-hig-accent-soft text-hig-accent'
-            : delta.tone === 'green'
-              ? 'bg-[var(--green-soft)] text-[var(--green)]'
-              : 'bg-[var(--amber-soft)] text-[var(--amber)]';
+          const deltaBadgeClass = delta.tone === 'gold'
+            ? 'bg-gold-soft text-gold'
+            : delta.tone === 'good'
+              ? 'bg-[var(--good-soft)] text-[var(--good)]'
+              : 'bg-[var(--warm-soft)] text-[var(--warm)]';
 
           return `
             <button type="button" data-preset-id="${preset.id}"
-              class="catalog-card w-full p-4 sm:p-5 rounded-3xl text-left transition shadow-sm block ${
+              class="catalog-card w-full p-5 sm:p-6 rounded-3xl text-left transition shadow-sm block ${
                 isSelected
-                  ? 'bg-hig-accent-soft border-2 border-[var(--accent)]'
-                  : 'hig-surface hover:opacity-90'
+                  ? 'bg-gold-soft border-2 border-[var(--accent-gold)]'
+                  : 'studio-card hover:opacity-95'
               }">
               <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${
-                    isSelected ? 'bg-hig-accent text-white' : 'hig-fill text-hig-secondary'
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full tabular-nums ${
+                    isSelected ? 'bg-gold-solid' : 'studio-control text-secondary-ink'
                   }">${preset.count}P · ${genreBadge}</span>
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${deltaBadgeClass}">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full tabular-nums ${deltaBadgeClass}">
                     ${delta.text}
                   </span>
                 </div>
-                <span class="text-lg sm:text-xl font-bold tabular-nums text-hig-primary shrink-0">${formatINR(clientTotal)}</span>
+                <span class="text-xl sm:text-2xl font-bold tabular-nums text-primary-ink shrink-0">${formatINR(clientTotal)}</span>
               </div>
 
-              <div class="text-base sm:text-lg font-semibold text-hig-primary leading-snug mt-2">${preset.name}</div>
-              <p class="text-xs sm:text-sm text-hig-secondary mt-1 leading-relaxed">${instrumentList}</p>
+              <div class="text-lg font-bold text-primary-ink leading-snug mt-3">${preset.name}</div>
+              <p class="text-sm text-secondary-ink mt-1.5 leading-relaxed">${instrumentList}</p>
             </button>
           `;
         }).join('');
 
         container.querySelectorAll('.catalog-card').forEach(btn => {
           btn.addEventListener('click', () => {
-            applyPreset(btn.dataset.presetId, true);
+            applyPreset(btn.dataset.presetId, true, true);
           });
         });
 
@@ -2315,14 +2852,14 @@
           const levelMap = { base: 'Base', mid: 'Mid', senior: 'Senior', peak: 'Peak' };
           badge.textContent = `${levelMap[state.ensembleBalanceLevel]} Balance`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `Ensemble aligned at ${levelMap[state.ensembleBalanceLevel]} honorarium tier`;
+          subtitle.textContent = `Ensemble balanced at ${levelMap[state.ensembleBalanceLevel]} tier`;
         } else if (heldCount > 0) {
           badge.textContent = `${heldCount} Held`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `${heldCount} ${heldCount === 1 ? 'artist' : 'artists'} held · Remaining musicians fit budget`;
+          subtitle.textContent = `${heldCount} ${heldCount === 1 ? 'artist' : 'artists'} held · Others align with budget`;
         } else {
           badge.classList.add('hidden');
-          subtitle.textContent = 'Adjust individual musician honorariums or hold selections';
+          subtitle.textContent = 'Ensemble balance, individual slabs & Hold selection';
         }
 
         resetHoldsBtn.classList.toggle('hidden', heldCount === 0);
@@ -2332,8 +2869,8 @@
           const isSelected = (val === 'auto' && state.ensembleBalanceLevel === null) ||
                              (val !== 'auto' && val === state.ensembleBalanceLevel);
           btn.className = isSelected
-            ? 'ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold bg-hig-accent text-white shadow-sm transition'
-            : 'ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+            ? 'ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-bold bg-gold-solid shadow-sm transition'
+            : 'ensemble-balance-btn min-h-[52px] px-1 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
         });
 
         const leadFee = getLeadVocalsFee();
@@ -2345,34 +2882,34 @@
           const isLead = member.category === 'lead';
           const isSoloist = member.category === 'soloist';
           const gridColsClass = ladder.length === 5
-            ? 'grid-cols-5'
+            ? 'grid-cols-3 sm:grid-cols-5'
             : ladder.length === 4
-              ? 'grid-cols-4'
+              ? 'grid-cols-2 sm:grid-cols-4'
               : 'grid-cols-3';
 
           return `
-            <div class="p-4 sm:px-6 space-y-2.5">
+            <div class="p-5 sm:px-6 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0 flex items-center gap-2">
-                  ${getCategoryIconSVG(member.category)}
+                <div class="min-w-0 flex items-center gap-2.5">
+                  ${getCategoryIconSVG(member.category, isLead || isSoloist ? 'w-5 h-5 text-gold shrink-0' : 'w-5 h-5 text-secondary-ink shrink-0')}
                   <div class="min-w-0">
-                    <span class="text-xs font-semibold text-hig-tertiary tabular-nums mr-1">${idx + 1}.</span>
-                    <span class="text-sm font-semibold text-hig-primary">${getDisplayRoleName(member)}</span>
+                    <span class="text-sm font-bold text-muted-ink tabular-nums mr-1">${idx + 1}.</span>
+                    <span class="text-base font-bold text-primary-ink">${getDisplayRoleName(member)}</span>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                  ${state.clientView ? '' : `<span class="text-sm font-bold text-hig-primary tabular-nums">${formatINR(fee)}</span>`}
+                <div class="flex items-center gap-2.5 shrink-0">
+                  ${state.clientView ? '' : `<span class="text-base font-bold text-primary-ink tabular-nums">${formatINR(fee)}</span>`}
 
                   <button type="button" data-hold-uid="${member.uid}"
                     aria-pressed="${String(Boolean(member.held))}"
-                    aria-label="${member.held ? 'Release hold on' : 'Hold selection for'} ${member.role}"
-                    class="hold-artist-btn min-h-[36px] px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition ${
+                    aria-label="${member.held ? 'Release Hold on' : 'Hold'} ${member.role}"
+                    class="hold-artist-btn min-h-[46px] px-3.5 rounded-2xl text-sm font-bold inline-flex items-center gap-1.5 transition ${
                       member.held
-                        ? 'bg-[var(--amber-soft)] text-[var(--amber)]'
-                        : 'hig-fill text-hig-secondary hover:text-hig-primary'
+                        ? 'bg-[var(--warm-soft)] text-[var(--warm)]'
+                        : 'studio-control text-secondary-ink hover:text-primary-ink'
                     }">
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                     </svg>
                     <span>${member.held ? 'Held' : 'Hold'}</span>
@@ -2381,16 +2918,16 @@
               </div>
 
               ${isSoloist ? `
-                <div class="space-y-2 pt-0.5">
-                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <div class="space-y-2.5 pt-1">
+                  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
                     ${FEATURED_SOLOIST_OPTIONS.map(opt => {
                       const activeSoloist = state.soloistChoice.trim().toLowerCase() === opt.toLowerCase();
                       return `
                         <button type="button" data-soloist-chip="${opt}"
-                          class="soloist-chip shrink-0 min-h-[34px] px-3 rounded-full text-xs font-medium transition ${
+                          class="soloist-chip shrink-0 min-h-[44px] px-3.5 rounded-2xl text-sm transition ${
                             activeSoloist
-                              ? 'bg-hig-accent text-white font-semibold'
-                              : 'hig-fill text-hig-secondary hover:text-hig-primary'
+                              ? 'bg-gold-solid font-bold'
+                              : 'studio-control text-secondary-ink hover:text-primary-ink font-semibold'
                           }">
                           ${opt}
                         </button>
@@ -2399,26 +2936,26 @@
                   </div>
                   <input id="customSoloistInput" type="text"
                     value="${state.soloistChoice}"
-                    placeholder="Or type custom featured soloist instrument"
+                    placeholder="Or enter a custom featured soloist instrument..."
                     aria-label="Custom featured soloist instrument"
-                    class="w-full min-h-[42px] px-3.5 rounded-xl hig-fill text-xs sm:text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                    class="w-full min-h-[50px] px-4 rounded-2xl studio-control text-base text-primary-ink focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]" />
                 </div>
               ` : ''}
 
               ${state.clientView ? '' : `
-                <div role="group" aria-label="Honorarium options for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1 rounded-2xl hig-fill">
+                <div role="group" aria-label="Fee slabs for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1.5 rounded-2xl studio-elevated">
                   ${ladder.map((stepFee, stepIdx) => {
                     const isActive = member.stepIndex === stepIdx;
-                    const isAlignedOption = !isLead && stepFee > leadFee;
+                    const isAboveLeadBalance = !isLead && stepFee > leadFee;
                     return `
                       <button type="button" data-uid="${member.uid}" data-step="${stepIdx}"
-                        ${isAlignedOption ? 'disabled aria-disabled="true"' : ''}
-                        class="artist-tier-btn min-h-[44px] px-1 rounded-xl text-xs tabular-nums transition flex items-center justify-center ${
+                        ${isAboveLeadBalance ? 'disabled aria-disabled="true"' : ''}
+                        class="artist-tier-btn min-h-[48px] px-2 rounded-xl text-sm tabular-nums transition flex items-center justify-center ${
                           isActive
-                            ? 'hig-surface text-hig-primary font-bold shadow-sm'
-                            : isAlignedOption
-                              ? 'opacity-30 cursor-default text-hig-tertiary'
-                              : 'text-hig-secondary hover:text-hig-primary font-medium'
+                            ? 'studio-card text-primary-ink font-bold shadow-sm'
+                            : isAboveLeadBalance
+                              ? 'opacity-30 cursor-default text-muted-ink'
+                              : 'text-secondary-ink hover:text-primary-ink font-semibold'
                         }">
                         <span>${formatCompactINR(stepFee)}</span>
                       </button>
@@ -2441,6 +2978,7 @@
               return;
             }
 
+            triggerTactileFeedback(false);
             state.ensembleBalanceLevel = null;
             target.stepIndex = requestedStep;
             target.held = true;
@@ -2457,6 +2995,7 @@
           btn.addEventListener('click', () => {
             const target = state.roster.find(m => m.uid === btn.dataset.holdUid);
             if (!target) return;
+            triggerTactileFeedback(false);
             state.ensembleBalanceLevel = null;
             target.held = !target.held;
             renderAll();
@@ -2465,6 +3004,7 @@
 
         rowsContainer.querySelectorAll('.soloist-chip').forEach(chip => {
           chip.addEventListener('click', () => {
+            triggerTactileFeedback(false);
             state.soloistChoice = chip.dataset.soloistChip;
             renderAll();
           });
@@ -2474,8 +3014,9 @@
         if (customSoloistInput) {
           customSoloistInput.addEventListener('input', (e) => {
             state.soloistChoice = e.target.value;
+            renderStageVisualizer(getActivePreset(), getCurrentPriceInfo());
             renderEventDetailsPanel();
-            renderInternalBreakdownPanel();
+            renderPaySplitPanel();
             syncQuoteActions();
           });
           customSoloistInput.addEventListener('blur', () => {
@@ -2485,13 +3026,11 @@
       }
 
       // =========================================================================
-      // 9. CLIENT PROPOSAL & INTERNAL BREAKDOWN BUILDERS
+      // 11. CLIENT PROPOSAL & INTERNAL PAY SPLIT BUILDERS
       // =========================================================================
       function buildClientProposalText() {
         const activePreset = getActivePreset();
-        const title = state.isCustomLineup
-          ? `${state.roster.length}-Piece Custom Ensemble`
-          : activePreset.name;
+        const title = activePreset.name;
         const genreText = activePreset.genres.join(' / ');
         const { clientTotal } = getCurrentPriceInfo();
         const cleanBrand = (state.brandName || '').trim();
@@ -2504,65 +3043,61 @@
           lines.push('LIVE PERFORMANCE QUOTATION');
         }
         lines.push('');
-        if (state.clientName.trim()) lines.push(`Prepared for: ${state.clientName.trim()}`);
-        if (state.showPreset) lines.push(`Show Format: ${state.showPreset}`);
-        if (state.eventDate.trim()) lines.push(`Event Date: ${state.eventDate.trim()}`);
-        if (state.venueCity.trim()) lines.push(`Venue / City: ${state.venueCity.trim()}`);
+        if (state.clientName.trim()) lines.push(`Client: ${state.clientName.trim()}`);
+        if (state.showPreset) lines.push(`Occasion: ${state.showPreset}`);
+        if (state.eventDate.trim()) lines.push(`Date & Venue: ${state.eventDate.trim()}`);
         lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
         lines.push('');
-        lines.push('Stage Lineup:');
+        lines.push('Lineup:');
         state.roster.forEach(m => {
           lines.push(`• ${getDisplayRoleName(m)}`);
         });
         lines.push('');
-        lines.push(`Performance Fee: ${formatINR(clientTotal)}`);
+        lines.push(`Client Total: ${formatINR(clientTotal)}`);
         if (state.showPreset && SHOW_FORMAT_NOTES[state.showPreset]) {
-          lines.push(`Format Note: ${SHOW_FORMAT_NOTES[state.showPreset]}.`);
+          lines.push(`Format: ${SHOW_FORMAT_NOTES[state.showPreset]}.`);
         }
         if (state.travelMode === 'outstation') {
-          lines.push('Travel & Stay: Outstation travel, accommodation, and local transfers billed separately.');
+          lines.push('Logistics: Outstation travel, flights/rail, and accommodation are extra.');
         } else {
-          lines.push('Travel & Stay: Local Mumbai movement included; sound & PA production arranged separately unless specified.');
+          lines.push('Logistics: Local Mumbai conveyance included; sound & technical rider separate unless agreed.');
         }
 
         return lines.join('\n');
       }
 
-      function buildInternalBreakdownText() {
+      function buildPaySplitText() {
         const activePreset = getActivePreset();
-        const title = state.isCustomLineup
-          ? `${state.roster.length}-Piece Custom Ensemble`
-          : activePreset.name;
+        const title = activePreset.name;
         const genreText = activePreset.genres.join(' / ');
         const { netSubtotal, commission, clientTotal, commInfo } = getCurrentPriceInfo();
-        const effPctStr = commInfo.effectivePct.toFixed(2).replace(/\.00$/, '');
+        const effPctStr = commInfo.effectivePct.toFixed(1).replace(/\.0$/, '');
         const cleanBrand = (state.brandName || '').trim();
 
         const lines = [];
-        lines.push(cleanBrand ? `${cleanBrand.toUpperCase()} — INTERNAL MARGIN BREAKDOWN` : 'INTERNAL MARGIN BREAKDOWN');
+        lines.push(cleanBrand ? `${cleanBrand.toUpperCase()} — INTERNAL PAY SPLIT` : 'INTERNAL PAY SPLIT');
         if (state.clientName.trim()) lines.push(`Client: ${state.clientName.trim()}`);
-        if (state.showPreset) lines.push(`Format: ${state.showPreset}`);
-        if (state.eventDate.trim()) lines.push(`Date: ${state.eventDate.trim()}`);
-        if (state.venueCity.trim()) lines.push(`Venue: ${state.venueCity.trim()}`);
-        lines.push(`Travel Zone: ${state.travelMode === 'outstation' ? 'Outstation' : 'Local · Mumbai'}`);
+        if (state.showPreset) lines.push(`Occasion: ${state.showPreset}`);
+        if (state.eventDate.trim()) lines.push(`Date & Venue: ${state.eventDate.trim()}`);
+        lines.push(`Logistics: ${state.travelMode === 'outstation' ? 'Outstation' : 'Local (Mumbai)'}`);
         lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
         lines.push('');
-        lines.push('Net Artist Honorariums:');
+        lines.push('Artist Pay:');
         state.roster.forEach((m, i) => {
           const heldNote = m.held ? ' · Held' : '';
           lines.push(`${i + 1}. ${getDisplayRoleName(m)}${heldNote} — ${formatINR(getArtistFee(m))}`);
         });
         lines.push('');
-        lines.push(`Net Artist Subtotal: ${formatINR(netSubtotal)}`);
+        lines.push(`Artist Pay Subtotal: ${formatINR(netSubtotal)}`);
         if (state.commissionMode === 'marginal') {
-          lines.push(`Agency Margin (Auto Marginal · ${effPctStr}% eff.): ${formatINR(commission)}`);
+          lines.push(`Agency Share (${effPctStr}% blended): ${formatINR(commission)}`);
           lines.push(`  • First ₹40,000 @ 10%: ${formatINR(commInfo.slab1)}`);
           if (commInfo.slab2 > 0) lines.push(`  • ₹40,001–₹80,000 @ 15%: ${formatINR(commInfo.slab2)}`);
           if (commInfo.slab3 > 0) lines.push(`  • Above ₹80,000 @ 20%: ${formatINR(commInfo.slab3)}`);
         } else {
-          lines.push(`Agency Margin (Flat ${state.flatCommissionPct}%): ${formatINR(commission)}`);
+          lines.push(`Agency Share (${state.flatCommissionPct}% flat): ${formatINR(commission)}`);
         }
-        lines.push(`Client Quote Total: ${formatINR(clientTotal)}`);
+        lines.push(`Client Total (Rounded to ₹1,000): ${formatINR(clientTotal)}`);
         return lines.join('\n');
       }
 
@@ -2575,8 +3110,8 @@
         document.querySelectorAll('.show-preset-chip').forEach(chip => {
           const isSelected = chip.dataset.showPreset === state.showPreset;
           chip.className = isSelected
-            ? 'show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition'
-            : 'show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+            ? 'show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition'
+            : 'show-preset-chip shrink-0 min-h-[48px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
         });
 
         const isOutstation = state.travelMode === 'outstation';
@@ -2585,27 +3120,27 @@
 
         localBtn.setAttribute('aria-selected', String(!isOutstation));
         localBtn.className = !isOutstation
-          ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
-          : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+          ? 'min-h-[48px] px-4 rounded-xl text-sm font-bold studio-card text-primary-ink shadow-sm transition'
+          : 'min-h-[48px] px-4 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
 
         outstationBtn.setAttribute('aria-selected', String(isOutstation));
         outstationBtn.className = isOutstation
-          ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
-          : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+          ? 'min-h-[48px] px-4 rounded-xl text-sm font-bold studio-card text-primary-ink shadow-sm transition'
+          : 'min-h-[48px] px-4 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
 
         document.getElementById('clientQuotePreviewText').textContent = buildClientProposalText();
       }
 
-      function renderInternalBreakdownPanel() {
-        const accordion = document.getElementById('internalBreakdownAccordion');
-        const chevron = document.getElementById('internalPanelChevron');
-        accordion.classList.toggle('is-open', state.internalPanelExpanded);
-        chevron.classList.toggle('is-open', state.internalPanelExpanded);
+      function renderPaySplitPanel() {
+        const accordion = document.getElementById('paySplitAccordion');
+        const chevron = document.getElementById('paySplitChevron');
+        accordion.classList.toggle('is-open', state.paySplitExpanded);
+        chevron.classList.toggle('is-open', state.paySplitExpanded);
 
         const { netSubtotal, commission, clientTotal } = getCurrentPriceInfo();
-        document.getElementById('internalBreakdownSubtitle').textContent =
-          `Net ${formatINR(netSubtotal)} · Margin ${formatINR(commission)} · Client ${formatINR(clientTotal)}`;
-        document.getElementById('internalBreakdownText').textContent = buildInternalBreakdownText();
+        document.getElementById('paySplitSubtitle').textContent =
+          `Artist Pay ${formatINR(netSubtotal)} · Agency Share ${formatINR(commission)} · Total ${formatINR(clientTotal)}`;
+        document.getElementById('paySplitText').textContent = buildPaySplitText();
       }
 
       function syncQuoteActions() {
@@ -2615,10 +3150,89 @@
       }
 
       // =========================================================================
-      // 10. EVENT LISTENERS
+      // 12. EVENT BINDINGS & FORGIVING START OVER
       // =========================================================================
+      function resetToFreshStart() {
+        triggerTactileFeedback(true);
+        state.targetBudget = 100000;
+        state.genreFilter = 'All';
+        state.sizeFilter = 'All';
+        state.showAllMatches = false;
+        state.selectedPresetId = 'sufi-7p';
+        state.ensembleBalanceLevel = null;
+        state.soloistChoice = 'Flute (Bansuri)';
+        state.clientView = false;
+        state.fineTuneExpanded = false;
+        state.eventPanelExpanded = false;
+        state.paySplitExpanded = false;
+        state.showPreset = '';
+        state.travelMode = 'local';
+        state.clientName = '';
+        state.eventDate = '';
+
+        document.getElementById('clientNameInput').value = '';
+        document.getElementById('eventDateInput').value = '';
+
+        document.querySelectorAll('.genre-seg').forEach(seg => {
+          const active = seg.dataset.genre === 'All';
+          seg.setAttribute('aria-selected', String(active));
+          seg.className = active
+            ? 'genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition inline-flex items-center gap-2'
+            : 'genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2';
+        });
+
+        syncDialVisualToTargetBudget();
+        syncSelectionToClosestMatch();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Started fresh quote');
+      }
+
       function bindEvents() {
-        // Obvious Top-Header Brand Entry Field
+        // Sound Click Toggle
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          if (state.soundEnabled) {
+            ensureAudioContext();
+            triggerTactileFeedback(true);
+          }
+          renderAll();
+          showToast(state.soundEnabled ? 'Dial click sound enabled' : 'Dial click sound muted');
+        });
+
+        // Client View Toggle
+        document.getElementById('clientViewBtn').addEventListener('click', () => {
+          triggerTactileFeedback(false);
+          state.clientView = !state.clientView;
+          renderAll();
+          showToast(state.clientView ? 'Client View enabled' : 'Client View closed');
+        });
+
+        // Forgiving Start Over Confirmation Modal
+        const startOverModal = document.getElementById('startOverModal');
+        document.getElementById('startOverBtn').addEventListener('click', () => {
+          startOverModal.classList.remove('hidden');
+          startOverModal.classList.add('flex');
+        });
+
+        document.getElementById('cancelStartOverBtn').addEventListener('click', () => {
+          startOverModal.classList.add('hidden');
+          startOverModal.classList.remove('flex');
+        });
+
+        startOverModal.addEventListener('click', (e) => {
+          if (e.target === startOverModal) {
+            startOverModal.classList.add('hidden');
+            startOverModal.classList.remove('flex');
+          }
+        });
+
+        document.getElementById('confirmStartOverBtn').addEventListener('click', () => {
+          startOverModal.classList.add('hidden');
+          startOverModal.classList.remove('flex');
+          resetToFreshStart();
+        });
+
+        // Blank-by-Default Production / Artist Name Input
         const brandInput = document.getElementById('brandInput');
         const clearBrandBtn = document.getElementById('clearBrandBtn');
 
@@ -2627,7 +3241,7 @@
           saveBrandNameToStorage(state.brandName);
           syncBrandUI();
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
@@ -2643,7 +3257,7 @@
           saveBrandNameToStorage(state.brandName);
           syncBrandUI();
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
@@ -2652,28 +3266,27 @@
           saveBrandNameToStorage('');
           syncBrandUI();
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
           brandInput.focus();
         });
 
-        // Client View Toggle
-        document.getElementById('clientViewToggleBtn').addEventListener('click', () => {
-          state.clientView = !state.clientView;
-          renderAll();
-          showToast(state.clientView ? 'Client View enabled' : 'Advisor View enabled');
-        });
-
-        // Step 1: Budget Input, Slider & Quick Chips
-        function handleBudgetUpdate(rawAmount) {
-          const dynamicFloor = getDynamicBudgetFloor();
-          state.targetBudget = Math.max(dynamicFloor, Math.round(rawAmount));
+        // Budget Steppers & Direct Rupee Input
+        function stepBudgetBy(delta) {
+          ensureAudioContext();
+          const floor = getDynamicBudgetFloor();
+          const next = Math.min(DIAL_MAX_BUDGET, Math.max(floor, roundToNearestThousand(state.targetBudget + delta)));
+          if (next === state.targetBudget) return;
+          triggerTactileFeedback(next % 10000 === 0);
+          state.targetBudget = next;
+          syncDialVisualToTargetBudget();
           syncSelectionToClosestMatch();
         }
 
-        document.getElementById('budgetSlider').addEventListener('input', (e) => {
-          handleBudgetUpdate(Number(e.target.value));
-        });
+        document.getElementById('stepDown5kBtn').addEventListener('click', () => stepBudgetBy(-5000));
+        document.getElementById('stepDown1kBtn').addEventListener('click', () => stepBudgetBy(-1000));
+        document.getElementById('stepUp1kBtn').addEventListener('click', () => stepBudgetBy(1000));
+        document.getElementById('stepUp5kBtn').addEventListener('click', () => stepBudgetBy(5000));
 
         const budgetInput = document.getElementById('budgetInput');
         budgetInput.addEventListener('input', (e) => {
@@ -2681,6 +3294,7 @@
           const numeric = digitsOnly ? Number(digitsOnly) : getDynamicBudgetFloor();
           state.targetBudget = Math.max(0, numeric);
           if (state.targetBudget >= getDynamicBudgetFloor()) {
+            syncDialVisualToTargetBudget();
             syncSelectionToClosestMatch();
           } else {
             renderAll();
@@ -2689,36 +3303,42 @@
 
         budgetInput.addEventListener('blur', () => {
           const dynamicFloor = getDynamicBudgetFloor();
-          if (state.targetBudget < dynamicFloor) {
-            state.targetBudget = dynamicFloor;
-            syncSelectionToClosestMatch();
-          }
+          const rounded = Math.max(dynamicFloor, roundToNearestThousand(state.targetBudget));
+          state.targetBudget = rounded;
+          syncDialVisualToTargetBudget();
+          syncSelectionToClosestMatch();
           budgetInput.value = formatIndianDigits(state.targetBudget);
         });
 
         document.querySelectorAll('.budget-chip').forEach(chip => {
           chip.addEventListener('click', () => {
-            handleBudgetUpdate(Number(chip.dataset.budget));
+            ensureAudioContext();
+            triggerTactileFeedback(true);
+            const floor = getDynamicBudgetFloor();
+            state.targetBudget = Math.max(floor, roundToNearestThousand(Number(chip.dataset.budget)));
+            syncDialVisualToTargetBudget();
+            syncSelectionToClosestMatch();
           });
         });
 
         // Genre Filter Pills
         document.querySelectorAll('.genre-seg').forEach(btn => {
           btn.addEventListener('click', () => {
+            triggerTactileFeedback(false);
             state.genreFilter = btn.dataset.genre;
             state.showAllMatches = false;
             document.querySelectorAll('.genre-seg').forEach(seg => {
               const active = seg.dataset.genre === state.genreFilter;
               seg.setAttribute('aria-selected', String(active));
               seg.className = active
-                ? 'genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5'
-                : 'genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
+                ? 'genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition inline-flex items-center gap-2'
+                : 'genre-seg shrink-0 min-h-[52px] px-4 rounded-2xl studio-control text-sm font-semibold text-secondary-ink hover:text-primary-ink transition inline-flex items-center gap-2';
             });
             syncSelectionToClosestMatch();
           });
         });
 
-        // Step 2: Expand / Collapse All Matching Catalog Lineups
+        // Expand / Collapse All Matching Lineups
         document.getElementById('toggleShowAllBtn').addEventListener('click', () => {
           preserveScrollAcrossUpdate(() => {
             state.showAllMatches = !state.showAllMatches;
@@ -2726,7 +3346,7 @@
           });
         });
 
-        // Step 3 Panel 1: Customize Artist Tiers (Smooth Expand + Center Card on Open)
+        // Drawer 1: Adjust Artist Pay (Viewport-Centered on Open)
         const toggleFineTuneBtn = document.getElementById('toggleFineTuneBtn');
         toggleFineTuneBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -2748,13 +3368,14 @@
         });
 
         document.getElementById('resetHoldsBtn').addEventListener('click', () => {
+          triggerTactileFeedback(false);
           state.roster.forEach(m => { m.held = false; });
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
-          showToast('All holds released');
+          showToast('Holds released');
         });
 
-        // Step 3 Panel 2: Event Details & Quote Preview (Smooth Expand + Center Card on Open)
+        // Drawer 2: Event Notes & Quote Preview (Viewport-Centered on Open)
         const toggleEventPanelBtn = document.getElementById('toggleEventPanelBtn');
         toggleEventPanelBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -2771,10 +3392,11 @@
 
         document.querySelectorAll('.show-preset-chip').forEach(chip => {
           chip.addEventListener('click', () => {
+            triggerTactileFeedback(false);
             const val = chip.dataset.showPreset;
             state.showPreset = state.showPreset === val ? '' : val;
             renderEventDetailsPanel();
-            renderInternalBreakdownPanel();
+            renderPaySplitPanel();
             syncQuoteActions();
           });
         });
@@ -2782,55 +3404,48 @@
         document.getElementById('travelLocalBtn').addEventListener('click', () => {
           state.travelMode = 'local';
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
         document.getElementById('travelOutstationBtn').addEventListener('click', () => {
           state.travelMode = 'outstation';
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
         document.getElementById('clientNameInput').addEventListener('input', (e) => {
           state.clientName = e.target.value;
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
         document.getElementById('eventDateInput').addEventListener('input', (e) => {
           state.eventDate = e.target.value;
           renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
+          renderPaySplitPanel();
           syncQuoteActions();
         });
 
-        document.getElementById('venueCityInput').addEventListener('input', (e) => {
-          state.venueCity = e.target.value;
-          renderEventDetailsPanel();
-          renderInternalBreakdownPanel();
-          syncQuoteActions();
-        });
-
-        // Step 3 Panel 3: Internal Margin Breakdown (Smooth Expand + Center Card on Open)
-        const toggleInternalPanelBtn = document.getElementById('toggleInternalPanelBtn');
-        toggleInternalPanelBtn.addEventListener('click', (e) => {
+        // Drawer 3: Internal Pay Split (Viewport-Centered on Open)
+        const togglePaySplitBtn = document.getElementById('togglePaySplitBtn');
+        togglePaySplitBtn.addEventListener('click', (e) => {
           e.preventDefault();
-          const willExpand = !state.internalPanelExpanded;
+          const willExpand = !state.paySplitExpanded;
           preserveScrollAcrossUpdate(() => {
-            state.internalPanelExpanded = willExpand;
-            toggleInternalPanelBtn.setAttribute('aria-expanded', String(willExpand));
-            renderInternalBreakdownPanel();
+            state.paySplitExpanded = willExpand;
+            togglePaySplitBtn.setAttribute('aria-expanded', String(willExpand));
+            renderPaySplitPanel();
           });
           if (willExpand) {
-            centerCardInViewport(document.getElementById('internalBreakdownCard'));
+            centerCardInViewport(document.getElementById('paySplitCard'));
           }
         });
 
-        document.getElementById('copyInternalBtn').addEventListener('click', () => {
-          copyTextSafe(buildInternalBreakdownText(), 'Internal breakdown copied');
+        document.getElementById('copyPaySplitBtn').addEventListener('click', () => {
+          copyTextSafe(buildPaySplitText(), 'Internal split copied');
         });
 
         // Bottom Dock: Share & Copy Quote
@@ -2845,11 +3460,11 @@
               });
             } catch (err) {
               if (err && err.name !== 'AbortError') {
-                copyTextSafe(text, 'Proposal copied to share');
+                copyTextSafe(text, 'Quote copied to share');
               }
             }
           } else {
-            copyTextSafe(text, 'Proposal copied to share');
+            copyTextSafe(text, 'Quote copied to share');
           }
         });
 
@@ -2873,13 +3488,13 @@
 
           marginalBtn.setAttribute('aria-selected', String(isMarginal));
           marginalBtn.className = isMarginal
-            ? 'min-h-[40px] px-2 rounded-lg text-xs font-semibold bg-hig-accent text-white shadow-sm transition'
-            : 'min-h-[40px] px-2 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+            ? 'min-h-[48px] px-3 rounded-xl text-sm font-bold bg-gold-solid shadow-sm transition'
+            : 'min-h-[48px] px-3 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
 
           flatBtn.setAttribute('aria-selected', String(!isMarginal));
           flatBtn.className = !isMarginal
-            ? 'min-h-[40px] px-2 rounded-lg text-xs font-semibold bg-hig-accent text-white shadow-sm transition'
-            : 'min-h-[40px] px-2 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+            ? 'min-h-[48px] px-3 rounded-xl text-sm font-bold bg-gold-solid shadow-sm transition'
+            : 'min-h-[48px] px-3 rounded-xl text-sm font-semibold text-secondary-ink hover:text-primary-ink transition';
 
           marginalDetailsBox.classList.toggle('hidden', !isMarginal);
           flatOverrideBox.classList.toggle('hidden', isMarginal);
@@ -2887,8 +3502,8 @@
           document.querySelectorAll('.modal-comm-chip').forEach(chip => {
             const isMatch = Number(chip.dataset.comm) === flatPct;
             chip.className = isMatch
-              ? 'modal-comm-chip min-h-[38px] px-3.5 rounded-full bg-hig-accent text-white text-xs font-semibold transition tabular-nums'
-              : 'modal-comm-chip min-h-[38px] px-3.5 rounded-full hig-surface text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums';
+              ? 'modal-comm-chip min-h-[46px] px-4 rounded-2xl bg-gold-solid text-sm font-bold transition tabular-nums'
+              : 'modal-comm-chip min-h-[46px] px-4 rounded-2xl studio-card text-sm font-bold text-secondary-ink hover:text-primary-ink transition tabular-nums';
           });
         }
 
@@ -2948,6 +3563,7 @@
           saveLeadLadderToStorage();
           saveCommissionSettingsToStorage();
           state.targetBudget = Math.max(getDynamicBudgetFloor(), state.targetBudget);
+          syncDialVisualToTargetBudget();
           syncSelectionToClosestMatch();
           showToast('Default rates restored');
         });
@@ -2973,18 +3589,21 @@
 
           state.targetBudget = Math.max(getDynamicBudgetFloor(), state.targetBudget);
           alignMusiciansWithLeadVocals(state.roster);
+          syncDialVisualToTargetBudget();
           syncSelectionToClosestMatch();
 
           ratesModal.classList.add('hidden');
           ratesModal.classList.remove('flex');
-          showToast('Rates saved');
+          showToast('Rate settings saved');
         });
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         ROLE_LADDERS.lead = leadLadder;
+        initVernierDialEvents();
         bindEvents();
         syncSelectionToClosestMatch();
+        drawVernierDial();
       });
     })();
   </script>
