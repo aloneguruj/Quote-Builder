@@ -198,6 +198,44 @@
       padding-bottom: calc(14px + env(safe-area-inset-bottom));
     }
 
+    /* Rate Settings Modal Responsive Alignment (2x2 on iPhone, 4-col on iPad/Desktop) */
+    .rate-sheet-scroll {
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .rate-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .rate-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .rate-tier-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.375rem;
+    }
+
+    @media (max-width: 520px) {
+      .rate-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.125rem;
+      }
+
+      .rate-tier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+      }
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -572,7 +610,7 @@
   <!-- Rate Settings Bottom Sheet Modal (4-Tier Matrix + Agency Commission >= 5%) -->
   <div id="rateMatrixModal" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle"
     class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
-    <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 rate-sheet-scroll space-y-5 shadow-2xl max-h-[88dvh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="rateModalTitle" class="text-lg font-bold text-hig-primary">Rate Settings</h2>
@@ -605,79 +643,79 @@
 
       <div class="space-y-3.5">
         <!-- Lead Vocalist -->
-        <div class="p-4 rounded-2xl hig-secondary space-y-2.5">
-          <div class="flex items-center justify-between">
+        <div class="p-4 rounded-2xl hig-secondary space-y-3">
+          <div class="rate-card-header">
             <span class="text-sm font-semibold text-hig-primary">Lead Vocalist</span>
             <span class="text-[11px] text-hig-tertiary">Frontliner & Harmonium</span>
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 1 · Emerging</label>
-              <input data-cat="lead" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="rate-tier-grid">
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 1 · Emerging</label>
+              <input data-cat="lead" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 2 · Standard</label>
-              <input data-cat="lead" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 2 · Standard</label>
+              <input data-cat="lead" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 3 · Senior</label>
-              <input data-cat="lead" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 3 · Senior</label>
+              <input data-cat="lead" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 4 · Signature</label>
-              <input data-cat="lead" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 4 · Signature</label>
+              <input data-cat="lead" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
           </div>
         </div>
 
         <!-- Instrumentalist -->
-        <div class="p-4 rounded-2xl hig-secondary space-y-2.5">
-          <div class="flex items-center justify-between">
+        <div class="p-4 rounded-2xl hig-secondary space-y-3">
+          <div class="rate-card-header">
             <span class="text-sm font-semibold text-hig-primary">Instrumentalist</span>
             <span class="text-[11px] text-hig-tertiary">Per accompanying musician</span>
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 1 · Emerging</label>
-              <input data-cat="instrumentalist" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="rate-tier-grid">
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 1 · Emerging</label>
+              <input data-cat="instrumentalist" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 2 · Standard</label>
-              <input data-cat="instrumentalist" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 2 · Standard</label>
+              <input data-cat="instrumentalist" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 3 · Senior</label>
-              <input data-cat="instrumentalist" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 3 · Senior</label>
+              <input data-cat="instrumentalist" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 4 · Signature</label>
-              <input data-cat="instrumentalist" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 4 · Signature</label>
+              <input data-cat="instrumentalist" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
           </div>
         </div>
 
         <!-- Backing Vocalist -->
-        <div class="p-4 rounded-2xl hig-secondary space-y-2.5">
-          <div class="flex items-center justify-between">
+        <div class="p-4 rounded-2xl hig-secondary space-y-3">
+          <div class="rate-card-header">
             <span class="text-sm font-semibold text-hig-primary">Backing Vocalist</span>
             <span class="text-[11px] text-hig-tertiary">Per chorus vocalist (up to 4)</span>
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 1 · Emerging</label>
-              <input data-cat="backing" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+          <div class="rate-tier-grid">
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 1 · Emerging</label>
+              <input data-cat="backing" data-tier="1" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 2 · Standard</label>
-              <input data-cat="backing" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 2 · Standard</label>
+              <input data-cat="backing" data-tier="2" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 3 · Senior</label>
-              <input data-cat="backing" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 3 · Senior</label>
+              <input data-cat="backing" data-tier="3" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
-            <div>
-              <label class="block text-[10px] font-medium text-hig-tertiary mb-1">Tier 4 · Signature</label>
-              <input data-cat="backing" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[40px] px-2 rounded-xl hig-surface text-xs sm:text-sm font-semibold text-hig-primary tabular-nums" />
+            <div class="rate-tier-cell">
+              <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Tier 4 · Signature</label>
+              <input data-cat="backing" data-tier="4" type="number" step="500" class="rate-edit-input w-full min-h-[42px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
             </div>
           </div>
         </div>
