@@ -229,8 +229,11 @@
       </div>
 
       <button id="openRatesBtn" type="button"
-        class="min-h-[44px] px-4 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition shrink-0">
-        Rates
+        class="min-h-[44px] px-4 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition shrink-0 inline-flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span>Rates</span>
       </button>
     </div>
   </header>
@@ -267,7 +270,7 @@
       <div>
         <div id="budgetHeroDisplay" class="text-[36px] leading-none font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</div>
         <p id="budgetStatusLine" class="text-xs sm:text-sm font-medium text-hig-secondary mt-2">
-          7-piece lineup · ₹2,000 buffer
+          Fits 7-piece ensemble · ₹2,000 buffer
         </p>
       </div>
 
@@ -296,29 +299,44 @@
         </div>
       </div>
 
-      <!-- Clean Genre Filter Pills -->
+      <!-- Clean Genre Filter Pills with Minimal SF-Style Icons -->
       <div class="pt-2 hig-hairline-t">
         <div id="genreSegments" role="tablist" aria-label="Musical vibe"
           class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-genre="All" role="tab" aria-selected="true"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition">
-            All
+            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>All</span>
           </button>
           <button type="button" data-genre="Ghazal" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-            Ghazal
+            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            </svg>
+            <span>Ghazal</span>
           </button>
           <button type="button" data-genre="Sufi" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-            Sufi
+            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span>Sufi</span>
           </button>
           <button type="button" data-genre="Bollywood" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-            Bollywood
+            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            <span>Bollywood</span>
           </button>
           <button type="button" data-genre="Fusion" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-            Fusion
+            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-9 2 3h4" />
+            </svg>
+            <span>Fusion</span>
           </button>
         </div>
       </div>
@@ -333,51 +351,61 @@
       </div>
 
       <button id="openCatalogBtn" type="button"
-        class="w-full min-h-[48px] px-4 rounded-2xl hig-surface hover:opacity-85 active:scale-[0.99] text-xs sm:text-sm font-semibold text-hig-accent transition shadow-sm">
-        Browse all lineups & sizes (2–10 Artists)
+        class="w-full min-h-[48px] px-4 rounded-2xl hig-surface hover:opacity-85 active:scale-[0.99] text-xs sm:text-sm font-semibold text-hig-accent transition shadow-sm inline-flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        <span>Browse all lineups & sizes (2–10 Artists)</span>
       </button>
     </section>
 
     <!-- =================================================================== -->
     <!-- STEP 3: TUCKED-AWAY POWER TOOLS (COLLAPSED BY DEFAULT)              -->
     <!-- =================================================================== -->
-    <section aria-label="Power Tools" class="space-y-3">
+    <section aria-label="Ensemble Customization and Quote Preview" class="space-y-3">
 
       <!-- Collapsible Card 1: Fine-Tune Artists & Tiers -->
       <div class="hig-surface rounded-3xl overflow-hidden shadow-sm">
         <button id="toggleFineTuneBtn" type="button" aria-expanded="false"
           class="w-full min-h-[58px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-sm sm:text-base font-semibold text-hig-primary">Fine-Tune Artists & Tiers</span>
-              <span id="fineTuneBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">Custom</span>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
             </div>
-            <span id="fineTuneSubtitle" class="text-xs text-hig-secondary block mt-0.5">Adjust individual payouts or pin artist tiers</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm sm:text-base font-semibold text-hig-primary">Fine-Tune Artists & Tiers</span>
+                <span id="fineTuneBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">Custom</span>
+              </div>
+              <span id="fineTuneSubtitle" class="text-xs text-hig-secondary block mt-0.5">Personalize individual artist tiers or hold selections</span>
+            </div>
           </div>
           <span id="fineTuneChevron" class="text-hig-tertiary text-lg transition-transform duration-200 shrink-0">⌄</span>
         </button>
 
         <div id="fineTunePanel" class="hidden hig-hairline-t">
-          <!-- Ensemble Tier Fixer Bar -->
+          <!-- Ensemble Balance & Hold Bar -->
           <div class="p-4 sm:px-6 hig-fill hig-hairline-b space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Tier Fixer</span>
-              <button id="resetPinsBtn" type="button"
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Balance</span>
+              <button id="resetHoldsBtn" type="button"
                 class="hidden min-h-[32px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-accent hover:opacity-85 transition">
-                Reset Pins
+                Release Holds
               </button>
             </div>
 
-            <div role="group" aria-label="Ensemble Tier Fixer" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-surface">
-              <button type="button" data-lock-level="auto" class="tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold transition">Auto</button>
-              <button type="button" data-lock-level="base" class="tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Base</button>
-              <button type="button" data-lock-level="mid" class="tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Mid</button>
-              <button type="button" data-lock-level="senior" class="tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Senior</button>
-              <button type="button" data-lock-level="peak" class="tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Peak</button>
+            <div role="group" aria-label="Ensemble Balance" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-surface">
+              <button type="button" data-hold-level="auto" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold transition">Auto</button>
+              <button type="button" data-hold-level="base" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Base</button>
+              <button type="button" data-hold-level="mid" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Mid</button>
+              <button type="button" data-hold-level="senior" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Senior</button>
+              <button type="button" data-hold-level="peak" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Peak</button>
             </div>
           </div>
 
-          <!-- Individual Artist Rows -->
+          <!-- Individual Ensemble Musician Rows -->
           <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
             <!-- Populated dynamically -->
           </div>
@@ -388,9 +416,16 @@
       <div class="hig-surface rounded-3xl overflow-hidden shadow-sm">
         <button id="toggleQuotePanelBtn" type="button" aria-expanded="false"
           class="w-full min-h-[58px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
-          <div class="min-w-0">
-            <span class="text-sm sm:text-base font-semibold text-hig-primary block">Event Details & Quote Preview</span>
-            <span class="text-xs text-hig-secondary block mt-0.5">Personalize client proposal or view internal split</span>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="text-sm sm:text-base font-semibold text-hig-primary block">Event Details & Quote Preview</span>
+              <span class="text-xs text-hig-secondary block mt-0.5">Personalize client proposal or view internal margin split</span>
+            </div>
           </div>
           <span id="quotePanelChevron" class="text-hig-tertiary text-lg transition-transform duration-200 shrink-0">⌄</span>
         </button>
@@ -448,15 +483,18 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="shareQuoteBtn" type="button" aria-label="Share proposal"
-          class="min-h-[44px] px-4 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition flex items-center gap-1.5">
+          class="min-h-[44px] px-4 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
           </svg>
           <span>Share</span>
         </button>
         <button id="copyQuoteBtn" type="button"
-          class="min-h-[44px] px-5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm">
-          Copy
+          class="min-h-[44px] px-5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy</span>
         </button>
       </div>
     </div>
@@ -479,7 +517,7 @@
         </div>
 
         <!-- Stage Size Pills: All, 2, 3, 4, 5, 6, 7, 8, 9, 10 -->
-        <div id="catalogSizePills" role="tablist" aria-label="Filter by stage size"
+        <div id="catalogSizePills" role="tablist" aria-label="Filter by ensemble size"
           class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <!-- Populated dynamically -->
         </div>
@@ -500,7 +538,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="ratesModalTitle" class="text-lg font-bold text-hig-primary">Rates & Margin</h2>
-          <p class="text-xs text-hig-secondary mt-0.5">Progressive commission curve and net artist ladders (INR per show).</p>
+          <p class="text-xs text-hig-secondary mt-0.5">Progressive agency margin and net artist honorariums (INR per show).</p>
         </div>
         <button id="closeRatesBtn" type="button" aria-label="Close rates"
           class="w-11 h-11 rounded-full hig-fill text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold shrink-0">✕</button>
@@ -510,7 +548,7 @@
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div>
           <span class="text-sm font-semibold text-hig-primary block">Agency Margin</span>
-          <span class="text-[11px] text-hig-tertiary block mt-0.5">Progressive marginal brackets eliminate boundary cliffs</span>
+          <span class="text-[11px] text-hig-tertiary block mt-0.5">Smooth progressive brackets across net artist payouts</span>
         </div>
 
         <div role="tablist" aria-label="Commission mode" class="grid grid-cols-2 p-1 rounded-xl hig-surface">
@@ -520,7 +558,7 @@
           </button>
           <button id="commModeFlatBtn" type="button" role="tab" aria-selected="false"
             class="min-h-[40px] px-2 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
-            Manual Flat Override
+            Manual Flat Rate
           </button>
         </div>
 
@@ -541,7 +579,7 @@
 
         <div id="flatOverrideBox" class="hidden space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-hig-secondary">Fixed margin on net subtotal (5%–50%)</span>
+            <span class="text-xs font-medium text-hig-secondary">Standard flat margin on net subtotal (5%–50%)</span>
             <div class="relative shrink-0" style="width: 92px;">
               <input id="modalCommissionInput" type="number" min="5" max="50" step="1" value="15"
                 aria-label="Manual flat commission percentage"
@@ -557,15 +595,15 @@
         </div>
       </div>
 
-      <!-- Lead Vocals Editable 4-Step Ladder (2x2 on iPhone <= 520px) -->
+      <!-- Lead Vocalist Editable 4-Step Ladder (2x2 on iPhone <= 520px) -->
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div class="rate-card-header">
-          <span class="text-sm font-semibold text-hig-primary">Lead Vocals</span>
-          <span class="text-[11px] text-hig-tertiary">₹15,000 minimum base · Editable tiers</span>
+          <span class="text-sm font-semibold text-hig-primary">Lead Vocalist</span>
+          <span class="text-[11px] text-hig-tertiary">₹15,000 base · Editable tiers</span>
         </div>
         <div class="rate-tier-grid">
           <div class="rate-tier-cell">
-            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Base (Min)</label>
+            <label class="block text-[11px] font-medium text-hig-tertiary leading-snug">Base</label>
             <input data-lead-idx="0" type="number" min="15000" step="1000" class="lead-rate-input w-full min-h-[44px] px-3 rounded-xl hig-surface text-sm font-semibold text-hig-primary tabular-nums" />
           </div>
           <div class="rate-tier-cell">
@@ -583,11 +621,11 @@
         </div>
       </div>
 
-      <!-- Supporting Artist Ladders Reference (2x2 on iPhone <= 520px) -->
+      <!-- Ensemble Musicians Standard Ranges (2x2 on iPhone <= 520px) -->
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div class="rate-card-header">
-          <span class="text-sm font-semibold text-hig-primary">Supporting Artist Ladders</span>
-          <span class="text-[11px] text-hig-tertiary">Per show · Capped at Lead Vocals fee</span>
+          <span class="text-sm font-semibold text-hig-primary">Ensemble Musicians</span>
+          <span class="text-[11px] text-hig-tertiary">Standard Range · Aligned with Lead Vocalist</span>
         </div>
         <div class="rate-tier-grid">
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
@@ -599,7 +637,7 @@
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹8k · ₹10k · ₹15k · ₹20k</span>
           </div>
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Cajon (₹15k cap)</span>
+            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Cajon (Standard Range)</span>
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹6k · ₹8k · ₹10k · ₹15k</span>
           </div>
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
@@ -655,7 +693,7 @@
           count: 2,
           name: 'Ghazal Keyboard Duo',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' }
           ]
         },
@@ -665,7 +703,7 @@
           count: 2,
           name: 'Ghazal Guitar Duo',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
         },
@@ -675,7 +713,7 @@
           count: 3,
           name: 'Ghazal Baithak Sarangi Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -686,7 +724,7 @@
           count: 3,
           name: 'Ghazal Guitar & Percussion Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -697,7 +735,7 @@
           count: 3,
           name: 'Ghazal Baithak Violin Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Violin', category: 'violin' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -708,7 +746,7 @@
           count: 4,
           name: 'Mehfil Ghazal Quartet (Keyboard & Sarangi)',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -720,7 +758,7 @@
           count: 4,
           name: 'Mehfil Ghazal Quartet (Guitar & Sarangi)',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -732,7 +770,7 @@
           count: 5,
           name: 'Signature Ghazal Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -747,7 +785,7 @@
           count: 3,
           name: 'Sufi Sarangi Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -758,7 +796,7 @@
           count: 3,
           name: 'Sufi Guitar & Tabla Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -769,7 +807,7 @@
           count: 3,
           name: 'Sufi Unplugged Cajon Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Cajon', category: 'cajon' }
           ]
@@ -780,7 +818,7 @@
           count: 3,
           name: 'Sufi Violin Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Violin', category: 'violin' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -791,7 +829,7 @@
           count: 4,
           name: 'Sufi Mehfil Quartet (Keyboard & Sarangi)',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -803,7 +841,7 @@
           count: 4,
           name: 'Sufi Soul Quartet (Keyboard & Guitar)',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -815,7 +853,7 @@
           count: 4,
           name: 'Sufi Acoustic Quartet (Guitar & Sarangi)',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -827,7 +865,7 @@
           count: 5,
           name: 'Sufi Melodic Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -840,7 +878,7 @@
           count: 5,
           name: 'Sufi Rhythm Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -853,7 +891,7 @@
           count: 6,
           name: 'Sufi Concert Sextet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -867,7 +905,7 @@
           count: 7,
           name: 'Sufi Full-Band Septet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -882,7 +920,7 @@
           count: 8,
           name: 'Sufi Chorus Octet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -898,7 +936,7 @@
           count: 9,
           name: 'Grand Sufi Nonet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -915,7 +953,7 @@
           count: 10,
           name: 'Symphonic Sufi Decet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -935,7 +973,7 @@
           count: 2,
           name: 'Bollywood Keyboard Duo',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' }
           ]
         },
@@ -945,7 +983,7 @@
           count: 2,
           name: 'Bollywood Guitar Duo',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
         },
@@ -955,7 +993,7 @@
           count: 3,
           name: 'Bollywood Guitar & Percussion Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -966,7 +1004,7 @@
           count: 3,
           name: 'Bollywood Unplugged Cajon Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Cajon', category: 'cajon' }
           ]
@@ -977,7 +1015,7 @@
           count: 3,
           name: 'Bollywood Keyboard & Guitar Trio',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
@@ -988,7 +1026,7 @@
           count: 4,
           name: 'Bollywood-Desi Quartet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1000,7 +1038,7 @@
           count: 4,
           name: 'Bollywood Party Quartet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' }
@@ -1012,7 +1050,7 @@
           count: 5,
           name: 'Bollywood Live Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -1025,7 +1063,7 @@
           count: 6,
           name: 'Bollywood Signature Sextet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1039,7 +1077,7 @@
           count: 7,
           name: 'Bollywood Power Septet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -1054,7 +1092,7 @@
           count: 8,
           name: 'Bollywood Chorus Octet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1070,7 +1108,7 @@
           count: 9,
           name: 'Bollywood Gala Nonet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1087,7 +1125,7 @@
           count: 10,
           name: 'Grand Bollywood Show Decet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1107,7 +1145,7 @@
           count: 4,
           name: 'Neo-Classical Fusion Quartet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1119,7 +1157,7 @@
           count: 4,
           name: 'Contemporary Fusion Quartet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1131,7 +1169,7 @@
           count: 4,
           name: 'Acoustic Folk-Fusion Quartet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1143,7 +1181,7 @@
           count: 5,
           name: 'Indo-Western Fusion Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1156,7 +1194,7 @@
           count: 5,
           name: 'Sufi-Rock Fusion Quintet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -1169,7 +1207,7 @@
           count: 6,
           name: 'Concert Fusion Sextet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1183,7 +1221,7 @@
           count: 7,
           name: 'Progressive Fusion Septet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -1198,7 +1236,7 @@
           count: 8,
           name: 'Fusion Vocal Octet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1214,7 +1252,7 @@
           count: 9,
           name: 'Grand Fusion Nonet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1231,7 +1269,7 @@
           count: 10,
           name: 'Symphonic Fusion Decet',
           members: [
-            { role: 'Lead Vocals', category: 'lead' },
+            { role: 'Lead Vocalist', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1246,7 +1284,56 @@
       ];
 
       // =========================================================================
-      // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+      // 2. MONOCHROME SF-STYLE INLINE VECTOR ICONS
+      // =========================================================================
+      function getCategoryIconSVG(category) {
+        if (category === 'lead' || category === 'backing') {
+          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" />
+          </svg>`;
+        }
+        if (category === 'percussion' || category === 'cajon' || category === 'drums') {
+          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="7" rx="8" ry="3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 1.933 3.582 3.5 8 3.5s8-1.567 8-3.5V7M8 10.2v9.6M16 10.2v9.6" />
+          </svg>`;
+        }
+        if (category === 'keyboard') {
+          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5v8M12 5v8M16.5 5v8M3 13h18" />
+          </svg>`;
+        }
+        if (category === 'soloist') {
+          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+          </svg>`;
+        }
+        // Strings: guitar, bass, sarangi, violin
+        return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 9.5L20 4m0 0h-3m3 0v3M11.5 12.5a4.5 4.5 0 11-6.364 6.364 4.5 4.5 0 016.364-6.364z" />
+        </svg>`;
+      }
+
+      function getChoiceBadgeIconSVG(tag) {
+        if (tag === 'Recommended') {
+          return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>`;
+        }
+        if (tag.startsWith('Intimate')) {
+          return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>`;
+        }
+        return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>`;
+      }
+
+      // =========================================================================
+      // 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
       // =========================================================================
       let leadLadder = loadLeadLadder();
       let commSettings = loadCommissionSettings();
@@ -1258,7 +1345,7 @@
         genreFilter: 'All',
         selectedPresetId: 'sufi-7p',
         isCustomLineup: false,
-        ensembleLockedLevel: null, // null = Auto, or 'base' | 'mid' | 'senior' | 'peak'
+        ensembleBalanceLevel: null, // null = Auto, or 'base' | 'mid' | 'senior' | 'peak'
         roster: [],
         fineTuneExpanded: false,
         quotePanelExpanded: false,
@@ -1271,7 +1358,7 @@
 
       function loadLeadLadder() {
         try {
-          const saved = localStorage.getItem('mehfil_lead_ladder_v3');
+          const saved = localStorage.getItem('mehfil_lead_ladder_v4');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length === 4) {
@@ -1286,7 +1373,7 @@
 
       function saveLeadLadderToStorage() {
         try {
-          localStorage.setItem('mehfil_lead_ladder_v3', JSON.stringify(leadLadder));
+          localStorage.setItem('mehfil_lead_ladder_v4', JSON.stringify(leadLadder));
         } catch (e) {
           console.warn('Unable to save lead ladder:', e);
         }
@@ -1294,7 +1381,7 @@
 
       function loadCommissionSettings() {
         try {
-          const saved = localStorage.getItem('mehfil_comm_settings_v3');
+          const saved = localStorage.getItem('mehfil_comm_settings_v4');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && (parsed.mode === 'marginal' || parsed.mode === 'flat')) {
@@ -1310,7 +1397,7 @@
 
       function saveCommissionSettingsToStorage() {
         try {
-          localStorage.setItem('mehfil_comm_settings_v3', JSON.stringify({
+          localStorage.setItem('mehfil_comm_settings_v4', JSON.stringify({
             mode: state.commissionMode,
             flatPct: state.flatCommissionPct
           }));
@@ -1325,7 +1412,7 @@
       }
 
       // =========================================================================
-      // 3. MARGINAL PROGRESSIVE COMMISSION & EXACT INVERSE BUDGET SOLVER
+      // 4. MARGINAL PROGRESSIVE COMMISSION & EXACT INVERSE BUDGET SOLVER
       // =========================================================================
       function calculateCommissionBreakdown(netAmount) {
         const N = Math.max(0, Math.round(Number(netAmount) || 0));
@@ -1383,7 +1470,7 @@
         }
       }
 
-      // Dynamic floor from lowest ensemble (2P Lead Vocals + Keyboard = ₹21,000 net -> ₹23,100 in Auto Marginal)
+      // Dynamic floor from lowest ensemble (2P Lead Vocalist + Keyboard = ₹21,000 net -> ₹23,100 in Auto Marginal)
       function getDynamicBudgetFloor() {
         const minLead = Number(leadLadder[0]) || 15000;
         const minKeyboard = ROLE_LADDERS.keyboard[0]; // 6000
@@ -1419,8 +1506,8 @@
         return lead ? getArtistFee(lead) : (Number(leadLadder[leadLadder.length - 1]) || 120000);
       }
 
-      // Strict Lead Vocals Ceiling Rule: supportingFee <= leadVocalFee
-      function enforceLeadVocalFeeCeiling(roster = state.roster) {
+      // Silently align Ensemble Musicians with Lead Vocalist's honorarium tier
+      function alignEnsembleWithLeadVocalist(roster = state.roster) {
         const leadFee = getLeadVocalFee(roster);
         roster.forEach(m => {
           if (m.category === 'lead') return;
@@ -1444,7 +1531,7 @@
         }, 0);
       }
 
-      function getStepIndexForPresetLevel(category, levelKey, leadFeeLimit) {
+      function getStepIndexForPresetLevel(category, levelKey, leadFeeBenchmark) {
         const ladder = getLadderForCategory(category);
         if (levelKey === 'base') return 0;
 
@@ -1456,8 +1543,8 @@
         let chosenIdx = Math.round((ladder.length - 1) * targetRatio);
         chosenIdx = Math.min(ladder.length - 1, Math.max(0, chosenIdx));
 
-        if (category !== 'lead' && typeof leadFeeLimit === 'number') {
-          while (chosenIdx > 0 && ladder[chosenIdx] > leadFeeLimit) {
+        if (category !== 'lead' && typeof leadFeeBenchmark === 'number') {
+          while (chosenIdx > 0 && ladder[chosenIdx] > leadFeeBenchmark) {
             chosenIdx--;
           }
         }
@@ -1493,7 +1580,7 @@
       }
 
       // =========================================================================
-      // 4. ZERO-JUMP iOS SAFARI SCROLL STABILITY HELPER
+      // 5. ZERO-JUMP iOS SAFARI SCROLL STABILITY HELPER
       // =========================================================================
       function preserveScrollAcrossUpdate(domMutatorFn) {
         const prevY = window.scrollY;
@@ -1550,19 +1637,19 @@
           document.execCommand('copy');
           showToast(successMsg);
         } catch (err) {
-          showToast('Copy failed — please select text manually', '!');
+          showToast('Please select the proposal text to copy', '!');
         }
         document.body.removeChild(ta);
       }
 
       // =========================================================================
-      // 5. POST-COMMISSION BUDGET SOLVER & 3 CURATED RECOMMENDATIONS
+      // 6. POST-COMMISSION BUDGET SOLVER & 3 CURATED RECOMMENDATIONS
       // =========================================================================
       function optimizeRosterForBudget(roster, targetClientBudget) {
         if (!roster || roster.length === 0) return [];
 
-        if (state.ensembleLockedLevel !== null) {
-          const levelKey = state.ensembleLockedLevel;
+        if (state.ensembleBalanceLevel !== null) {
+          const levelKey = state.ensembleBalanceLevel;
           const leadFee = levelKey === 'base'
             ? leadLadder[0]
             : levelKey === 'mid'
@@ -1571,50 +1658,50 @@
                 ? leadLadder[2]
                 : leadLadder[3];
 
-          const lockedClone = roster.map(m => ({
+          const balancedClone = roster.map(m => ({
             ...m,
             stepIndex: getStepIndexForPresetLevel(m.category, levelKey, leadFee)
           }));
-          enforceLeadVocalFeeCeiling(lockedClone);
-          return lockedClone;
+          alignEnsembleWithLeadVocalist(balancedClone);
+          return balancedClone;
         }
 
-        const maxNetBudget = maxNetForBudget(targetClientBudget);
+        const budgetNetAllowance = maxNetForBudget(targetClientBudget);
 
         const cloned = roster.map(m => ({
           ...m,
-          stepIndex: m.pinned ? Number(m.stepIndex) : 0
+          stepIndex: m.held ? Number(m.stepIndex) : 0
         }));
 
-        enforceLeadVocalFeeCeiling(cloned);
+        alignEnsembleWithLeadVocalist(cloned);
 
         const baseSum = getRosterSubtotal(cloned);
-        if (maxNetBudget <= baseSum || applyCommissionMarkup(baseSum) > targetClientBudget) {
+        if (budgetNetAllowance <= baseSum || applyCommissionMarkup(baseSum) > targetClientBudget) {
           return cloned;
         }
 
-        // Upgrade unlocked Lead Vocals first so supporting artists can rise underneath
+        // Elevate Lead Vocalist first when not held so accompanying artists can rise in harmony
         const leadIdx = cloned.findIndex(m => m.category === 'lead');
-        if (leadIdx !== -1 && !cloned[leadIdx].pinned) {
+        if (leadIdx !== -1 && !cloned[leadIdx].held) {
           for (let s = leadLadder.length - 1; s >= 1; s--) {
             const currentSum = getRosterSubtotal(cloned);
             const currentFee = getArtistFee(cloned[leadIdx]);
             const candidateFee = Number(leadLadder[s]);
             const candidateNet = currentSum - currentFee + candidateFee;
-            if (candidateNet <= maxNetBudget && applyCommissionMarkup(candidateNet) <= targetClientBudget) {
+            if (candidateNet <= budgetNetAllowance && applyCommissionMarkup(candidateNet) <= targetClientBudget) {
               cloned[leadIdx].stepIndex = s;
               break;
             }
           }
         }
 
-        // Greedily raise unlocked artists without exceeding post-commission budget or leadVocalFee
+        // Smoothly elevate unheld ensemble musicians within budget and aligned with Lead Vocalist
         let improved = true;
         let guard = 0;
         while (improved && guard < 180) {
           improved = false;
           guard++;
-          const leadCeilingFee = getLeadVocalFee(cloned);
+          const leadBenchmarkFee = getLeadVocalFee(cloned);
           const currentSum = getRosterSubtotal(cloned);
           let bestIdx = -1;
           let bestNextStep = -1;
@@ -1622,19 +1709,19 @@
 
           for (let i = 0; i < cloned.length; i++) {
             const m = cloned[i];
-            if (m.pinned) continue;
+            if (m.held) continue;
             const ladder = getLadderForCategory(m.category);
             if (m.stepIndex >= ladder.length - 1) continue;
 
             const nextStep = m.stepIndex + 1;
             const nextFee = Number(ladder[nextStep]);
-            if (m.category !== 'lead' && nextFee > leadCeilingFee) continue;
+            if (m.category !== 'lead' && nextFee > leadBenchmarkFee) continue;
 
             const currentFee = getArtistFee(m);
             const candidateNet = currentSum - currentFee + nextFee;
             const candidateClientTotal = applyCommissionMarkup(candidateNet);
 
-            if (candidateNet <= maxNetBudget && candidateClientTotal <= targetClientBudget) {
+            if (candidateNet <= budgetNetAllowance && candidateClientTotal <= targetClientBudget) {
               const remainder = targetClientBudget - candidateClientTotal;
               if (remainder < bestClientRemainder) {
                 bestClientRemainder = remainder;
@@ -1650,18 +1737,18 @@
           }
         }
 
-        enforceLeadVocalFeeCeiling(cloned);
+        alignEnsembleWithLeadVocalist(cloned);
         return cloned;
       }
 
       function evaluatePresetSimulation(preset) {
-        if (state.ensembleLockedLevel !== null) {
-          const clientTotal = getPresetClientPriceAtLevel(preset.members, state.ensembleLockedLevel);
-          const leadFee = state.ensembleLockedLevel === 'base'
+        if (state.ensembleBalanceLevel !== null) {
+          const clientTotal = getPresetClientPriceAtLevel(preset.members, state.ensembleBalanceLevel);
+          const leadFee = state.ensembleBalanceLevel === 'base'
             ? leadLadder[0]
-            : state.ensembleLockedLevel === 'mid'
+            : state.ensembleBalanceLevel === 'mid'
               ? leadLadder[1]
-              : state.ensembleLockedLevel === 'senior'
+              : state.ensembleBalanceLevel === 'senior'
                 ? leadLadder[2]
                 : leadLadder[3];
           return { clientTotal, avgRatio: 0.5, leadFee };
@@ -1671,7 +1758,7 @@
           role: m.role,
           category: m.category,
           stepIndex: 0,
-          pinned: false
+          held: false
         }));
         simulated = optimizeRosterForBudget(simulated, state.targetBudget);
         const netSum = getRosterSubtotal(simulated);
@@ -1684,10 +1771,6 @@
         return { simulated, netSum, clientTotal, avgRatio, leadFee };
       }
 
-      /**
-       * Deduplicates identical instrument lineups when 'All' genres is active,
-       * merging their genre labels cleanly.
-       */
       function getDeduplicatedPoolForGenre(genre = state.genreFilter) {
         if (genre !== 'All') {
           return ENSEMBLE_PRESETS.filter(p => p.genres.includes(genre));
@@ -1714,8 +1797,8 @@
       }
 
       function scorePresetRecommended(preset, targetBudget) {
-        if (state.ensembleLockedLevel !== null) {
-          const fixedPrice = getPresetClientPriceAtLevel(preset.members, state.ensembleLockedLevel);
+        if (state.ensembleBalanceLevel !== null) {
+          const fixedPrice = getPresetClientPriceAtLevel(preset.members, state.ensembleBalanceLevel);
           if (fixedPrice > targetBudget) return -1;
           return 60 + (fixedPrice / targetBudget) * 40 + preset.count * 2;
         }
@@ -1747,12 +1830,6 @@
         return headcountScore + qualityScore + utilizationScore - dilutionPenalty;
       }
 
-      /**
-       * Produces the 3 curated cards:
-       * 1. 'Recommended' (optimal balance within budget)
-       * 2. 'Intimate · Senior Artists' (smaller ensemble with higher artist tiers within budget)
-       * 3. 'Bigger Stage Sound' (largest fitting ensemble within budget)
-       */
       function getThreeCuratedChoices() {
         const pool = getDeduplicatedPoolForGenre(state.genreFilter);
         const fitting = pool
@@ -1777,7 +1854,7 @@
         choices.push({ preset: recItem.preset, tag: 'Recommended' });
         usedIds.add(recItem.preset.id);
 
-        // 2. Intimate · Senior Artists (smaller headcount, highest artist tier ratio & budget fit)
+        // 2. Intimate · Senior Artists
         const intimateCandidates = fitting
           .filter(item => !usedIds.has(item.preset.id) && item.preset.count <= recItem.preset.count)
           .sort((a, b) => {
@@ -1792,7 +1869,7 @@
           usedIds.add(intimatePick.preset.id);
         }
 
-        // 3. Bigger Stage Sound (largest headcount within budget)
+        // 3. Bigger Stage Sound
         const biggerCandidates = fitting
           .filter(item => !usedIds.has(item.preset.id))
           .sort((a, b) => {
@@ -1810,7 +1887,7 @@
       }
 
       // =========================================================================
-      // 6. ROSTER & TIER FIXER MUTATIONS
+      // 7. ROSTER & HOLD MUTATIONS
       // =========================================================================
       function applyPreset(presetId, fitBudget = true) {
         const preset = ENSEMBLE_PRESETS.find(p => p.id === presetId) || ENSEMBLE_PRESETS[0];
@@ -1823,13 +1900,13 @@
           category: m.category,
           customInstrument: '',
           stepIndex: 0,
-          pinned: false
+          held: false
         }));
 
-        if (state.ensembleLockedLevel !== null || fitBudget) {
+        if (state.ensembleBalanceLevel !== null || fitBudget) {
           nextRoster = optimizeRosterForBudget(nextRoster, state.targetBudget);
         } else {
-          enforceLeadVocalFeeCeiling(nextRoster);
+          alignEnsembleWithLeadVocalist(nextRoster);
         }
 
         state.roster = nextRoster;
@@ -1837,8 +1914,8 @@
       }
 
       function selectRecommendedForCurrentBudget() {
-        const hasPinned = state.roster.some(m => m.pinned);
-        if (hasPinned) {
+        const hasHeld = state.roster.some(m => m.held);
+        if (hasHeld) {
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
           return;
@@ -1849,24 +1926,24 @@
         }
       }
 
-      function setEnsembleTierFixer(levelValue) {
+      function setEnsembleBalanceLevel(levelValue) {
         if (levelValue === 'auto') {
-          state.ensembleLockedLevel = null;
+          state.ensembleBalanceLevel = null;
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
-          showToast('Tiers set to Auto');
+          showToast('Ensemble Balance set to Auto');
         } else {
-          state.ensembleLockedLevel = levelValue;
-          state.roster.forEach(m => { m.pinned = false; });
+          state.ensembleBalanceLevel = levelValue;
+          state.roster.forEach(m => { m.held = false; });
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
           const labelMap = { base: 'Base', mid: 'Mid', senior: 'Senior', peak: 'Peak' };
-          showToast(`Fixed ensemble to ${labelMap[levelValue]} rates`);
+          showToast(`Ensemble set to ${labelMap[levelValue]} tier`);
         }
       }
 
       // =========================================================================
-      // 7. RENDERING
+      // 8. RENDERING
       // =========================================================================
       function getActivePreset() {
         return ENSEMBLE_PRESETS.find(p => p.id === state.selectedPresetId) || ENSEMBLE_PRESETS[0];
@@ -1893,8 +1970,8 @@
           const count = state.roster.length;
           const priceInfo = getCurrentPriceInfo();
           const netBase = getPresetNetBase(state.roster);
-          const minForCurrentLineup = state.ensembleLockedLevel !== null
-            ? getPresetClientPriceAtLevel(state.roster, state.ensembleLockedLevel)
+          const startingForCurrentLineup = state.ensembleBalanceLevel !== null
+            ? getPresetClientPriceAtLevel(state.roster, state.ensembleBalanceLevel)
             : applyCommissionMarkup(netBase);
 
           // Step 1: Budget Card
@@ -1918,17 +1995,17 @@
           // Single Concise Status Line
           const statusEl = document.getElementById('budgetStatusLine');
           const diff = state.targetBudget - priceInfo.clientTotal;
-          if (state.targetBudget < minForCurrentLineup) {
-            statusEl.textContent = `Minimum for this lineup is ${formatINR(minForCurrentLineup)}`;
+          if (state.targetBudget < startingForCurrentLineup) {
+            statusEl.textContent = `This ensemble begins at ${formatINR(startingForCurrentLineup)}`;
             statusEl.className = 'text-xs sm:text-sm font-semibold text-[var(--amber)] mt-2';
           } else if (diff === 0) {
-            statusEl.textContent = `${count}-piece lineup · Exact budget match`;
+            statusEl.textContent = `Fits ${count}-piece ensemble · Exact budget match`;
             statusEl.className = 'text-xs sm:text-sm font-medium text-hig-accent mt-2';
           } else if (diff > 0) {
-            statusEl.textContent = `${count}-piece lineup · ${formatINR(diff)} buffer`;
+            statusEl.textContent = `Fits ${count}-piece ensemble · ${formatINR(diff)} buffer`;
             statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--green)] mt-2';
           } else {
-            statusEl.textContent = `${count}-piece lineup · ${formatINR(Math.abs(diff))} above budget`;
+            statusEl.textContent = `${count}-piece ensemble · ${formatINR(Math.abs(diff))} above budget`;
             statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--amber)] mt-2';
           }
 
@@ -1972,9 +2049,12 @@
               }">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 ${
                     isSelected ? 'bg-hig-accent text-white' : 'hig-fill text-hig-secondary'
-                  }">${tag} · ${preset.count} Artists${genreTag}</span>
+                  }">
+                    ${getChoiceBadgeIconSVG(tag)}
+                    <span>${tag} · ${preset.count} Artists${genreTag}</span>
+                  </span>
                 </div>
                 <span class="text-lg sm:text-xl font-bold tabular-nums text-hig-primary shrink-0">${formatINR(livePrice)}</span>
               </div>
@@ -1996,35 +2076,35 @@
         const panel = document.getElementById('fineTunePanel');
         panel.classList.toggle('hidden', !state.fineTuneExpanded);
 
-        const pinnedCount = state.roster.filter(m => m.pinned).length;
+        const heldCount = state.roster.filter(m => m.held).length;
         const badge = document.getElementById('fineTuneBadge');
-        const resetPinsBtn = document.getElementById('resetPinsBtn');
+        const resetHoldsBtn = document.getElementById('resetHoldsBtn');
         const subtitle = document.getElementById('fineTuneSubtitle');
 
-        if (state.ensembleLockedLevel !== null) {
+        if (state.ensembleBalanceLevel !== null) {
           const levelMap = { base: 'Base', mid: 'Mid', senior: 'Senior', peak: 'Peak' };
-          badge.textContent = `Fixed · ${levelMap[state.ensembleLockedLevel]}`;
+          badge.textContent = `${levelMap[state.ensembleBalanceLevel]} Tier`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `All artists held at ${levelMap[state.ensembleLockedLevel]} rates`;
-        } else if (pinnedCount > 0) {
-          badge.textContent = `${pinnedCount} Pinned`;
+          subtitle.textContent = `All ensemble musicians balanced at ${levelMap[state.ensembleBalanceLevel]} tier`;
+        } else if (heldCount > 0) {
+          badge.textContent = `${heldCount} Held`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `${pinnedCount} ${pinnedCount === 1 ? 'artist' : 'artists'} pinned · Others auto-fit budget`;
+          subtitle.textContent = `${heldCount} ${heldCount === 1 ? 'artist' : 'artists'} held steady · Others fit budget`;
         } else {
           badge.classList.add('hidden');
-          subtitle.textContent = 'Adjust individual payouts or pin artist tiers';
+          subtitle.textContent = 'Personalize individual artist tiers or hold selections';
         }
 
-        resetPinsBtn.classList.toggle('hidden', pinnedCount === 0);
+        resetHoldsBtn.classList.toggle('hidden', heldCount === 0);
 
-        // Tier Fixer Segmented Buttons
-        document.querySelectorAll('.tier-fixer-btn').forEach(btn => {
-          const val = btn.dataset.lockLevel;
-          const isSelected = (val === 'auto' && state.ensembleLockedLevel === null) ||
-                             (val !== 'auto' && val === state.ensembleLockedLevel);
+        // Ensemble Balance Segmented Buttons
+        document.querySelectorAll('.ensemble-balance-btn').forEach(btn => {
+          const val = btn.dataset.holdLevel;
+          const isSelected = (val === 'auto' && state.ensembleBalanceLevel === null) ||
+                             (val !== 'auto' && val === state.ensembleBalanceLevel);
           btn.className = isSelected
-            ? 'tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold bg-hig-accent text-white shadow-sm transition'
-            : 'tier-fixer-btn min-h-[44px] px-1 rounded-xl text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+            ? 'ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold bg-hig-accent text-white shadow-sm transition'
+            : 'ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
         });
 
         const leadFee = getLeadVocalFee();
@@ -2044,23 +2124,29 @@
           return `
             <div class="p-4 sm:px-6 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <span class="text-xs font-semibold text-hig-tertiary tabular-nums mr-1">${idx + 1}.</span>
-                  <span class="text-sm font-semibold text-hig-primary">${getDisplayRoleName(member)}</span>
+                <div class="min-w-0 flex items-center gap-2">
+                  ${getCategoryIconSVG(member.category)}
+                  <div class="min-w-0">
+                    <span class="text-xs font-semibold text-hig-tertiary tabular-nums mr-1">${idx + 1}.</span>
+                    <span class="text-sm font-semibold text-hig-primary">${getDisplayRoleName(member)}</span>
+                  </div>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="text-sm font-bold text-hig-primary tabular-nums">${formatINR(fee)}</span>
 
-                  <button type="button" data-pin-uid="${member.uid}"
-                    aria-pressed="${String(Boolean(member.pinned))}"
-                    aria-label="${member.pinned ? 'Unpin' : 'Pin'} ${member.role}"
-                    class="pin-artist-btn min-h-[36px] px-3 rounded-full text-xs font-semibold flex items-center gap-1 transition ${
-                      member.pinned
+                  <button type="button" data-hold-uid="${member.uid}"
+                    aria-pressed="${String(Boolean(member.held))}"
+                    aria-label="${member.held ? 'Release hold on' : 'Hold selection for'} ${member.role}"
+                    class="hold-artist-btn min-h-[36px] px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition ${
+                      member.held
                         ? 'bg-[var(--amber-soft)] text-[var(--amber)]'
                         : 'hig-fill text-hig-secondary hover:text-hig-primary'
                     }">
-                    <span>${member.pinned ? 'Pinned' : 'Pin'}</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                    <span>${member.held ? 'Held' : 'Hold'}</span>
                   </button>
                 </div>
               </div>
@@ -2075,21 +2161,20 @@
                 </div>
               ` : ''}
 
-              <div role="group" aria-label="Payout options for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1 rounded-2xl hig-fill">
+              <div role="group" aria-label="Honorarium tiers for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1 rounded-2xl hig-fill">
                 ${ladder.map((stepFee, stepIdx) => {
                   const isActive = member.stepIndex === stepIdx;
-                  const isLockedByLead = !isLead && stepFee > leadFee;
+                  const isSteppedDown = !isLead && stepFee > leadFee;
                   return `
                     <button type="button" data-uid="${member.uid}" data-step="${stepIdx}"
-                      ${isLockedByLead ? 'disabled aria-disabled="true"' : ''}
-                      class="artist-tier-btn min-h-[44px] px-1 rounded-xl text-xs tabular-nums transition flex items-center justify-center gap-1 ${
+                      ${isSteppedDown ? 'disabled aria-disabled="true"' : ''}
+                      class="artist-tier-btn min-h-[44px] px-1 rounded-xl text-xs tabular-nums transition flex items-center justify-center ${
                         isActive
                           ? 'hig-surface text-hig-primary font-bold shadow-sm'
-                          : isLockedByLead
-                            ? 'opacity-40 cursor-not-allowed text-hig-tertiary'
+                          : isSteppedDown
+                            ? 'opacity-30 cursor-default text-hig-tertiary'
                             : 'text-hig-secondary hover:text-hig-primary font-medium'
                       }">
-                      ${isLockedByLead ? '<span aria-hidden="true" class="text-[10px]">🔒</span>' : ''}
                       <span>${formatCompactINR(stepFee)}</span>
                     </button>
                   `;
@@ -2112,24 +2197,24 @@
               return;
             }
 
-            state.ensembleLockedLevel = null;
+            state.ensembleBalanceLevel = null;
             target.stepIndex = requestedStep;
-            target.pinned = true;
+            target.held = true;
 
             if (target.category === 'lead') {
-              enforceLeadVocalFeeCeiling(state.roster);
+              alignEnsembleWithLeadVocalist(state.roster);
             }
 
             renderAll();
           });
         });
 
-        rowsContainer.querySelectorAll('.pin-artist-btn').forEach(btn => {
+        rowsContainer.querySelectorAll('.hold-artist-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            const target = state.roster.find(m => m.uid === btn.dataset.pinUid);
+            const target = state.roster.find(m => m.uid === btn.dataset.holdUid);
             if (!target) return;
-            state.ensembleLockedLevel = null;
-            target.pinned = !target.pinned;
+            state.ensembleBalanceLevel = null;
+            target.held = !target.held;
             renderAll();
           });
         });
@@ -2148,7 +2233,7 @@
       }
 
       // =========================================================================
-      // 8. FULL CATALOG BOTTOM SHEET MODAL (2–10 ARTISTS)
+      // 9. FULL CATALOG BOTTOM SHEET MODAL (2–10 ARTISTS)
       // =========================================================================
       function renderCatalogSheet() {
         const pool = getDeduplicatedPoolForGenre(state.genreFilter);
@@ -2174,7 +2259,7 @@
                 isActive
                   ? 'bg-hig-accent text-white shadow-sm'
                   : !isAvailable
-                    ? 'hig-fill text-hig-tertiary opacity-35 cursor-not-allowed'
+                    ? 'hig-fill text-hig-tertiary opacity-35 cursor-default'
                     : 'hig-fill text-hig-secondary hover:text-hig-primary'
               }">
               ${isAll ? 'All' : size}
@@ -2247,7 +2332,7 @@
       }
 
       // =========================================================================
-      // 9. CLIENT PROPOSAL & INTERNAL SPLIT PREVIEW
+      // 10. CLIENT PROPOSAL & INTERNAL SPLIT PREVIEW
       // =========================================================================
       function buildQuoteText(format = state.quoteFormat) {
         const activePreset = getActivePreset();
@@ -2277,7 +2362,7 @@
           lines.push('');
           lines.push(`Total Performance Fee: ${formatINR(clientTotal)}`);
           lines.push('');
-          lines.push('Note: Sound & PA production, outstation travel, accommodation, and applicable taxes are billed separately unless specified.');
+          lines.push('Note: Sound & PA production, outstation travel, accommodation, and applicable taxes are arranged separately unless specified.');
         } else {
           const effPctStr = commInfo.effectivePct.toFixed(2).replace(/\.00$/, '');
           lines.push('MEHFIL PRODUCTIONS — INTERNAL SPLIT');
@@ -2286,10 +2371,10 @@
           if (state.venueCity.trim()) lines.push(`Venue: ${state.venueCity.trim()}`);
           lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
           lines.push('');
-          lines.push('Net Artist Payouts:');
+          lines.push('Net Artist Honorariums:');
           state.roster.forEach((m, i) => {
-            const pinNote = m.pinned ? ' (Pinned)' : '';
-            lines.push(`${i + 1}. ${getDisplayRoleName(m)}${pinNote} — ${formatINR(getArtistFee(m))}`);
+            const heldNote = m.held ? ' (Held)' : '';
+            lines.push(`${i + 1}. ${getDisplayRoleName(m)}${heldNote} — ${formatINR(getArtistFee(m))}`);
           });
           lines.push('');
           lines.push(`Net Artist Subtotal: ${formatINR(netSubtotal)}`);
@@ -2299,7 +2384,7 @@
             if (commInfo.slab2 > 0) lines.push(`  • ₹40,001–₹80,000 @ 15%: ${formatINR(commInfo.slab2)}`);
             if (commInfo.slab3 > 0) lines.push(`  • Above ₹80,000 @ 20%: ${formatINR(commInfo.slab3)}`);
           } else {
-            lines.push(`Agency Margin (Manual Flat ${state.flatCommissionPct}%): ${formatINR(commission)}`);
+            lines.push(`Agency Margin (Flat ${state.flatCommissionPct}%): ${formatINR(commission)}`);
           }
           lines.push(`Client Quote Total: ${formatINR(clientTotal)}`);
         }
@@ -2315,7 +2400,7 @@
       }
 
       // =========================================================================
-      // 10. EVENT LISTENERS & NATIVE IOS SHARE
+      // 11. EVENT LISTENERS & NATIVE IOS SHARE
       // =========================================================================
       function bindEvents() {
         // Step 1: Client Budget Input, Slider & Quick Chips
@@ -2364,8 +2449,8 @@
               const active = seg.dataset.genre === state.genreFilter;
               seg.setAttribute('aria-selected', String(active));
               seg.className = active
-                ? 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition'
-                : 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition';
+                ? 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5'
+                : 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
             });
             selectRecommendedForCurrentBudget();
           });
@@ -2390,17 +2475,17 @@
           });
         });
 
-        document.querySelectorAll('.tier-fixer-btn').forEach(btn => {
+        document.querySelectorAll('.ensemble-balance-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            setEnsembleTierFixer(btn.dataset.lockLevel);
+            setEnsembleBalanceLevel(btn.dataset.holdLevel);
           });
         });
 
-        document.getElementById('resetPinsBtn').addEventListener('click', () => {
-          state.roster.forEach(m => { m.pinned = false; });
+        document.getElementById('resetHoldsBtn').addEventListener('click', () => {
+          state.roster.forEach(m => { m.held = false; });
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
-          showToast('All pins cleared');
+          showToast('All holds released');
         });
 
         // Step 3: Collapsible Card 2 — Event Details & Quote Preview
@@ -2594,7 +2679,7 @@
           saveLeadLadderToStorage();
 
           state.targetBudget = Math.max(getDynamicBudgetFloor(), state.targetBudget);
-          enforceLeadVocalFeeCeiling(state.roster);
+          alignEnsembleWithLeadVocalist(state.roster);
           selectRecommendedForCurrentBudget();
 
           ratesModal.classList.add('hidden');
