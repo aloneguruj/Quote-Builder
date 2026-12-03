@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Mehfil Productions — Live Ensemble Configurator</title>
+  <title>Live Ensemble Configurator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,7 +26,7 @@
     };
   </script>
   <style>
-    /* Apple Human Interface Guidelines Semantic Palette */
+    /* Apple Human Interface Guidelines Semantic Design Tokens */
     :root {
       --bg-grouped: #f2f2f7;
       --bg-surface: #ffffff;
@@ -76,7 +76,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Prevent iOS Safari / WebKit scroll anchoring jumps during DOM updates */
+    /* Prevent iOS Safari / WebKit scroll anchoring jumps during dynamic updates */
     html,
     body,
     main,
@@ -122,7 +122,7 @@
     .bg-hig-accent { background-color: var(--accent); }
     .bg-hig-accent-soft { background-color: var(--accent-soft); }
 
-    /* Hardware-inspired iOS Range Slider */
+    /* Tactile iOS Slider */
     input[type="range"].apple-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -170,17 +170,60 @@
       box-shadow: var(--thumb-shadow);
     }
 
+    /* Smooth Apple HIG Accordion Grid Transition */
+    .accordion-shell {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+    }
+
+    .accordion-shell.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Rounded Pill Chevron Disclosure Badge */
+    .disclosure-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background-color: var(--bg-fill);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition:
+        background-color 0.22s ease,
+        color 0.22s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .disclosure-pill.is-open {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      transform: rotate(180deg);
+    }
+
     /* Safe-area aware floating bottom dock */
     .liquid-dock {
       padding-bottom: calc(14px + env(safe-area-inset-bottom));
     }
 
-    /* Sheet bottom padding for iPhone Safari */
+    /* Modal sheet bottom padding for iPhone Safari */
     .sheet-scroll {
       padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
 
-    /* Rate Settings Modal Responsive 2x2 Grid on iPhone <= 520px */
+    /* 2x2 Mobile Grid on iPhone <= 520px, 4-col on larger screens */
     .rate-card-header {
       display: flex;
       align-items: center;
@@ -220,21 +263,48 @@
 </head>
 <body class="min-h-screen flex flex-col pb-32 sm:pb-36">
 
-  <!-- Minimalist Top Navigation Bar -->
-  <header class="sticky top-0 z-30 hig-glass border-b">
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <div class="min-w-0">
-        <h1 class="text-base sm:text-lg font-semibold tracking-tight text-hig-primary leading-tight">Mehfil Productions</h1>
-        <p class="text-[11px] sm:text-xs text-hig-tertiary leading-tight mt-0.5">Live Ensemble Configurator</p>
+  <!-- Top Navigation Bar with Obvious Interactive Brand Entry Field, Client View Toggle & Rates -->
+  <header id="topHeader" class="sticky top-0 z-30 hig-glass border-b">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 min-h-[64px] py-2 flex items-center justify-between gap-2.5">
+      <!-- Blank Default Brand Entry Field waiting for user input -->
+      <div class="min-w-0 flex-1 max-w-[330px]">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-hig-accent absolute left-3 pointer-events-none shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          <input id="brandInput" type="text" value=""
+            placeholder="Enter production / artist name..."
+            aria-label="Production or artist name"
+            class="w-full min-h-[42px] pl-9 pr-8 rounded-2xl bg-[var(--bg-fill)] border border-[var(--hairline)] text-sm sm:text-[15px] font-semibold tracking-tight text-hig-primary placeholder:text-hig-tertiary placeholder:font-normal focus:bg-[var(--bg-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition" />
+          <button id="clearBrandBtn" type="button" aria-label="Clear production or artist name"
+            class="hidden absolute right-2 w-6 h-6 rounded-full hig-secondary text-hig-tertiary hover:text-hig-primary text-[11px] font-semibold items-center justify-center transition">
+            ✕
+          </button>
+        </div>
+        <p class="text-[11px] text-hig-tertiary leading-tight mt-1 px-1 truncate">Live Ensemble Configurator</p>
       </div>
 
-      <button id="openRatesBtn" type="button"
-        class="min-h-[44px] px-4 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition shrink-0 inline-flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-        </svg>
-        <span>Rates</span>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Client View Toggle -->
+        <button id="clientViewToggleBtn" type="button" aria-pressed="false"
+          title="Toggle Client View (hides internal margins and rate controls)"
+          class="min-h-[42px] px-3 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs font-semibold text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+          <svg id="clientViewIcon" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="clientViewLabel" class="hidden sm:inline">Client View</span>
+        </button>
+
+        <!-- Rates Settings Button (Hidden in Client View) -->
+        <button id="openRatesBtn" type="button"
+          class="min-h-[42px] px-3.5 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span>Rates</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -247,14 +317,13 @@
     </div>
   </div>
 
-  <!-- Main 3-Step Workspace -->
+  <!-- Main Workspace -->
   <main id="app" class="max-w-2xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 space-y-5">
 
     <!-- =================================================================== -->
-    <!-- STEP 1: ONE CALM BUDGET & VIBE CARD                                 -->
+    <!-- STEP 1: BUDGET, GENRE & ENSEMBLE SIZE SELECTOR                      -->
     <!-- =================================================================== -->
-    <section aria-label="Budget and Musical Vibe" class="hig-surface rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
-      <!-- Top Row: Eyebrow on left, tap-to-edit numeric Rupee input on right -->
+    <section aria-label="Budget and Vibe Selector" class="hig-surface rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
       <div class="flex items-center justify-between gap-3">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Client Budget</span>
 
@@ -266,15 +335,13 @@
         </div>
       </div>
 
-      <!-- Hero 36px Tabular Rupee Display + Single Concise Status Line -->
       <div>
         <div id="budgetHeroDisplay" class="text-[36px] leading-none font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</div>
         <p id="budgetStatusLine" class="text-xs sm:text-sm font-medium text-hig-secondary mt-2">
-          Fits 7-piece ensemble · ₹2,000 buffer
+          Sufi Full-Rhythm Septet (7P) · ₹2,000 under budget
         </p>
       </div>
 
-      <!-- Full-Width Range Slider + 4 Quick-Tap Preset Chips -->
       <div class="space-y-2">
         <input id="budgetSlider" type="range" min="23100" max="600000" step="1000" value="100000"
           aria-label="Client budget slider" class="apple-slider" />
@@ -299,75 +366,91 @@
         </div>
       </div>
 
-      <!-- Clean Genre Filter Pills with Minimal SF-Style Icons -->
-      <div class="pt-2 hig-hairline-t">
-        <div id="genreSegments" role="tablist" aria-label="Musical vibe"
+      <!-- Genre Pills & Ensemble Size Strip (All Sizes + 2P..10P) -->
+      <div class="pt-2 hig-hairline-t space-y-2.5">
+        <div id="genreSegments" role="tablist" aria-label="Musical genre"
           class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-genre="All" role="tab" aria-selected="true"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
+            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
             <span>All</span>
           </button>
           <button type="button" data-genre="Ghazal" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
             </svg>
             <span>Ghazal</span>
           </button>
           <button type="button" data-genre="Sufi" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
             <span>Sufi</span>
           </button>
           <button type="button" data-genre="Bollywood" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
             </svg>
             <span>Bollywood</span>
           </button>
           <button type="button" data-genre="Fusion" role="tab" aria-selected="false"
-            class="genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
+            class="genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-9 2 3h4" />
             </svg>
             <span>Fusion</span>
           </button>
         </div>
+
+        <div id="sizeSegments" role="tablist" aria-label="Ensemble size"
+          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Populated dynamically -->
+        </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 2: 3 CURATED ENSEMBLE CHOICES + FULL CATALOG SHEET BUTTON      -->
+    <!-- STEP 2: NAMED CATALOG LINEUPS SORTED BY CLOSEST BUDGET MATCH        -->
     <!-- =================================================================== -->
-    <section aria-label="Curated Ensemble Choices" class="space-y-3">
-      <div id="curatedCardsContainer" class="space-y-3">
-        <!-- Populated dynamically with 3 clear, full-width stacked recommendation cards -->
+    <section aria-label="Catalog Lineups Sorted by Budget Fit" class="space-y-3">
+      <div class="flex items-center justify-between px-1 gap-2">
+        <span id="catalogSectionHeader" class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">
+          All Genres · Sorted by Budget Match
+        </span>
+        <span id="catalogCountLabel" class="text-[11px] font-medium text-hig-tertiary tabular-nums">
+          Showing 4 of 41
+        </span>
       </div>
 
-      <button id="openCatalogBtn" type="button"
-        class="w-full min-h-[48px] px-4 rounded-2xl hig-surface hover:opacity-85 active:scale-[0.99] text-xs sm:text-sm font-semibold text-hig-accent transition shadow-sm inline-flex items-center justify-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-        <span>Browse all lineups & sizes (2–10 Artists)</span>
+      <div id="catalogCardsContainer" class="space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <button id="toggleShowAllBtn" type="button" aria-expanded="false"
+        class="hidden w-full min-h-[48px] px-4 rounded-2xl hig-surface hover:opacity-85 active:scale-[0.99] text-xs sm:text-sm font-semibold text-hig-accent transition shadow-sm items-center justify-center gap-2">
+        <span id="toggleShowAllChevron" class="disclosure-pill w-6 h-6">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+          </svg>
+        </span>
+        <span id="toggleShowAllText">Show all matching lineups</span>
       </button>
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 3: TUCKED-AWAY POWER TOOLS (COLLAPSED BY DEFAULT)              -->
+    <!-- STEP 3: ENSEMBLE ARTISTS, EVENT DETAILS & INTERNAL BREAKDOWN       -->
     <!-- =================================================================== -->
-    <section aria-label="Ensemble Customization and Quote Preview" class="space-y-3">
+    <section aria-label="Ensemble Customization, Event Details and Breakdown" class="space-y-3">
 
-      <!-- Collapsible Card 1: Fine-Tune Artists & Tiers -->
-      <div class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+      <!-- Panel 1: Customize Artist Tiers (Smooth Expand + Centering on Expand) -->
+      <div id="fineTuneCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
         <button id="toggleFineTuneBtn" type="button" aria-expanded="false"
-          class="w-full min-h-[58px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
+          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -376,46 +459,55 @@
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-sm sm:text-base font-semibold text-hig-primary">Fine-Tune Artists & Tiers</span>
-                <span id="fineTuneBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">Custom</span>
+                <span class="text-sm sm:text-base font-semibold text-hig-primary">Customize Artist Tiers</span>
+                <span id="fineTuneBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">Held</span>
               </div>
-              <span id="fineTuneSubtitle" class="text-xs text-hig-secondary block mt-0.5">Personalize individual artist tiers or hold selections</span>
+              <span id="fineTuneSubtitle" class="text-xs text-hig-secondary block mt-0.5">Adjust individual musician honorariums or hold selections</span>
             </div>
           </div>
-          <span id="fineTuneChevron" class="text-hig-tertiary text-lg transition-transform duration-200 shrink-0">⌄</span>
+
+          <span id="fineTuneChevron" class="disclosure-pill" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+            </svg>
+          </span>
         </button>
 
-        <div id="fineTunePanel" class="hidden hig-hairline-t">
-          <!-- Ensemble Balance & Hold Bar -->
-          <div class="p-4 sm:px-6 hig-fill hig-hairline-b space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Balance</span>
-              <button id="resetHoldsBtn" type="button"
-                class="hidden min-h-[32px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-accent hover:opacity-85 transition">
-                Release Holds
-              </button>
-            </div>
+        <div id="fineTuneAccordion" class="accordion-shell">
+          <div class="accordion-inner">
+            <div class="hig-hairline-t">
+              <!-- Ensemble Balance Selector -->
+              <div class="p-4 sm:px-6 hig-fill hig-hairline-b space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Balance</span>
+                  <button id="resetHoldsBtn" type="button"
+                    class="hidden min-h-[34px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-accent hover:opacity-85 transition">
+                    Release Holds
+                  </button>
+                </div>
 
-            <div role="group" aria-label="Ensemble Balance" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-surface">
-              <button type="button" data-hold-level="auto" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold transition">Auto</button>
-              <button type="button" data-hold-level="base" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Base</button>
-              <button type="button" data-hold-level="mid" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Mid</button>
-              <button type="button" data-hold-level="senior" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Senior</button>
-              <button type="button" data-hold-level="peak" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Peak</button>
-            </div>
-          </div>
+                <div role="group" aria-label="Ensemble Balance" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-surface">
+                  <button type="button" data-balance-level="auto" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-semibold transition">Auto</button>
+                  <button type="button" data-balance-level="base" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Base</button>
+                  <button type="button" data-balance-level="mid" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Mid</button>
+                  <button type="button" data-balance-level="senior" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Senior</button>
+                  <button type="button" data-balance-level="peak" class="ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium transition">Peak</button>
+                </div>
+              </div>
 
-          <!-- Individual Ensemble Musician Rows -->
-          <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
-            <!-- Populated dynamically -->
+              <!-- Individual Ensemble Musician Rows -->
+              <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Collapsible Card 2: Event Details & Quote Preview -->
-      <div class="hig-surface rounded-3xl overflow-hidden shadow-sm">
-        <button id="toggleQuotePanelBtn" type="button" aria-expanded="false"
-          class="w-full min-h-[58px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
+      <!-- Panel 2: Event Details & Quote Preview (Smooth Expand + Centering on Expand) -->
+      <div id="eventDetailsCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+        <button id="toggleEventPanelBtn" type="button" aria-expanded="false"
+          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -424,48 +516,109 @@
             </div>
             <div class="min-w-0">
               <span class="text-sm sm:text-base font-semibold text-hig-primary block">Event Details & Quote Preview</span>
-              <span class="text-xs text-hig-secondary block mt-0.5">Personalize client proposal or view internal margin split</span>
+              <span class="text-xs text-hig-secondary block mt-0.5">Show type presets, venue, local vs. outstation & client message</span>
             </div>
           </div>
-          <span id="quotePanelChevron" class="text-hig-tertiary text-lg transition-transform duration-200 shrink-0">⌄</span>
+
+          <span id="eventPanelChevron" class="disclosure-pill" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+            </svg>
+          </span>
         </button>
 
-        <div id="quotePreviewPanel" class="hidden p-4 sm:p-6 hig-hairline-t space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="clientNameInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Client Name</label>
-              <input id="clientNameInput" type="text" placeholder="e.g. Kapoor Family"
-                class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <div id="eventDetailsAccordion" class="accordion-shell">
+          <div class="accordion-inner">
+            <div class="p-4 sm:p-6 hig-hairline-t space-y-4">
+              <!-- Quick Show-Type Presets -->
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary block">Show Format Preset</span>
+                <div id="showPresetChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <button type="button" data-show-preset="House Baithak" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">House Baithak</button>
+                  <button type="button" data-show-preset="Wedding / Sangeet" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Wedding / Sangeet</button>
+                  <button type="button" data-show-preset="Corporate Gala" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Corporate Gala</button>
+                  <button type="button" data-show-preset="Club / Lounge" class="show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition">Club / Lounge</button>
+                </div>
+              </div>
+
+              <!-- Local vs Outstation Toggle -->
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Travel Zone</span>
+                <div role="tablist" aria-label="Travel zone" class="grid grid-cols-2 p-1 rounded-xl hig-fill">
+                  <button id="travelLocalBtn" type="button" role="tab" aria-selected="true"
+                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
+                    Local · Mumbai
+                  </button>
+                  <button id="travelOutstationBtn" type="button" role="tab" aria-selected="false"
+                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+                    Outstation · Travel & Stay Extra
+                  </button>
+                </div>
+              </div>
+
+              <!-- Client, Date & Venue Inputs -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="clientNameInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Client Name</label>
+                  <input id="clientNameInput" type="text" placeholder="e.g. Kapoor Family"
+                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                </div>
+                <div>
+                  <label for="eventDateInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Event Date</label>
+                  <input id="eventDateInput" type="text" placeholder="e.g. 14 Dec 2026"
+                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                </div>
+                <div>
+                  <label for="venueCityInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Venue / City</label>
+                  <input id="venueCityInput" type="text" placeholder="e.g. Taj Palace, Mumbai"
+                    class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                </div>
+              </div>
+
+              <!-- Formatted Client Proposal Preview -->
+              <pre id="clientQuotePreviewText"
+                class="p-4 rounded-2xl hig-fill text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
             </div>
-            <div>
-              <label for="eventDateInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Event Date</label>
-              <input id="eventDateInput" type="text" placeholder="e.g. 14 Dec 2026"
-                class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Internal Margin Breakdown (Hidden in Client View, Smooth Expand + Centering) -->
+      <div id="internalBreakdownCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+        <button id="toggleInternalPanelBtn" type="button" aria-expanded="false"
+          class="w-full min-h-[62px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-hig-accent-soft text-hig-accent flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
             </div>
-            <div>
-              <label for="venueCityInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Venue / City</label>
-              <input id="venueCityInput" type="text" placeholder="e.g. Taj Palace, Mumbai"
-                class="w-full min-h-[44px] px-3.5 rounded-xl hig-fill text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            <div class="min-w-0">
+              <span class="text-sm sm:text-base font-semibold text-hig-primary block">Internal Margin Breakdown</span>
+              <span id="internalBreakdownSubtitle" class="text-xs text-hig-secondary block mt-0.5">Net artist payouts & progressive agency margin</span>
             </div>
           </div>
 
-          <!-- Client Proposal vs Internal Split Toggle -->
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Preview Format</span>
-            <div role="tablist" aria-label="Proposal format" class="grid grid-cols-2 p-1 rounded-xl hig-fill">
-              <button id="quoteModeClientBtn" type="button" role="tab" aria-selected="true"
-                class="min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
-                Client Proposal
-              </button>
-              <button id="quoteModeInternalBtn" type="button" role="tab" aria-selected="false"
-                class="min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
-                Internal Split
-              </button>
+          <span id="internalPanelChevron" class="disclosure-pill" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+            </svg>
+          </span>
+        </button>
+
+        <div id="internalBreakdownAccordion" class="accordion-shell">
+          <div class="accordion-inner">
+            <div class="p-4 sm:p-6 hig-hairline-t space-y-3">
+              <pre id="internalBreakdownText"
+                class="p-4 rounded-2xl hig-fill text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
+              <div class="flex justify-end">
+                <button id="copyInternalBtn" type="button"
+                  class="min-h-[40px] px-4 rounded-full hig-fill text-xs font-semibold text-hig-primary hover:opacity-85 transition">
+                  Copy Internal Breakdown
+                </button>
+              </div>
             </div>
           </div>
-
-          <pre id="quoteLivePreviewText"
-            class="p-4 rounded-2xl hig-fill text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
         </div>
       </div>
 
@@ -473,78 +626,58 @@
 
   </main>
 
-  <!-- Persistent Liquid Glass Bottom Dock -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 hig-glass border-t pt-3 px-4 sm:px-6 liquid-dock">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+  <!-- Floating Bottom Dock with Share, WhatsApp & Copy Quote -->
+  <footer id="bottomDock" class="fixed bottom-0 inset-x-0 z-30 hig-glass border-t pt-3 px-4 sm:px-6 liquid-dock">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
       <div class="min-w-0">
         <div id="dockTotalDisplay" class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-hig-primary">₹98,000</div>
-        <div id="dockSummaryDisplay" class="text-xs font-medium text-hig-secondary truncate mt-0.5">7 Artists · Sufi</div>
+        <div id="dockSummaryDisplay" class="text-xs font-medium text-hig-secondary truncate mt-0.5">Sufi Full-Rhythm Septet · 7P</div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="shareQuoteBtn" type="button" aria-label="Share proposal"
-          class="min-h-[44px] px-4 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="shareQuoteBtn" type="button" aria-label="Share quote"
+          class="min-h-[44px] px-3 sm:px-3.5 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
           </svg>
-          <span>Share</span>
+          <span class="hidden sm:inline">Share</span>
         </button>
+
+        <a id="whatsappQuoteLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send quote on WhatsApp"
+          class="min-h-[44px] px-3 sm:px-3.5 rounded-full hig-fill text-hig-primary text-xs sm:text-sm font-semibold hover:opacity-80 active:scale-[0.98] transition inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .11 5.35.11 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.28-1.65a11.88 11.88 0 005.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.46-8.41zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
         <button id="copyQuoteBtn" type="button"
-          class="min-h-[44px] px-5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
+          class="min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span>Copy</span>
+          <span>Copy Quote</span>
         </button>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- BOTTOM SHEET 1: BROWSE ALL LINEUPS & SIZES (2–10 ARTISTS)             -->
-  <!-- ===================================================================== -->
-  <div id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle"
-    class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
-    <div class="hig-surface w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[88dvh] shadow-2xl overflow-hidden">
-      <div class="p-4 sm:p-6 pb-3 hig-hairline-b space-y-3 shrink-0">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 id="catalogModalTitle" class="text-lg font-bold text-hig-primary">All Lineups & Sizes</h2>
-            <p id="catalogSubtitle" class="text-xs text-hig-secondary mt-0.5">Select any ensemble to apply</p>
-          </div>
-          <button id="closeCatalogBtn" type="button" aria-label="Close all lineups"
-            class="w-11 h-11 rounded-full hig-fill text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold shrink-0">✕</button>
-        </div>
-
-        <!-- Stage Size Pills: All, 2, 3, 4, 5, 6, 7, 8, 9, 10 -->
-        <div id="catalogSizePills" role="tablist" aria-label="Filter by ensemble size"
-          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <div id="catalogListContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-2.5 sheet-scroll">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- BOTTOM SHEET 2: RATES & COMMISSION SETTINGS (2x2 MOBILE GRID)         -->
+  <!-- RATE SETTINGS MODAL (2x2 MOBILE TIER GRID & SAFE-AREA PADDING)        -->
   <!-- ===================================================================== -->
   <div id="ratesModal" role="dialog" aria-modal="true" aria-labelledby="ratesModalTitle"
     class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
     <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 sheet-scroll space-y-5 shadow-2xl max-h-[88dvh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="ratesModalTitle" class="text-lg font-bold text-hig-primary">Rates & Margin</h2>
+          <h2 id="ratesModalTitle" class="text-lg font-bold text-hig-primary">Rate Settings</h2>
           <p class="text-xs text-hig-secondary mt-0.5">Progressive agency margin and net artist honorariums (INR per show).</p>
         </div>
-        <button id="closeRatesBtn" type="button" aria-label="Close rates"
+        <button id="closeRatesBtn" type="button" aria-label="Close rate settings"
           class="w-11 h-11 rounded-full hig-fill text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold shrink-0">✕</button>
       </div>
 
-      <!-- Agency Commission Model: Auto Marginal (10% / 15% / 20%) vs. Manual Flat Override -->
+      <!-- Agency Margin: Auto Marginal (10% / 15% / 20%) vs. Manual Flat Override -->
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div>
           <span class="text-sm font-semibold text-hig-primary block">Agency Margin</span>
@@ -579,7 +712,7 @@
 
         <div id="flatOverrideBox" class="hidden space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-hig-secondary">Standard flat margin on net subtotal (5%–50%)</span>
+            <span class="text-xs font-medium text-hig-secondary">Flat margin on net subtotal (5%–50%)</span>
             <div class="relative shrink-0" style="width: 92px;">
               <input id="modalCommissionInput" type="number" min="5" max="50" step="1" value="15"
                 aria-label="Manual flat commission percentage"
@@ -595,10 +728,10 @@
         </div>
       </div>
 
-      <!-- Lead Vocalist Editable 4-Step Ladder (2x2 on iPhone <= 520px) -->
+      <!-- Lead Vocalist 4-Step Honorarium Grid (2x2 on iPhone <= 520px) -->
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div class="rate-card-header">
-          <span class="text-sm font-semibold text-hig-primary">Lead Vocalist</span>
+          <span class="text-sm font-semibold text-hig-primary">Lead Vocals</span>
           <span class="text-[11px] text-hig-tertiary">₹15,000 base · Editable tiers</span>
         </div>
         <div class="rate-tier-grid">
@@ -621,32 +754,32 @@
         </div>
       </div>
 
-      <!-- Ensemble Musicians Standard Ranges (2x2 on iPhone <= 520px) -->
+      <!-- Ensemble Musicians Honorarium Reference (2x2 on iPhone <= 520px) -->
       <div class="p-4 rounded-2xl hig-fill space-y-3">
         <div class="rate-card-header">
           <span class="text-sm font-semibold text-hig-primary">Ensemble Musicians</span>
-          <span class="text-[11px] text-hig-tertiary">Standard Range · Aligned with Lead Vocalist</span>
+          <span class="text-[11px] text-hig-tertiary">Aligned with Lead Vocals</span>
         </div>
         <div class="rate-tier-grid">
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Tabla or Dholak, Sarangi, Keyboard</span>
+            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Tabla/Dholak, Sarangi, Keyboard</span>
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹6k · ₹8k · ₹10k · ₹15k · ₹20k</span>
           </div>
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Rhythm or Lead Guitar</span>
+            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Rhythm/Lead Guitar</span>
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹8k · ₹10k · ₹15k · ₹20k</span>
           </div>
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Cajon (Standard Range)</span>
+            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Cajon</span>
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹6k · ₹8k · ₹10k · ₹15k</span>
           </div>
           <div class="rate-tier-cell p-2.5 rounded-xl hig-surface">
-            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Drums, Bass Guitar, Violin, Featured Soloist</span>
+            <span class="text-[11px] font-semibold text-hig-primary leading-snug">Drums, Bass, Violin, Featured Soloist</span>
             <span class="text-[11px] font-medium text-hig-accent tabular-nums mt-1">₹10k · ₹15k · ₹20k</span>
           </div>
         </div>
         <div class="p-2.5 rounded-xl hig-surface flex items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold text-hig-primary">Backing Vocalist (per vocalist)</span>
+          <span class="text-[11px] font-semibold text-hig-primary">Backing Vocals (per vocalist)</span>
           <span class="text-[11px] font-medium text-hig-accent tabular-nums">₹5k · ₹7k · ₹10k</span>
         </div>
       </div>
@@ -667,7 +800,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. EXACT ARTIST PAYMENT LADDERS & GENRE LINEUPS (GHAZAL, SUFI, BOLLYWOOD, FUSION)
+      // 1. ARTIST PAYMENT LADDERS, FEATURED SOLOIST CHIPS & GENRE CATALOG (2P-10P)
       // =========================================================================
       const DEFAULT_LEAD_LADDER = [15000, 30000, 60000, 120000];
 
@@ -685,92 +818,110 @@
         soloist: [10000, 15000, 20000]
       };
 
+      const FEATURED_SOLOIST_OPTIONS = [
+        'Flute (Bansuri)',
+        'Violin',
+        'Sitar',
+        'Santoor',
+        'Saxophone',
+        'Clarinet',
+        'Esraj / Dilruba',
+        'Morchang & Khartal'
+      ];
+
+      const SHOW_FORMAT_NOTES = {
+        'House Baithak': 'Intimate baithak performance (up to 2 hours) with relaxed acoustic pacing',
+        'Wedding / Sangeet': 'Celebratory wedding / sangeet live set (2.5–3 hours) tailored to guest flow',
+        'Corporate Gala': 'Polished corporate dinner & gala set (2 hours) with stage cue alignment',
+        'Club / Lounge': 'Contemporary club & lounge live sets (two 55-minute sets)'
+      };
+
       const ENSEMBLE_PRESETS = [
-        // ======================== GHAZAL (2P – 5P) ========================
+        // GHAZAL (2P - 5P)
         {
-          id: 'ghazal-2p-kb',
-          genres: ['Ghazal'],
+          id: 'ghazal-2p-keyboard',
           count: 2,
-          name: 'Ghazal Keyboard Duo',
+          name: 'Ghazal Keys Duo',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' }
           ]
         },
         {
-          id: 'ghazal-2p-gtr',
-          genres: ['Ghazal'],
+          id: 'ghazal-2p-guitar',
           count: 2,
-          name: 'Ghazal Guitar Duo',
+          name: 'Ghazal Acoustic Guitar Duo',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
         },
         {
           id: 'ghazal-3p-sarangi',
-          genres: ['Ghazal'],
           count: 3,
-          name: 'Ghazal Baithak Sarangi Trio',
+          name: 'Ghazal Sarangi Trio',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'ghazal-3p-gtr',
-          genres: ['Ghazal'],
+          id: 'ghazal-3p-guitar',
           count: 3,
-          name: 'Ghazal Guitar & Percussion Trio',
+          name: 'Ghazal Guitar & Tabla Trio',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
           id: 'ghazal-3p-violin',
-          genres: ['Ghazal'],
           count: 3,
-          name: 'Ghazal Baithak Violin Trio',
+          name: 'Ghazal Violin Trio',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Violin', category: 'violin' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'ghazal-4p-kb-sarangi',
-          genres: ['Ghazal'],
+          id: 'ghazal-4p-keys-sarangi',
           count: 4,
-          name: 'Mehfil Ghazal Quartet (Keyboard & Sarangi)',
+          name: 'Ghazal Keys & Sarangi Quartet',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'ghazal-4p-gtr-sarangi',
-          genres: ['Ghazal'],
+          id: 'ghazal-4p-guitar-sarangi',
           count: 4,
-          name: 'Mehfil Ghazal Quartet (Guitar & Sarangi)',
+          name: 'Ghazal Guitar & Sarangi Quartet',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'ghazal-5p',
-          genres: ['Ghazal'],
+          id: 'ghazal-5p-ensemble',
           count: 5,
           name: 'Signature Ghazal Quintet',
+          genres: ['Ghazal'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -778,82 +929,82 @@
           ]
         },
 
-        // ======================== SUFI (3P – 10P) ========================
+        // SUFI (3P - 10P)
         {
           id: 'sufi-3p-sarangi',
-          genres: ['Sufi'],
           count: 3,
           name: 'Sufi Sarangi Trio',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'sufi-3p-gtr-tabla',
-          genres: ['Sufi'],
+          id: 'sufi-3p-guitar-tabla',
           count: 3,
           name: 'Sufi Guitar & Tabla Trio',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'sufi-3p-gtr-cajon',
-          genres: ['Sufi'],
+          id: 'sufi-3p-guitar-cajon',
           count: 3,
           name: 'Sufi Unplugged Cajon Trio',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Cajon', category: 'cajon' }
           ]
         },
         {
           id: 'sufi-3p-violin',
-          genres: ['Sufi'],
           count: 3,
           name: 'Sufi Violin Trio',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Violin', category: 'violin' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'sufi-4p-kb-sarangi',
-          genres: ['Sufi'],
+          id: 'sufi-4p-keys-sarangi',
           count: 4,
-          name: 'Sufi Mehfil Quartet (Keyboard & Sarangi)',
+          name: 'Sufi Keys & Sarangi Quartet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'sufi-4p-kb-gtr',
-          genres: ['Sufi'],
+          id: 'sufi-4p-keys-guitar',
           count: 4,
-          name: 'Sufi Soul Quartet (Keyboard & Guitar)',
+          name: 'Sufi Keys & Guitar Quartet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'sufi-4p-gtr-sarangi',
-          genres: ['Sufi'],
+          id: 'sufi-4p-guitar-sarangi',
           count: 4,
-          name: 'Sufi Acoustic Quartet (Guitar & Sarangi)',
+          name: 'Sufi Guitar & Sarangi Quartet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -861,11 +1012,11 @@
         },
         {
           id: 'sufi-5p-sarangi',
-          genres: ['Sufi'],
           count: 5,
           name: 'Sufi Melodic Quintet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -874,11 +1025,11 @@
         },
         {
           id: 'sufi-5p-drums',
-          genres: ['Sufi'],
           count: 5,
           name: 'Sufi Rhythm Quintet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -887,11 +1038,11 @@
         },
         {
           id: 'sufi-6p',
-          genres: ['Sufi'],
           count: 6,
-          name: 'Sufi Concert Sextet',
+          name: 'Sufi Chamber Sextet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -901,11 +1052,11 @@
         },
         {
           id: 'sufi-7p',
-          genres: ['Sufi'],
           count: 7,
-          name: 'Sufi Full-Band Septet',
+          name: 'Sufi Full-Rhythm Septet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -916,11 +1067,11 @@
         },
         {
           id: 'sufi-8p',
-          genres: ['Sufi'],
           count: 8,
           name: 'Sufi Chorus Octet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -932,11 +1083,11 @@
         },
         {
           id: 'sufi-9p',
-          genres: ['Sufi'],
           count: 9,
-          name: 'Grand Sufi Nonet',
+          name: 'Sufi Grand Nonet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -949,84 +1100,84 @@
         },
         {
           id: 'sufi-10p',
-          genres: ['Sufi'],
           count: 10,
-          name: 'Symphonic Sufi Decet',
+          name: 'Sufi Concert Decet',
+          genres: ['Sufi'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
             { role: 'Sarangi', category: 'sarangi' },
-            { role: 'Featured Soloist (Flute, Violin, or Clarinet)', category: 'soloist' },
+            { role: 'Featured Soloist', category: 'soloist' },
             { role: 'Drums', category: 'drums' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
 
-        // ======================== BOLLYWOOD (2P – 10P) ========================
+        // BOLLYWOOD (2P - 10P)
         {
-          id: 'bollywood-2p-kb',
-          genres: ['Bollywood'],
+          id: 'bollywood-2p-keyboard',
           count: 2,
-          name: 'Bollywood Keyboard Duo',
+          name: 'Bollywood Keys Duo',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' }
           ]
         },
         {
-          id: 'bollywood-2p-gtr',
-          genres: ['Bollywood'],
+          id: 'bollywood-2p-guitar',
           count: 2,
-          name: 'Bollywood Guitar Duo',
+          name: 'Bollywood Unplugged Duo',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
         },
         {
-          id: 'bollywood-3p-gtr-tabla',
-          genres: ['Bollywood'],
+          id: 'bollywood-3p-guitar-tabla',
           count: 3,
-          name: 'Bollywood Guitar & Percussion Trio',
+          name: 'Bollywood Acoustic & Tabla Trio',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'bollywood-3p-gtr-cajon',
-          genres: ['Bollywood'],
+          id: 'bollywood-3p-guitar-cajon',
           count: 3,
-          name: 'Bollywood Unplugged Cajon Trio',
+          name: 'Bollywood Lounge Cajon Trio',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Cajon', category: 'cajon' }
           ]
         },
         {
-          id: 'bollywood-3p-kb-gtr',
-          genres: ['Bollywood'],
+          id: 'bollywood-3p-keys-guitar',
           count: 3,
-          name: 'Bollywood Keyboard & Guitar Trio',
+          name: 'Bollywood Keys & Guitar Trio',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' }
           ]
         },
         {
           id: 'bollywood-4p-tabla',
-          genres: ['Bollywood'],
           count: 4,
-          name: 'Bollywood-Desi Quartet',
+          name: 'Bollywood Percussive Quartet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1034,11 +1185,11 @@
         },
         {
           id: 'bollywood-4p-drums',
-          genres: ['Bollywood'],
           count: 4,
-          name: 'Bollywood Party Quartet',
+          name: 'Bollywood Live Band Quartet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' }
@@ -1046,11 +1197,11 @@
         },
         {
           id: 'bollywood-5p',
-          genres: ['Bollywood'],
           count: 5,
-          name: 'Bollywood Live Quintet',
+          name: 'Bollywood Core Quintet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -1059,11 +1210,11 @@
         },
         {
           id: 'bollywood-6p',
-          genres: ['Bollywood'],
           count: 6,
-          name: 'Bollywood Signature Sextet',
+          name: 'Bollywood Melodic Sextet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1073,11 +1224,11 @@
         },
         {
           id: 'bollywood-7p',
-          genres: ['Bollywood'],
           count: 7,
-          name: 'Bollywood Power Septet',
+          name: 'Bollywood Full-Rhythm Septet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -1088,11 +1239,11 @@
         },
         {
           id: 'bollywood-8p',
-          genres: ['Bollywood'],
           count: 8,
           name: 'Bollywood Chorus Octet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1104,11 +1255,11 @@
         },
         {
           id: 'bollywood-9p',
-          genres: ['Bollywood'],
           count: 9,
-          name: 'Bollywood Gala Nonet',
+          name: 'Bollywood Grand Nonet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1121,55 +1272,55 @@
         },
         {
           id: 'bollywood-10p',
-          genres: ['Bollywood'],
           count: 10,
-          name: 'Grand Bollywood Show Decet',
+          name: 'Bollywood Concert Decet',
+          genres: ['Bollywood'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
             { role: 'Sarangi', category: 'sarangi' },
-            { role: 'Featured Soloist (Flute, Violin, or Clarinet)', category: 'soloist' },
+            { role: 'Featured Soloist', category: 'soloist' },
             { role: 'Drums', category: 'drums' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
 
-        // ======================== FUSION (4P – 10P) ========================
+        // FUSION (4P - 10P)
         {
-          id: 'fusion-4p-kb-sarangi',
-          genres: ['Fusion'],
+          id: 'fusion-4p-keys-sarangi',
           count: 4,
-          name: 'Neo-Classical Fusion Quartet',
+          name: 'Fusion Keys & Sarangi Quartet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'fusion-4p-kb-gtr',
-          genres: ['Fusion'],
+          id: 'fusion-4p-keys-guitar',
           count: 4,
-          name: 'Contemporary Fusion Quartet',
+          name: 'Fusion Keys & Guitar Quartet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
         },
         {
-          id: 'fusion-4p-gtr-sarangi',
-          genres: ['Fusion'],
+          id: 'fusion-4p-guitar-sarangi',
           count: 4,
-          name: 'Acoustic Folk-Fusion Quartet',
+          name: 'Fusion Guitar & Sarangi Quartet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
             { role: 'Tabla or Dholak', category: 'percussion' }
@@ -1177,11 +1328,11 @@
         },
         {
           id: 'fusion-5p-sarangi',
-          genres: ['Fusion'],
           count: 5,
-          name: 'Indo-Western Fusion Quintet',
+          name: 'Fusion Melodic Quintet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1190,11 +1341,11 @@
         },
         {
           id: 'fusion-5p-drums',
-          genres: ['Fusion'],
           count: 5,
-          name: 'Sufi-Rock Fusion Quintet',
+          name: 'Fusion Rhythm Quintet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Drums', category: 'drums' },
@@ -1203,11 +1354,11 @@
         },
         {
           id: 'fusion-6p',
-          genres: ['Fusion'],
           count: 6,
-          name: 'Concert Fusion Sextet',
+          name: 'Fusion Chamber Sextet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Sarangi', category: 'sarangi' },
@@ -1217,11 +1368,11 @@
         },
         {
           id: 'fusion-7p',
-          genres: ['Fusion'],
           count: 7,
-          name: 'Progressive Fusion Septet',
+          name: 'Fusion Full-Rhythm Septet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
@@ -1232,11 +1383,11 @@
         },
         {
           id: 'fusion-8p',
-          genres: ['Fusion'],
           count: 8,
-          name: 'Fusion Vocal Octet',
+          name: 'Fusion Chorus Octet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1248,11 +1399,11 @@
         },
         {
           id: 'fusion-9p',
-          genres: ['Fusion'],
           count: 9,
-          name: 'Grand Fusion Nonet',
+          name: 'Fusion Grand Nonet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
@@ -1265,18 +1416,18 @@
         },
         {
           id: 'fusion-10p',
-          genres: ['Fusion'],
           count: 10,
-          name: 'Symphonic Fusion Decet',
+          name: 'Fusion Concert Decet',
+          genres: ['Fusion'],
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
+            { role: 'Lead Vocals', category: 'lead' },
             { role: 'Backing Vocalist 1', category: 'backing' },
             { role: 'Backing Vocalist 2', category: 'backing' },
             { role: 'Keyboard', category: 'keyboard' },
             { role: 'Rhythm or Lead Guitar', category: 'guitar' },
             { role: 'Bass Guitar', category: 'bass' },
             { role: 'Sarangi', category: 'sarangi' },
-            { role: 'Featured Soloist (Flute, Violin, or Clarinet)', category: 'soloist' },
+            { role: 'Featured Soloist', category: 'soloist' },
             { role: 'Drums', category: 'drums' },
             { role: 'Tabla or Dholak', category: 'percussion' }
           ]
@@ -1284,81 +1435,92 @@
       ];
 
       // =========================================================================
-      // 2. MONOCHROME SF-STYLE INLINE VECTOR ICONS
+      // 2. MONOCHROME INLINE SVG CATEGORY ICONS
       // =========================================================================
       function getCategoryIconSVG(category) {
         if (category === 'lead' || category === 'backing') {
           return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" />
-          </svg>`;
-        }
-        if (category === 'percussion' || category === 'cajon' || category === 'drums') {
-          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <ellipse cx="12" cy="7" rx="8" ry="3.5" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 1.933 3.582 3.5 8 3.5s8-1.567 8-3.5V7M8 10.2v9.6M16 10.2v9.6" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0m5 5v4m-3 0h6" />
           </svg>`;
         }
         if (category === 'keyboard') {
-          return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="5" width="18" height="14" rx="2.5" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5v8M12 5v8M16.5 5v8M3 13h18" />
+          return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path stroke-linecap="round" d="M7 5v8m4-8v8m4-8v8m4-8v8" />
+          </svg>`;
+        }
+        if (category === 'percussion' || category === 'cajon' || category === 'drums') {
+          return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="8" rx="8" ry="3.5" />
+            <path stroke-linecap="round" d="M4 8v8c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5V8M9 11.5v7.5m6-7.5v7.5" />
           </svg>`;
         }
         if (category === 'soloist') {
           return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5m-5 2l3 3m-7 2l3 3" />
           </svg>`;
         }
-        // Strings: guitar, bass, sarangi, violin
-        return `<svg class="w-4 h-4 text-hig-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 9.5L20 4m0 0h-3m3 0v3M11.5 12.5a4.5 4.5 0 11-6.364 6.364 4.5 4.5 0 016.364-6.364z" />
-        </svg>`;
-      }
-
-      function getChoiceBadgeIconSVG(tag) {
-        if (tag === 'Recommended') {
-          return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-          </svg>`;
-        }
-        if (tag.startsWith('Intimate')) {
-          return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>`;
-        }
-        return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        return `<svg class="w-4 h-4 text-hig-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
         </svg>`;
       }
 
       // =========================================================================
-      // 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+      // 3. STATE & STORAGE
       // =========================================================================
       let leadLadder = loadLeadLadder();
-      let commSettings = loadCommissionSettings();
+      ROLE_LADDERS.lead = leadLadder;
+      const savedComm = loadCommissionSettings();
 
       let state = {
+        brandName: loadBrandName(),
         targetBudget: 100000,
-        commissionMode: commSettings.mode, // 'marginal' | 'flat'
-        flatCommissionPct: commSettings.flatPct,
+        commissionMode: savedComm.mode, // 'marginal' | 'flat'
+        flatCommissionPct: savedComm.flatPct,
         genreFilter: 'All',
+        sizeFilter: 'All', // 'All' | 2..10
+        showAllMatches: false,
         selectedPresetId: 'sufi-7p',
         isCustomLineup: false,
         ensembleBalanceLevel: null, // null = Auto, or 'base' | 'mid' | 'senior' | 'peak'
+        soloistChoice: 'Flute (Bansuri)',
         roster: [],
+        clientView: false,
         fineTuneExpanded: false,
-        quotePanelExpanded: false,
-        quoteFormat: 'client', // 'client' | 'internal'
+        eventPanelExpanded: false,
+        internalPanelExpanded: false,
+        showPreset: '',
+        travelMode: 'local', // 'local' | 'outstation'
         clientName: '',
         eventDate: '',
-        venueCity: '',
-        catalogSizeFilter: 'All'
+        venueCity: ''
       };
+
+      function loadBrandName() {
+        try {
+          const saved = localStorage.getItem('ensemble_brand_name_blank_v4');
+          if (saved && saved.trim()) return saved.trim();
+        } catch (e) {
+          console.warn('Unable to read saved brand name:', e);
+        }
+        return '';
+      }
+
+      function saveBrandNameToStorage(name) {
+        try {
+          if (name && name.trim()) {
+            localStorage.setItem('ensemble_brand_name_blank_v4', name.trim());
+          } else {
+            localStorage.removeItem('ensemble_brand_name_blank_v4');
+          }
+        } catch (e) {
+          console.warn('Unable to save brand name:', e);
+        }
+      }
 
       function loadLeadLadder() {
         try {
-          const saved = localStorage.getItem('mehfil_lead_ladder_v4');
+          const saved = localStorage.getItem('ensemble_lead_ladder_v7');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length === 4) {
@@ -1373,7 +1535,7 @@
 
       function saveLeadLadderToStorage() {
         try {
-          localStorage.setItem('mehfil_lead_ladder_v4', JSON.stringify(leadLadder));
+          localStorage.setItem('ensemble_lead_ladder_v7', JSON.stringify(leadLadder));
         } catch (e) {
           console.warn('Unable to save lead ladder:', e);
         }
@@ -1381,7 +1543,7 @@
 
       function loadCommissionSettings() {
         try {
-          const saved = localStorage.getItem('mehfil_comm_settings_v4');
+          const saved = localStorage.getItem('ensemble_comm_settings_v7');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && (parsed.mode === 'marginal' || parsed.mode === 'flat')) {
@@ -1397,7 +1559,7 @@
 
       function saveCommissionSettingsToStorage() {
         try {
-          localStorage.setItem('mehfil_comm_settings_v4', JSON.stringify({
+          localStorage.setItem('ensemble_comm_settings_v7', JSON.stringify({
             mode: state.commissionMode,
             flatPct: state.flatCommissionPct
           }));
@@ -1412,7 +1574,7 @@
       }
 
       // =========================================================================
-      // 4. MARGINAL PROGRESSIVE COMMISSION & EXACT INVERSE BUDGET SOLVER
+      // 4. PROGRESSIVE MARGINAL COMMISSION & EXACT INVERSE BUDGET MATCHING
       // =========================================================================
       function calculateCommissionBreakdown(netAmount) {
         const N = Math.max(0, Math.round(Number(netAmount) || 0));
@@ -1470,7 +1632,6 @@
         }
       }
 
-      // Dynamic floor from lowest ensemble (2P Lead Vocalist + Keyboard = ₹21,000 net -> ₹23,100 in Auto Marginal)
       function getDynamicBudgetFloor() {
         const minLead = Number(leadLadder[0]) || 15000;
         const minKeyboard = ROLE_LADDERS.keyboard[0]; // 6000
@@ -1501,14 +1662,14 @@
         return Number(ladder[safeIdx]) || 0;
       }
 
-      function getLeadVocalFee(roster = state.roster) {
+      function getLeadVocalsFee(roster = state.roster) {
         const lead = roster.find(m => m.category === 'lead');
         return lead ? getArtistFee(lead) : (Number(leadLadder[leadLadder.length - 1]) || 120000);
       }
 
-      // Silently align Ensemble Musicians with Lead Vocalist's honorarium tier
-      function alignEnsembleWithLeadVocalist(roster = state.roster) {
-        const leadFee = getLeadVocalFee(roster);
+      // Silent alignment: accompanyingFee <= leadVocalFee
+      function alignMusiciansWithLeadVocals(roster = state.roster) {
+        const leadFee = getLeadVocalsFee(roster);
         roster.forEach(m => {
           if (m.category === 'lead') return;
           const ladder = getLadderForCategory(m.category);
@@ -1524,14 +1685,7 @@
         return roster.reduce((sum, m) => sum + getArtistFee(m), 0);
       }
 
-      function getPresetNetBase(members) {
-        return members.reduce((sum, m) => {
-          const ladder = getLadderForCategory(m.category);
-          return sum + (Number(ladder[0]) || 0);
-        }, 0);
-      }
-
-      function getStepIndexForPresetLevel(category, levelKey, leadFeeBenchmark) {
+      function getStepIndexForBalanceLevel(category, levelKey, leadFeeBenchmark) {
         const ladder = getLadderForCategory(category);
         if (levelKey === 'base') return 0;
 
@@ -1551,7 +1705,7 @@
         return chosenIdx;
       }
 
-      function getPresetClientPriceAtLevel(members, levelKey) {
+      function getPresetClientPriceAtBalanceLevel(members, levelKey) {
         const leadFee = levelKey === 'base'
           ? leadLadder[0]
           : levelKey === 'mid'
@@ -1562,25 +1716,54 @@
 
         const net = members.reduce((sum, m) => {
           const ladder = getLadderForCategory(m.category);
-          const idx = getStepIndexForPresetLevel(m.category, levelKey, leadFee);
+          const idx = getStepIndexForBalanceLevel(m.category, levelKey, leadFee);
           return sum + (Number(ladder[idx]) || 0);
         }, 0);
         return applyCommissionMarkup(net);
       }
 
       function getDisplayRoleName(member) {
-        if (member.category === 'soloist' && member.customInstrument && member.customInstrument.trim()) {
-          return `Featured Soloist (${member.customInstrument.trim()})`;
+        if (member.category === 'soloist') {
+          const customLabel = (state.soloistChoice || '').trim();
+          return customLabel ? `Featured Soloist (${customLabel})` : 'Featured Soloist';
         }
         return member.role;
       }
 
       function formatPresetInstrumentList(members) {
-        return members.map(m => m.role).join(', ');
+        const result = [];
+        let backingCount = 0;
+        members.forEach(m => {
+          if (m.category === 'backing') {
+            backingCount++;
+            if (backingCount === 2) {
+              result.push('Backing Vocals 1 & 2');
+            }
+          } else if (m.category === 'soloist') {
+            result.push(getDisplayRoleName(m));
+          } else {
+            result.push(m.role);
+          }
+        });
+        if (backingCount === 1) {
+          result.splice(1, 0, 'Backing Vocals');
+        }
+        return result.join(', ');
+      }
+
+      function formatBudgetDeltaLabel(clientTotal, targetBudget) {
+        const diff = targetBudget - clientTotal;
+        if (diff === 0) {
+          return { text: 'Exact match', tone: 'accent' };
+        }
+        if (diff > 0) {
+          return { text: `${formatINR(diff)} under budget`, tone: 'green' };
+        }
+        return { text: `+${formatINR(Math.abs(diff))} above budget`, tone: 'amber' };
       }
 
       // =========================================================================
-      // 5. ZERO-JUMP iOS SAFARI SCROLL STABILITY HELPER
+      // 5. SCROLL PRESERVATION & SMOOTH VIEWPORT CENTERING ON EXPAND
       // =========================================================================
       function preserveScrollAcrossUpdate(domMutatorFn) {
         const prevY = window.scrollY;
@@ -1602,6 +1785,45 @@
         requestAnimationFrame(() => {
           window.scrollTo({ top: prevY, behavior: 'instant' });
         });
+      }
+
+      function centerCardInViewport(cardEl) {
+        if (!cardEl) return;
+
+        // Wait for the CSS grid-template-rows animation (340ms) to finish expanding
+        // so the card's final bounding rect is accurate.
+        setTimeout(() => {
+          const headerEl = document.getElementById('topHeader');
+          const dockEl = document.getElementById('bottomDock');
+          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
+          const dockHeight = dockEl ? dockEl.getBoundingClientRect().height : 84;
+
+          const rect = cardEl.getBoundingClientRect();
+          const cardTopDoc = window.scrollY + rect.top;
+          const cardHeight = rect.height;
+
+          // Available unobstructed screen height between sticky header and floating bottom dock
+          const usableHeight = Math.max(240, window.innerHeight - headerHeight - dockHeight);
+
+          let targetScrollY;
+          if (cardHeight <= usableHeight) {
+            // Card fits completely inside usable area -> place its vertical center at the usable midpoint
+            const cardCenterDoc = cardTopDoc + cardHeight / 2;
+            const usableMidpointViewport = headerHeight + usableHeight / 2;
+            targetScrollY = cardCenterDoc - usableMidpointViewport;
+          } else {
+            // Card is taller than usable area -> align card top comfortably below sticky header
+            targetScrollY = cardTopDoc - headerHeight - 16;
+          }
+
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          targetScrollY = Math.min(maxScroll, Math.max(0, Math.round(targetScrollY)));
+
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: 'smooth'
+          });
+        }, 350);
       }
 
       let toastTimer = null;
@@ -1637,13 +1859,13 @@
           document.execCommand('copy');
           showToast(successMsg);
         } catch (err) {
-          showToast('Please select the proposal text to copy', '!');
+          showToast('Select proposal text to copy', '!');
         }
         document.body.removeChild(ta);
       }
 
       // =========================================================================
-      // 6. POST-COMMISSION BUDGET SOLVER & 3 CURATED RECOMMENDATIONS
+      // 6. BUDGET SOLVER & CLOSEST-BUDGET CATALOG MATCHING
       // =========================================================================
       function optimizeRosterForBudget(roster, targetClientBudget) {
         if (!roster || roster.length === 0) return [];
@@ -1660,9 +1882,9 @@
 
           const balancedClone = roster.map(m => ({
             ...m,
-            stepIndex: getStepIndexForPresetLevel(m.category, levelKey, leadFee)
+            stepIndex: getStepIndexForBalanceLevel(m.category, levelKey, leadFee)
           }));
-          alignEnsembleWithLeadVocalist(balancedClone);
+          alignMusiciansWithLeadVocals(balancedClone);
           return balancedClone;
         }
 
@@ -1673,14 +1895,13 @@
           stepIndex: m.held ? Number(m.stepIndex) : 0
         }));
 
-        alignEnsembleWithLeadVocalist(cloned);
+        alignMusiciansWithLeadVocals(cloned);
 
         const baseSum = getRosterSubtotal(cloned);
         if (budgetNetAllowance <= baseSum || applyCommissionMarkup(baseSum) > targetClientBudget) {
           return cloned;
         }
 
-        // Elevate Lead Vocalist first when not held so accompanying artists can rise in harmony
         const leadIdx = cloned.findIndex(m => m.category === 'lead');
         if (leadIdx !== -1 && !cloned[leadIdx].held) {
           for (let s = leadLadder.length - 1; s >= 1; s--) {
@@ -1695,13 +1916,12 @@
           }
         }
 
-        // Smoothly elevate unheld ensemble musicians within budget and aligned with Lead Vocalist
         let improved = true;
         let guard = 0;
         while (improved && guard < 180) {
           improved = false;
           guard++;
-          const leadBenchmarkFee = getLeadVocalFee(cloned);
+          const leadBenchmarkFee = getLeadVocalsFee(cloned);
           const currentSum = getRosterSubtotal(cloned);
           let bestIdx = -1;
           let bestNextStep = -1;
@@ -1737,21 +1957,14 @@
           }
         }
 
-        alignEnsembleWithLeadVocalist(cloned);
+        alignMusiciansWithLeadVocals(cloned);
         return cloned;
       }
 
       function evaluatePresetSimulation(preset) {
         if (state.ensembleBalanceLevel !== null) {
-          const clientTotal = getPresetClientPriceAtLevel(preset.members, state.ensembleBalanceLevel);
-          const leadFee = state.ensembleBalanceLevel === 'base'
-            ? leadLadder[0]
-            : state.ensembleBalanceLevel === 'mid'
-              ? leadLadder[1]
-              : state.ensembleBalanceLevel === 'senior'
-                ? leadLadder[2]
-                : leadLadder[3];
-          return { clientTotal, avgRatio: 0.5, leadFee };
+          const clientTotal = getPresetClientPriceAtBalanceLevel(preset.members, state.ensembleBalanceLevel);
+          return { clientTotal };
         }
 
         let simulated = preset.members.map(m => ({
@@ -1763,131 +1976,62 @@
         simulated = optimizeRosterForBudget(simulated, state.targetBudget);
         const netSum = getRosterSubtotal(simulated);
         const clientTotal = applyCommissionMarkup(netSum);
-        const avgRatio = simulated.reduce((sum, m) => {
-          const ladder = getLadderForCategory(m.category);
-          return sum + (ladder.length > 1 ? m.stepIndex / (ladder.length - 1) : 0);
-        }, 0) / simulated.length;
-        const leadFee = getLeadVocalFee(simulated);
-        return { simulated, netSum, clientTotal, avgRatio, leadFee };
+        return { clientTotal };
       }
 
-      function getDeduplicatedPoolForGenre(genre = state.genreFilter) {
+      function getGenreFilteredPool(genre = state.genreFilter) {
         if (genre !== 'All') {
           return ENSEMBLE_PRESETS.filter(p => p.genres.includes(genre));
         }
+        return ENSEMBLE_PRESETS;
+      }
 
-        const seenSignatures = new Map();
-        const deduped = [];
+      function getSortedCatalogMatches() {
+        const genrePool = getGenreFilteredPool(state.genreFilter);
+        const validSizes = new Set(genrePool.map(p => p.count));
 
-        ENSEMBLE_PRESETS.forEach(p => {
-          const sig = p.members.map(m => m.role).join('|');
-          if (!seenSignatures.has(sig)) {
-            const clone = { ...p, genres: [...p.genres] };
-            seenSignatures.set(sig, clone);
-            deduped.push(clone);
-          } else {
-            const existing = seenSignatures.get(sig);
-            p.genres.forEach(g => {
-              if (!existing.genres.includes(g)) existing.genres.push(g);
-            });
-          }
+        if (state.sizeFilter !== 'All' && !validSizes.has(Number(state.sizeFilter))) {
+          state.sizeFilter = 'All';
+        }
+
+        const filtered = state.sizeFilter === 'All'
+          ? genrePool
+          : genrePool.filter(p => p.count === Number(state.sizeFilter));
+
+        const evaluated = filtered.map(preset => {
+          const isSelected = !state.isCustomLineup && preset.id === state.selectedPresetId;
+          const sim = evaluatePresetSimulation(preset);
+          const clientTotal = isSelected ? getCurrentPriceInfo().clientTotal : sim.clientTotal;
+          const withinBudget = clientTotal <= state.targetBudget;
+          const absDelta = Math.abs(state.targetBudget - clientTotal);
+
+          return {
+            preset,
+            clientTotal,
+            withinBudget,
+            absDelta,
+            isSelected
+          };
         });
 
-        return deduped;
-      }
+        evaluated.sort((a, b) => {
+          if (a.withinBudget !== b.withinBudget) {
+            return a.withinBudget ? -1 : 1;
+          }
+          if (a.absDelta !== b.absDelta) {
+            return a.absDelta - b.absDelta;
+          }
+          if (b.preset.count !== a.preset.count) {
+            return b.preset.count - a.preset.count;
+          }
+          return a.preset.name.localeCompare(b.preset.name);
+        });
 
-      function scorePresetRecommended(preset, targetBudget) {
-        if (state.ensembleBalanceLevel !== null) {
-          const fixedPrice = getPresetClientPriceAtLevel(preset.members, state.ensembleBalanceLevel);
-          if (fixedPrice > targetBudget) return -1;
-          return 60 + (fixedPrice / targetBudget) * 40 + preset.count * 2;
-        }
-
-        const netBase = getPresetNetBase(preset.members);
-        const clientFloor = applyCommissionMarkup(netBase);
-        if (clientFloor > targetBudget) return -1;
-
-        const sim = evaluatePresetSimulation(preset);
-        if (sim.clientTotal > targetBudget) return -1;
-        const utilization = Math.min(1, sim.clientTotal / targetBudget);
-
-        let idealHeadcount = 2;
-        if (targetBudget >= 145000) idealHeadcount = 10;
-        else if (targetBudget >= 115000) idealHeadcount = 9;
-        else if (targetBudget >= 95000) idealHeadcount = 7;
-        else if (targetBudget >= 80000) idealHeadcount = 7;
-        else if (targetBudget >= 68000) idealHeadcount = 6;
-        else if (targetBudget >= 48000) idealHeadcount = 5;
-        else if (targetBudget >= 38000) idealHeadcount = 4;
-        else if (targetBudget >= 30000) idealHeadcount = 3;
-
-        const headcountDiff = Math.abs(preset.count - idealHeadcount);
-        const headcountScore = Math.max(0, 44 - headcountDiff * 10);
-        const qualityScore = (sim.leadFee / 15000) * 8 + sim.avgRatio * 22;
-        const dilutionPenalty = (preset.count >= 6 && sim.avgRatio < 0.12 && targetBudget < 85000) ? 38 : 0;
-        const utilizationScore = utilization * 26;
-
-        return headcountScore + qualityScore + utilizationScore - dilutionPenalty;
-      }
-
-      function getThreeCuratedChoices() {
-        const pool = getDeduplicatedPoolForGenre(state.genreFilter);
-        const fitting = pool
-          .map(p => ({
-            preset: p,
-            sim: evaluatePresetSimulation(p),
-            recScore: scorePresetRecommended(p, state.targetBudget)
-          }))
-          .filter(item => item.sim.clientTotal <= state.targetBudget);
-
-        if (fitting.length === 0) {
-          const lowest = [...pool].sort((a, b) => getPresetNetBase(a.members) - getPresetNetBase(b.members))[0];
-          return [{ preset: lowest || ENSEMBLE_PRESETS[0], tag: 'Starting Option' }];
-        }
-
-        const choices = [];
-        const usedIds = new Set();
-
-        // 1. Recommended
-        const recommendedSorted = [...fitting].sort((a, b) => b.recScore - a.recScore);
-        const recItem = recommendedSorted[0];
-        choices.push({ preset: recItem.preset, tag: 'Recommended' });
-        usedIds.add(recItem.preset.id);
-
-        // 2. Intimate · Senior Artists
-        const intimateCandidates = fitting
-          .filter(item => !usedIds.has(item.preset.id) && item.preset.count <= recItem.preset.count)
-          .sort((a, b) => {
-            const tierDiff = (b.sim.leadFee + b.sim.avgRatio * 30000) - (a.sim.leadFee + a.sim.avgRatio * 30000);
-            if (Math.abs(tierDiff) > 1000) return tierDiff;
-            return b.sim.clientTotal - a.sim.clientTotal;
-          });
-
-        const intimatePick = intimateCandidates[0] || recommendedSorted.find(item => !usedIds.has(item.preset.id));
-        if (intimatePick) {
-          choices.push({ preset: intimatePick.preset, tag: 'Intimate · Senior Artists' });
-          usedIds.add(intimatePick.preset.id);
-        }
-
-        // 3. Bigger Stage Sound
-        const biggerCandidates = fitting
-          .filter(item => !usedIds.has(item.preset.id))
-          .sort((a, b) => {
-            if (b.preset.count !== a.preset.count) return b.preset.count - a.preset.count;
-            return b.sim.clientTotal - a.sim.clientTotal;
-          });
-
-        const biggerPick = biggerCandidates[0];
-        if (biggerPick) {
-          choices.push({ preset: biggerPick.preset, tag: 'Bigger Stage Sound' });
-          usedIds.add(biggerPick.preset.id);
-        }
-
-        return choices;
+        return evaluated;
       }
 
       // =========================================================================
-      // 7. ROSTER & HOLD MUTATIONS
+      // 7. ROSTER & BALANCE MUTATIONS
       // =========================================================================
       function applyPreset(presetId, fitBudget = true) {
         const preset = ENSEMBLE_PRESETS.find(p => p.id === presetId) || ENSEMBLE_PRESETS[0];
@@ -1898,7 +2042,6 @@
           uid: 'artist_' + idx + '_' + Math.random().toString(36).slice(2, 7),
           role: m.role,
           category: m.category,
-          customInstrument: '',
           stepIndex: 0,
           held: false
         }));
@@ -1906,23 +2049,23 @@
         if (state.ensembleBalanceLevel !== null || fitBudget) {
           nextRoster = optimizeRosterForBudget(nextRoster, state.targetBudget);
         } else {
-          alignEnsembleWithLeadVocalist(nextRoster);
+          alignMusiciansWithLeadVocals(nextRoster);
         }
 
         state.roster = nextRoster;
         renderAll();
       }
 
-      function selectRecommendedForCurrentBudget() {
+      function syncSelectionToClosestMatch() {
         const hasHeld = state.roster.some(m => m.held);
         if (hasHeld) {
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
           return;
         }
-        const choices = getThreeCuratedChoices();
-        if (choices.length > 0) {
-          applyPreset(choices[0].preset.id, true);
+        const matches = getSortedCatalogMatches();
+        if (matches.length > 0) {
+          applyPreset(matches[0].preset.id, true);
         }
       }
 
@@ -1938,17 +2081,13 @@
           state.roster = optimizeRosterForBudget(state.roster, state.targetBudget);
           renderAll();
           const labelMap = { base: 'Base', mid: 'Mid', senior: 'Senior', peak: 'Peak' };
-          showToast(`Ensemble set to ${labelMap[levelValue]} tier`);
+          showToast(`Ensemble Balance set to ${labelMap[levelValue]}`);
         }
       }
 
       // =========================================================================
-      // 8. RENDERING
+      // 8. RENDERING (SCROLL-PRESERVED)
       // =========================================================================
-      function getActivePreset() {
-        return ENSEMBLE_PRESETS.find(p => p.id === state.selectedPresetId) || ENSEMBLE_PRESETS[0];
-      }
-
       function getCurrentPriceInfo() {
         const netSubtotal = getRosterSubtotal();
         const commInfo = calculateCommissionBreakdown(netSubtotal);
@@ -1960,6 +2099,27 @@
         };
       }
 
+      function getActivePreset() {
+        return ENSEMBLE_PRESETS.find(p => p.id === state.selectedPresetId) || ENSEMBLE_PRESETS[0];
+      }
+
+      function syncBrandUI() {
+        const cleanBrand = (state.brandName || '').trim();
+        const brandInput = document.getElementById('brandInput');
+        const clearBrandBtn = document.getElementById('clearBrandBtn');
+
+        if (document.activeElement !== brandInput) {
+          brandInput.value = state.brandName;
+        }
+
+        clearBrandBtn.classList.toggle('hidden', cleanBrand.length === 0);
+        clearBrandBtn.classList.toggle('inline-flex', cleanBrand.length > 0);
+
+        document.title = cleanBrand
+          ? `${cleanBrand} — Live Ensemble Configurator`
+          : 'Live Ensemble Configurator';
+      }
+
       function renderAll() {
         preserveScrollAcrossUpdate(() => {
           const dynamicFloor = getDynamicBudgetFloor();
@@ -1967,12 +2127,27 @@
             state.targetBudget = dynamicFloor;
           }
 
+          syncBrandUI();
+
+          // Sync Client View Mode Visibility
+          const clientViewBtn = document.getElementById('clientViewToggleBtn');
+          const clientViewLabel = document.getElementById('clientViewLabel');
+          const openRatesBtn = document.getElementById('openRatesBtn');
+          const internalBreakdownCard = document.getElementById('internalBreakdownCard');
+
+          clientViewBtn.setAttribute('aria-pressed', String(state.clientView));
+          clientViewLabel.textContent = state.clientView ? 'Advisor View' : 'Client View';
+          clientViewBtn.className = state.clientView
+            ? 'min-h-[42px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition inline-flex items-center gap-1.5'
+            : 'min-h-[42px] px-3 rounded-full hig-fill hover:opacity-80 active:scale-[0.98] text-xs font-semibold text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
+
+          openRatesBtn.classList.toggle('hidden', state.clientView);
+          internalBreakdownCard.classList.toggle('hidden', state.clientView);
+
           const count = state.roster.length;
+          const activePreset = getActivePreset();
           const priceInfo = getCurrentPriceInfo();
-          const netBase = getPresetNetBase(state.roster);
-          const startingForCurrentLineup = state.ensembleBalanceLevel !== null
-            ? getPresetClientPriceAtLevel(state.roster, state.ensembleBalanceLevel)
-            : applyCommissionMarkup(netBase);
+          const deltaLabel = formatBudgetDeltaLabel(priceInfo.clientTotal, state.targetBudget);
 
           // Step 1: Budget Card
           const slider = document.getElementById('budgetSlider');
@@ -1992,71 +2167,108 @@
               : 'budget-chip min-h-[44px] rounded-2xl hig-fill text-xs sm:text-sm font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums';
           });
 
-          // Single Concise Status Line
           const statusEl = document.getElementById('budgetStatusLine');
-          const diff = state.targetBudget - priceInfo.clientTotal;
-          if (state.targetBudget < startingForCurrentLineup) {
-            statusEl.textContent = `This ensemble begins at ${formatINR(startingForCurrentLineup)}`;
-            statusEl.className = 'text-xs sm:text-sm font-semibold text-[var(--amber)] mt-2';
-          } else if (diff === 0) {
-            statusEl.textContent = `Fits ${count}-piece ensemble · Exact budget match`;
-            statusEl.className = 'text-xs sm:text-sm font-medium text-hig-accent mt-2';
-          } else if (diff > 0) {
-            statusEl.textContent = `Fits ${count}-piece ensemble · ${formatINR(diff)} buffer`;
+          statusEl.textContent = `${activePreset.name} (${count}P) · ${deltaLabel.text}`;
+          if (deltaLabel.tone === 'accent') {
+            statusEl.className = 'text-xs sm:text-sm font-semibold text-hig-accent mt-2';
+          } else if (deltaLabel.tone === 'green') {
             statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--green)] mt-2';
           } else {
-            statusEl.textContent = `${count}-piece ensemble · ${formatINR(Math.abs(diff))} above budget`;
             statusEl.className = 'text-xs sm:text-sm font-medium text-[var(--amber)] mt-2';
           }
 
-          // Step 2: 3 Curated Ensemble Cards
-          renderCuratedCards();
-
-          // Step 3: Fine-Tune Artists & Tiers + Event Details & Quote Preview
+          renderSizePills();
+          renderCatalogMatches();
           renderFineTunePanel();
-          renderQuotePreview();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
 
-          // Persistent Liquid Glass Bottom Dock
-          const activePreset = getActivePreset();
-          const genreDisplay = state.genreFilter !== 'All'
-            ? state.genreFilter
-            : activePreset.genres.join(' · ');
-
+          // Bottom Dock
           document.getElementById('dockTotalDisplay').textContent = formatINR(priceInfo.clientTotal);
-          document.getElementById('dockSummaryDisplay').textContent =
-            `${count} ${count === 1 ? 'Artist' : 'Artists'} · ${genreDisplay}`;
+          document.getElementById('dockSummaryDisplay').textContent = `${activePreset.name} · ${count}P`;
         });
       }
 
-      function renderCuratedCards() {
-        const container = document.getElementById('curatedCardsContainer');
-        const choices = getThreeCuratedChoices();
+      function renderSizePills() {
+        const genrePool = getGenreFilteredPool(state.genreFilter);
+        const validSizes = new Set(genrePool.map(p => p.count));
+        const stripEl = document.getElementById('sizeSegments');
 
-        container.innerHTML = choices.map(({ preset, tag }) => {
-          const isSelected = !state.isCustomLineup && preset.id === state.selectedPresetId;
-          const livePrice = isSelected
-            ? getCurrentPriceInfo().clientTotal
-            : evaluatePresetSimulation(preset).clientTotal;
-          const genreTag = state.genreFilter === 'All' ? ` · ${preset.genres.join(' / ')}` : '';
+        const sizes = ['All', 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        stripEl.innerHTML = sizes.map(sz => {
+          const isAll = sz === 'All';
+          const isAvailable = isAll || validSizes.has(sz);
+          const isActive = String(state.sizeFilter) === String(sz);
+
+          return `
+            <button type="button" data-size="${sz}" role="tab" aria-selected="${isActive}"
+              ${!isAvailable ? 'disabled aria-disabled="true"' : ''}
+              class="size-seg shrink-0 min-h-[38px] px-3 rounded-full text-xs font-semibold tabular-nums transition ${
+                isActive
+                  ? 'bg-hig-accent text-white shadow-sm'
+                  : !isAvailable
+                    ? 'hig-fill text-hig-tertiary opacity-35 cursor-default'
+                    : 'hig-fill text-hig-secondary hover:text-hig-primary'
+              }">
+              ${isAll ? 'All Sizes' : `${sz}P`}
+            </button>
+          `;
+        }).join('');
+
+        stripEl.querySelectorAll('.size-seg').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            state.sizeFilter = btn.dataset.size;
+            state.showAllMatches = false;
+            syncSelectionToClosestMatch();
+          });
+        });
+      }
+
+      function renderCatalogMatches() {
+        const matches = getSortedCatalogMatches();
+        const totalMatches = matches.length;
+        const visibleCount = state.showAllMatches ? totalMatches : Math.min(4, totalMatches);
+        const visibleMatches = matches.slice(0, visibleCount);
+
+        const genreTitle = state.genreFilter === 'All' ? 'All Genres' : state.genreFilter;
+        const sizeTitle = state.sizeFilter === 'All' ? '' : ` · ${state.sizeFilter}P`;
+        document.getElementById('catalogSectionHeader').textContent =
+          `${genreTitle}${sizeTitle} · Sorted by Budget Match`;
+        document.getElementById('catalogCountLabel').textContent =
+          `Showing ${visibleCount} of ${totalMatches}`;
+
+        const container = document.getElementById('catalogCardsContainer');
+        container.innerHTML = visibleMatches.map(item => {
+          const { preset, clientTotal, isSelected } = item;
+          const delta = formatBudgetDeltaLabel(clientTotal, state.targetBudget);
           const instrumentList = formatPresetInstrumentList(preset.members);
+          const genreBadge = preset.genres.join(' · ');
+
+          const deltaBadgeClass = delta.tone === 'accent'
+            ? 'bg-hig-accent-soft text-hig-accent'
+            : delta.tone === 'green'
+              ? 'bg-[var(--green-soft)] text-[var(--green)]'
+              : 'bg-[var(--amber-soft)] text-[var(--amber)]';
 
           return `
             <button type="button" data-preset-id="${preset.id}"
-              class="curated-card w-full p-4 sm:p-5 rounded-3xl text-left transition shadow-sm block ${
+              class="catalog-card w-full p-4 sm:p-5 rounded-3xl text-left transition shadow-sm block ${
                 isSelected
                   ? 'bg-hig-accent-soft border-2 border-[var(--accent)]'
                   : 'hig-surface hover:opacity-90'
               }">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 ${
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${
                     isSelected ? 'bg-hig-accent text-white' : 'hig-fill text-hig-secondary'
-                  }">
-                    ${getChoiceBadgeIconSVG(tag)}
-                    <span>${tag} · ${preset.count} Artists${genreTag}</span>
+                  }">${preset.count}P · ${genreBadge}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${deltaBadgeClass}">
+                    ${delta.text}
                   </span>
                 </div>
-                <span class="text-lg sm:text-xl font-bold tabular-nums text-hig-primary shrink-0">${formatINR(livePrice)}</span>
+                <span class="text-lg sm:text-xl font-bold tabular-nums text-hig-primary shrink-0">${formatINR(clientTotal)}</span>
               </div>
 
               <div class="text-base sm:text-lg font-semibold text-hig-primary leading-snug mt-2">${preset.name}</div>
@@ -2065,16 +2277,34 @@
           `;
         }).join('');
 
-        container.querySelectorAll('.curated-card').forEach(btn => {
+        container.querySelectorAll('.catalog-card').forEach(btn => {
           btn.addEventListener('click', () => {
             applyPreset(btn.dataset.presetId, true);
           });
         });
+
+        const toggleBtn = document.getElementById('toggleShowAllBtn');
+        const toggleText = document.getElementById('toggleShowAllText');
+        const toggleChevron = document.getElementById('toggleShowAllChevron');
+        if (totalMatches > 4) {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.classList.add('inline-flex');
+          toggleBtn.setAttribute('aria-expanded', String(state.showAllMatches));
+          toggleChevron.classList.toggle('is-open', state.showAllMatches);
+          toggleText.textContent = state.showAllMatches
+            ? 'Show top 4 closest matches'
+            : `Show all ${totalMatches} matching lineups`;
+        } else {
+          toggleBtn.classList.add('hidden');
+          toggleBtn.classList.remove('inline-flex');
+        }
       }
 
       function renderFineTunePanel() {
-        const panel = document.getElementById('fineTunePanel');
-        panel.classList.toggle('hidden', !state.fineTuneExpanded);
+        const accordion = document.getElementById('fineTuneAccordion');
+        const chevron = document.getElementById('fineTuneChevron');
+        accordion.classList.toggle('is-open', state.fineTuneExpanded);
+        chevron.classList.toggle('is-open', state.fineTuneExpanded);
 
         const heldCount = state.roster.filter(m => m.held).length;
         const badge = document.getElementById('fineTuneBadge');
@@ -2083,23 +2313,22 @@
 
         if (state.ensembleBalanceLevel !== null) {
           const levelMap = { base: 'Base', mid: 'Mid', senior: 'Senior', peak: 'Peak' };
-          badge.textContent = `${levelMap[state.ensembleBalanceLevel]} Tier`;
+          badge.textContent = `${levelMap[state.ensembleBalanceLevel]} Balance`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `All ensemble musicians balanced at ${levelMap[state.ensembleBalanceLevel]} tier`;
+          subtitle.textContent = `Ensemble aligned at ${levelMap[state.ensembleBalanceLevel]} honorarium tier`;
         } else if (heldCount > 0) {
           badge.textContent = `${heldCount} Held`;
           badge.classList.remove('hidden');
-          subtitle.textContent = `${heldCount} ${heldCount === 1 ? 'artist' : 'artists'} held steady · Others fit budget`;
+          subtitle.textContent = `${heldCount} ${heldCount === 1 ? 'artist' : 'artists'} held · Remaining musicians fit budget`;
         } else {
           badge.classList.add('hidden');
-          subtitle.textContent = 'Personalize individual artist tiers or hold selections';
+          subtitle.textContent = 'Adjust individual musician honorariums or hold selections';
         }
 
         resetHoldsBtn.classList.toggle('hidden', heldCount === 0);
 
-        // Ensemble Balance Segmented Buttons
         document.querySelectorAll('.ensemble-balance-btn').forEach(btn => {
-          const val = btn.dataset.holdLevel;
+          const val = btn.dataset.balanceLevel;
           const isSelected = (val === 'auto' && state.ensembleBalanceLevel === null) ||
                              (val !== 'auto' && val === state.ensembleBalanceLevel);
           btn.className = isSelected
@@ -2107,7 +2336,7 @@
             : 'ensemble-balance-btn min-h-[44px] px-1 rounded-xl text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
         });
 
-        const leadFee = getLeadVocalFee();
+        const leadFee = getLeadVocalsFee();
         const rowsContainer = document.getElementById('artistRowsContainer');
 
         rowsContainer.innerHTML = state.roster.map((member, idx) => {
@@ -2133,7 +2362,7 @@
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-sm font-bold text-hig-primary tabular-nums">${formatINR(fee)}</span>
+                  ${state.clientView ? '' : `<span class="text-sm font-bold text-hig-primary tabular-nums">${formatINR(fee)}</span>`}
 
                   <button type="button" data-hold-uid="${member.uid}"
                     aria-pressed="${String(Boolean(member.held))}"
@@ -2152,34 +2381,51 @@
               </div>
 
               ${isSoloist ? `
-                <div>
-                  <input type="text" data-soloist-uid="${member.uid}"
-                    value="${member.customInstrument || ''}"
-                    placeholder="Specify solo instrument (e.g. Flute, Violin, Clarinet)"
-                    aria-label="Custom solo instrument"
-                    class="soloist-custom-input w-full min-h-[40px] px-3 rounded-xl hig-fill text-xs text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+                <div class="space-y-2 pt-0.5">
+                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    ${FEATURED_SOLOIST_OPTIONS.map(opt => {
+                      const activeSoloist = state.soloistChoice.trim().toLowerCase() === opt.toLowerCase();
+                      return `
+                        <button type="button" data-soloist-chip="${opt}"
+                          class="soloist-chip shrink-0 min-h-[34px] px-3 rounded-full text-xs font-medium transition ${
+                            activeSoloist
+                              ? 'bg-hig-accent text-white font-semibold'
+                              : 'hig-fill text-hig-secondary hover:text-hig-primary'
+                          }">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <input id="customSoloistInput" type="text"
+                    value="${state.soloistChoice}"
+                    placeholder="Or type custom featured soloist instrument"
+                    aria-label="Custom featured soloist instrument"
+                    class="w-full min-h-[42px] px-3.5 rounded-xl hig-fill text-xs sm:text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
                 </div>
               ` : ''}
 
-              <div role="group" aria-label="Honorarium tiers for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1 rounded-2xl hig-fill">
-                ${ladder.map((stepFee, stepIdx) => {
-                  const isActive = member.stepIndex === stepIdx;
-                  const isSteppedDown = !isLead && stepFee > leadFee;
-                  return `
-                    <button type="button" data-uid="${member.uid}" data-step="${stepIdx}"
-                      ${isSteppedDown ? 'disabled aria-disabled="true"' : ''}
-                      class="artist-tier-btn min-h-[44px] px-1 rounded-xl text-xs tabular-nums transition flex items-center justify-center ${
-                        isActive
-                          ? 'hig-surface text-hig-primary font-bold shadow-sm'
-                          : isSteppedDown
-                            ? 'opacity-30 cursor-default text-hig-tertiary'
-                            : 'text-hig-secondary hover:text-hig-primary font-medium'
-                      }">
-                      <span>${formatCompactINR(stepFee)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+              ${state.clientView ? '' : `
+                <div role="group" aria-label="Honorarium options for ${member.role}" class="grid ${gridColsClass} gap-1.5 p-1 rounded-2xl hig-fill">
+                  ${ladder.map((stepFee, stepIdx) => {
+                    const isActive = member.stepIndex === stepIdx;
+                    const isAlignedOption = !isLead && stepFee > leadFee;
+                    return `
+                      <button type="button" data-uid="${member.uid}" data-step="${stepIdx}"
+                        ${isAlignedOption ? 'disabled aria-disabled="true"' : ''}
+                        class="artist-tier-btn min-h-[44px] px-1 rounded-xl text-xs tabular-nums transition flex items-center justify-center ${
+                          isActive
+                            ? 'hig-surface text-hig-primary font-bold shadow-sm'
+                            : isAlignedOption
+                              ? 'opacity-30 cursor-default text-hig-tertiary'
+                              : 'text-hig-secondary hover:text-hig-primary font-medium'
+                        }">
+                        <span>${formatCompactINR(stepFee)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
             </div>
           `;
         }).join('');
@@ -2191,9 +2437,7 @@
             if (!target) return;
             const requestedStep = Number(btn.dataset.step);
             const ladder = getLadderForCategory(target.category);
-            const requestedFee = ladder[requestedStep];
-
-            if (target.category !== 'lead' && requestedFee > getLeadVocalFee()) {
+            if (target.category !== 'lead' && ladder[requestedStep] > getLeadVocalsFee()) {
               return;
             }
 
@@ -2202,7 +2446,7 @@
             target.held = true;
 
             if (target.category === 'lead') {
-              alignEnsembleWithLeadVocalist(state.roster);
+              alignMusiciansWithLeadVocals(state.roster);
             }
 
             renderAll();
@@ -2219,195 +2463,212 @@
           });
         });
 
-        rowsContainer.querySelectorAll('.soloist-custom-input').forEach(inp => {
-          inp.addEventListener('input', (e) => {
-            const target = state.roster.find(m => m.uid === inp.dataset.soloistUid);
-            if (!target) return;
-            target.customInstrument = e.target.value;
-            renderQuotePreview();
-          });
-          inp.addEventListener('blur', () => {
+        rowsContainer.querySelectorAll('.soloist-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.soloistChoice = chip.dataset.soloistChip;
             renderAll();
           });
         });
-      }
 
-      // =========================================================================
-      // 9. FULL CATALOG BOTTOM SHEET MODAL (2–10 ARTISTS)
-      // =========================================================================
-      function renderCatalogSheet() {
-        const pool = getDeduplicatedPoolForGenre(state.genreFilter);
-        const validSizes = Array.from(new Set(pool.map(p => p.count))).sort((a, b) => a - b);
-
-        if (state.catalogSizeFilter !== 'All' && !validSizes.includes(Number(state.catalogSizeFilter))) {
-          state.catalogSizeFilter = 'All';
+        const customSoloistInput = rowsContainer.querySelector('#customSoloistInput');
+        if (customSoloistInput) {
+          customSoloistInput.addEventListener('input', (e) => {
+            state.soloistChoice = e.target.value;
+            renderEventDetailsPanel();
+            renderInternalBreakdownPanel();
+            syncQuoteActions();
+          });
+          customSoloistInput.addEventListener('blur', () => {
+            renderAll();
+          });
         }
-
-        const genreLabel = state.genreFilter === 'All' ? 'All Genres' : state.genreFilter;
-        document.getElementById('catalogSubtitle').textContent = `${genreLabel} · Live post-commission quotes`;
-
-        const pillsEl = document.getElementById('catalogSizePills');
-        const allSizes = ['All', 2, 3, 4, 5, 6, 7, 8, 9, 10];
-        pillsEl.innerHTML = allSizes.map(size => {
-          const isAll = size === 'All';
-          const isAvailable = isAll || validSizes.includes(size);
-          const isActive = String(state.catalogSizeFilter) === String(size);
-          return `
-            <button type="button" data-cat-size="${size}" role="tab" aria-selected="${isActive}"
-              ${!isAvailable ? 'disabled aria-disabled="true"' : ''}
-              class="catalog-size-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold tabular-nums transition ${
-                isActive
-                  ? 'bg-hig-accent text-white shadow-sm'
-                  : !isAvailable
-                    ? 'hig-fill text-hig-tertiary opacity-35 cursor-default'
-                    : 'hig-fill text-hig-secondary hover:text-hig-primary'
-              }">
-              ${isAll ? 'All' : size}
-            </button>
-          `;
-        }).join('');
-
-        pillsEl.querySelectorAll('.catalog-size-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (btn.disabled) return;
-            state.catalogSizeFilter = btn.dataset.catSize;
-            renderCatalogSheet();
-          });
-        });
-
-        const visiblePresets = state.catalogSizeFilter === 'All'
-          ? pool
-          : pool.filter(p => p.count === Number(state.catalogSizeFilter));
-
-        const listEl = document.getElementById('catalogListContainer');
-        listEl.innerHTML = visiblePresets.map(preset => {
-          const isSelected = !state.isCustomLineup && preset.id === state.selectedPresetId;
-          const livePrice = isSelected
-            ? getCurrentPriceInfo().clientTotal
-            : evaluatePresetSimulation(preset).clientTotal;
-          const fitsBudget = livePrice <= state.targetBudget;
-          const genreBadge = state.genreFilter === 'All' ? ` · ${preset.genres.join(' / ')}` : '';
-
-          return `
-            <button type="button" data-preset-id="${preset.id}"
-              class="catalog-preset-btn w-full p-4 rounded-2xl text-left transition block ${
-                isSelected
-                  ? 'bg-hig-accent-soft border-2 border-[var(--accent)]'
-                  : 'hig-fill hover:opacity-85'
-              }">
-              <div class="flex items-start justify-between gap-3">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                  isSelected ? 'bg-hig-accent text-white' : 'hig-surface text-hig-secondary'
-                }">${preset.count} Artists${genreBadge}</span>
-                <span class="text-base sm:text-lg font-bold tabular-nums shrink-0 ${
-                  fitsBudget ? 'text-hig-primary' : 'text-[var(--amber)]'
-                }">${formatINR(livePrice)}</span>
-              </div>
-              <div class="text-sm sm:text-base font-semibold text-hig-primary leading-snug mt-2">${preset.name}</div>
-              <p class="text-xs text-hig-secondary mt-1 leading-relaxed">${formatPresetInstrumentList(preset.members)}</p>
-            </button>
-          `;
-        }).join('');
-
-        listEl.querySelectorAll('.catalog-preset-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            applyPreset(btn.dataset.presetId, true);
-            closeCatalogModal();
-          });
-        });
-      }
-
-      function openCatalogModal() {
-        state.catalogSizeFilter = 'All';
-        renderCatalogSheet();
-        const modal = document.getElementById('catalogModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeCatalogModal() {
-        const modal = document.getElementById('catalogModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
       }
 
       // =========================================================================
-      // 10. CLIENT PROPOSAL & INTERNAL SPLIT PREVIEW
+      // 9. CLIENT PROPOSAL & INTERNAL BREAKDOWN BUILDERS
       // =========================================================================
-      function buildQuoteText(format = state.quoteFormat) {
+      function buildClientProposalText() {
         const activePreset = getActivePreset();
         const title = state.isCustomLineup
           ? `${state.roster.length}-Piece Custom Ensemble`
           : activePreset.name;
-        const genreText = state.genreFilter !== 'All'
-          ? state.genreFilter
-          : activePreset.genres.join(' / ');
+        const genreText = activePreset.genres.join(' / ');
+        const { clientTotal } = getCurrentPriceInfo();
+        const cleanBrand = (state.brandName || '').trim();
 
-        const { netSubtotal, commission, clientTotal, commInfo } = getCurrentPriceInfo();
         const lines = [];
-
-        if (format === 'client') {
-          lines.push('MEHFIL PRODUCTIONS');
-          lines.push('Live Musical Ensemble Proposal');
-          lines.push('');
-          if (state.clientName.trim()) lines.push(`Prepared for: ${state.clientName.trim()}`);
-          if (state.eventDate.trim()) lines.push(`Event Date: ${state.eventDate.trim()}`);
-          if (state.venueCity.trim()) lines.push(`Venue / City: ${state.venueCity.trim()}`);
-          lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
-          lines.push('');
-          lines.push('Stage Lineup:');
-          state.roster.forEach(m => {
-            lines.push(`• ${getDisplayRoleName(m)}`);
-          });
-          lines.push('');
-          lines.push(`Total Performance Fee: ${formatINR(clientTotal)}`);
-          lines.push('');
-          lines.push('Note: Sound & PA production, outstation travel, accommodation, and applicable taxes are arranged separately unless specified.');
+        if (cleanBrand) {
+          lines.push(cleanBrand.toUpperCase());
+          lines.push('Live Performance Quotation');
         } else {
-          const effPctStr = commInfo.effectivePct.toFixed(2).replace(/\.00$/, '');
-          lines.push('MEHFIL PRODUCTIONS — INTERNAL SPLIT');
-          if (state.clientName.trim()) lines.push(`Client: ${state.clientName.trim()}`);
-          if (state.eventDate.trim()) lines.push(`Date: ${state.eventDate.trim()}`);
-          if (state.venueCity.trim()) lines.push(`Venue: ${state.venueCity.trim()}`);
-          lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
-          lines.push('');
-          lines.push('Net Artist Honorariums:');
-          state.roster.forEach((m, i) => {
-            const heldNote = m.held ? ' (Held)' : '';
-            lines.push(`${i + 1}. ${getDisplayRoleName(m)}${heldNote} — ${formatINR(getArtistFee(m))}`);
-          });
-          lines.push('');
-          lines.push(`Net Artist Subtotal: ${formatINR(netSubtotal)}`);
-          if (state.commissionMode === 'marginal') {
-            lines.push(`Agency Margin (Auto Marginal · ${effPctStr}% eff.): ${formatINR(commission)}`);
-            lines.push(`  • First ₹40,000 @ 10%: ${formatINR(commInfo.slab1)}`);
-            if (commInfo.slab2 > 0) lines.push(`  • ₹40,001–₹80,000 @ 15%: ${formatINR(commInfo.slab2)}`);
-            if (commInfo.slab3 > 0) lines.push(`  • Above ₹80,000 @ 20%: ${formatINR(commInfo.slab3)}`);
-          } else {
-            lines.push(`Agency Margin (Flat ${state.flatCommissionPct}%): ${formatINR(commission)}`);
-          }
-          lines.push(`Client Quote Total: ${formatINR(clientTotal)}`);
+          lines.push('LIVE PERFORMANCE QUOTATION');
+        }
+        lines.push('');
+        if (state.clientName.trim()) lines.push(`Prepared for: ${state.clientName.trim()}`);
+        if (state.showPreset) lines.push(`Show Format: ${state.showPreset}`);
+        if (state.eventDate.trim()) lines.push(`Event Date: ${state.eventDate.trim()}`);
+        if (state.venueCity.trim()) lines.push(`Venue / City: ${state.venueCity.trim()}`);
+        lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
+        lines.push('');
+        lines.push('Stage Lineup:');
+        state.roster.forEach(m => {
+          lines.push(`• ${getDisplayRoleName(m)}`);
+        });
+        lines.push('');
+        lines.push(`Performance Fee: ${formatINR(clientTotal)}`);
+        if (state.showPreset && SHOW_FORMAT_NOTES[state.showPreset]) {
+          lines.push(`Format Note: ${SHOW_FORMAT_NOTES[state.showPreset]}.`);
+        }
+        if (state.travelMode === 'outstation') {
+          lines.push('Travel & Stay: Outstation travel, accommodation, and local transfers billed separately.');
+        } else {
+          lines.push('Travel & Stay: Local Mumbai movement included; sound & PA production arranged separately unless specified.');
         }
 
         return lines.join('\n');
       }
 
-      function renderQuotePreview() {
-        const previewEl = document.getElementById('quoteLivePreviewText');
-        if (previewEl) {
-          previewEl.textContent = buildQuoteText(state.quoteFormat);
+      function buildInternalBreakdownText() {
+        const activePreset = getActivePreset();
+        const title = state.isCustomLineup
+          ? `${state.roster.length}-Piece Custom Ensemble`
+          : activePreset.name;
+        const genreText = activePreset.genres.join(' / ');
+        const { netSubtotal, commission, clientTotal, commInfo } = getCurrentPriceInfo();
+        const effPctStr = commInfo.effectivePct.toFixed(2).replace(/\.00$/, '');
+        const cleanBrand = (state.brandName || '').trim();
+
+        const lines = [];
+        lines.push(cleanBrand ? `${cleanBrand.toUpperCase()} — INTERNAL MARGIN BREAKDOWN` : 'INTERNAL MARGIN BREAKDOWN');
+        if (state.clientName.trim()) lines.push(`Client: ${state.clientName.trim()}`);
+        if (state.showPreset) lines.push(`Format: ${state.showPreset}`);
+        if (state.eventDate.trim()) lines.push(`Date: ${state.eventDate.trim()}`);
+        if (state.venueCity.trim()) lines.push(`Venue: ${state.venueCity.trim()}`);
+        lines.push(`Travel Zone: ${state.travelMode === 'outstation' ? 'Outstation' : 'Local · Mumbai'}`);
+        lines.push(`Ensemble: ${title} (${state.roster.length} Artists · ${genreText})`);
+        lines.push('');
+        lines.push('Net Artist Honorariums:');
+        state.roster.forEach((m, i) => {
+          const heldNote = m.held ? ' · Held' : '';
+          lines.push(`${i + 1}. ${getDisplayRoleName(m)}${heldNote} — ${formatINR(getArtistFee(m))}`);
+        });
+        lines.push('');
+        lines.push(`Net Artist Subtotal: ${formatINR(netSubtotal)}`);
+        if (state.commissionMode === 'marginal') {
+          lines.push(`Agency Margin (Auto Marginal · ${effPctStr}% eff.): ${formatINR(commission)}`);
+          lines.push(`  • First ₹40,000 @ 10%: ${formatINR(commInfo.slab1)}`);
+          if (commInfo.slab2 > 0) lines.push(`  • ₹40,001–₹80,000 @ 15%: ${formatINR(commInfo.slab2)}`);
+          if (commInfo.slab3 > 0) lines.push(`  • Above ₹80,000 @ 20%: ${formatINR(commInfo.slab3)}`);
+        } else {
+          lines.push(`Agency Margin (Flat ${state.flatCommissionPct}%): ${formatINR(commission)}`);
         }
+        lines.push(`Client Quote Total: ${formatINR(clientTotal)}`);
+        return lines.join('\n');
+      }
+
+      function renderEventDetailsPanel() {
+        const accordion = document.getElementById('eventDetailsAccordion');
+        const chevron = document.getElementById('eventPanelChevron');
+        accordion.classList.toggle('is-open', state.eventPanelExpanded);
+        chevron.classList.toggle('is-open', state.eventPanelExpanded);
+
+        document.querySelectorAll('.show-preset-chip').forEach(chip => {
+          const isSelected = chip.dataset.showPreset === state.showPreset;
+          chip.className = isSelected
+            ? 'show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition'
+            : 'show-preset-chip shrink-0 min-h-[38px] px-3 rounded-full hig-fill text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+        });
+
+        const isOutstation = state.travelMode === 'outstation';
+        const localBtn = document.getElementById('travelLocalBtn');
+        const outstationBtn = document.getElementById('travelOutstationBtn');
+
+        localBtn.setAttribute('aria-selected', String(!isOutstation));
+        localBtn.className = !isOutstation
+          ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
+          : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+
+        outstationBtn.setAttribute('aria-selected', String(isOutstation));
+        outstationBtn.className = isOutstation
+          ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
+          : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+
+        document.getElementById('clientQuotePreviewText').textContent = buildClientProposalText();
+      }
+
+      function renderInternalBreakdownPanel() {
+        const accordion = document.getElementById('internalBreakdownAccordion');
+        const chevron = document.getElementById('internalPanelChevron');
+        accordion.classList.toggle('is-open', state.internalPanelExpanded);
+        chevron.classList.toggle('is-open', state.internalPanelExpanded);
+
+        const { netSubtotal, commission, clientTotal } = getCurrentPriceInfo();
+        document.getElementById('internalBreakdownSubtitle').textContent =
+          `Net ${formatINR(netSubtotal)} · Margin ${formatINR(commission)} · Client ${formatINR(clientTotal)}`;
+        document.getElementById('internalBreakdownText').textContent = buildInternalBreakdownText();
+      }
+
+      function syncQuoteActions() {
+        const proposalText = buildClientProposalText();
+        const waLink = document.getElementById('whatsappQuoteLink');
+        waLink.href = 'https://wa.me/?text=' + encodeURIComponent(proposalText);
       }
 
       // =========================================================================
-      // 11. EVENT LISTENERS & NATIVE IOS SHARE
+      // 10. EVENT LISTENERS
       // =========================================================================
       function bindEvents() {
-        // Step 1: Client Budget Input, Slider & Quick Chips
+        // Obvious Top-Header Brand Entry Field
+        const brandInput = document.getElementById('brandInput');
+        const clearBrandBtn = document.getElementById('clearBrandBtn');
+
+        brandInput.addEventListener('input', (e) => {
+          state.brandName = e.target.value;
+          saveBrandNameToStorage(state.brandName);
+          syncBrandUI();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
+        });
+
+        brandInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            brandInput.blur();
+          }
+        });
+
+        brandInput.addEventListener('blur', () => {
+          state.brandName = (brandInput.value || '').trim();
+          saveBrandNameToStorage(state.brandName);
+          syncBrandUI();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
+        });
+
+        clearBrandBtn.addEventListener('click', () => {
+          state.brandName = '';
+          saveBrandNameToStorage('');
+          syncBrandUI();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
+          brandInput.focus();
+        });
+
+        // Client View Toggle
+        document.getElementById('clientViewToggleBtn').addEventListener('click', () => {
+          state.clientView = !state.clientView;
+          renderAll();
+          showToast(state.clientView ? 'Client View enabled' : 'Advisor View enabled');
+        });
+
+        // Step 1: Budget Input, Slider & Quick Chips
         function handleBudgetUpdate(rawAmount) {
           const dynamicFloor = getDynamicBudgetFloor();
           state.targetBudget = Math.max(dynamicFloor, Math.round(rawAmount));
-          selectRecommendedForCurrentBudget();
+          syncSelectionToClosestMatch();
         }
 
         document.getElementById('budgetSlider').addEventListener('input', (e) => {
@@ -2420,7 +2681,7 @@
           const numeric = digitsOnly ? Number(digitsOnly) : getDynamicBudgetFloor();
           state.targetBudget = Math.max(0, numeric);
           if (state.targetBudget >= getDynamicBudgetFloor()) {
-            selectRecommendedForCurrentBudget();
+            syncSelectionToClosestMatch();
           } else {
             renderAll();
           }
@@ -2430,7 +2691,7 @@
           const dynamicFloor = getDynamicBudgetFloor();
           if (state.targetBudget < dynamicFloor) {
             state.targetBudget = dynamicFloor;
-            selectRecommendedForCurrentBudget();
+            syncSelectionToClosestMatch();
           }
           budgetInput.value = formatIndianDigits(state.targetBudget);
         });
@@ -2441,43 +2702,48 @@
           });
         });
 
-        // Step 1: Genre Filter Pills
+        // Genre Filter Pills
         document.querySelectorAll('.genre-seg').forEach(btn => {
           btn.addEventListener('click', () => {
             state.genreFilter = btn.dataset.genre;
+            state.showAllMatches = false;
             document.querySelectorAll('.genre-seg').forEach(seg => {
               const active = seg.dataset.genre === state.genreFilter;
               seg.setAttribute('aria-selected', String(active));
               seg.className = active
-                ? 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5'
-                : 'genre-seg shrink-0 min-h-[44px] px-4 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
+                ? 'genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5'
+                : 'genre-seg shrink-0 min-h-[42px] px-3.5 rounded-full hig-fill text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition inline-flex items-center gap-1.5';
             });
-            selectRecommendedForCurrentBudget();
+            syncSelectionToClosestMatch();
           });
         });
 
-        // Step 2: Browse All Lineups & Sizes Modal
-        document.getElementById('openCatalogBtn').addEventListener('click', openCatalogModal);
-        document.getElementById('closeCatalogBtn').addEventListener('click', closeCatalogModal);
-        document.getElementById('catalogModal').addEventListener('click', (e) => {
-          if (e.target.id === 'catalogModal') closeCatalogModal();
+        // Step 2: Expand / Collapse All Matching Catalog Lineups
+        document.getElementById('toggleShowAllBtn').addEventListener('click', () => {
+          preserveScrollAcrossUpdate(() => {
+            state.showAllMatches = !state.showAllMatches;
+            renderCatalogMatches();
+          });
         });
 
-        // Step 3: Collapsible Card 1 — Fine-Tune Artists & Tiers
+        // Step 3 Panel 1: Customize Artist Tiers (Smooth Expand + Center Card on Open)
         const toggleFineTuneBtn = document.getElementById('toggleFineTuneBtn');
         toggleFineTuneBtn.addEventListener('click', (e) => {
           e.preventDefault();
+          const willExpand = !state.fineTuneExpanded;
           preserveScrollAcrossUpdate(() => {
-            state.fineTuneExpanded = !state.fineTuneExpanded;
-            toggleFineTuneBtn.setAttribute('aria-expanded', String(state.fineTuneExpanded));
-            document.getElementById('fineTuneChevron').style.transform = state.fineTuneExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+            state.fineTuneExpanded = willExpand;
+            toggleFineTuneBtn.setAttribute('aria-expanded', String(willExpand));
             renderFineTunePanel();
           });
+          if (willExpand) {
+            centerCardInViewport(document.getElementById('fineTuneCard'));
+          }
         });
 
         document.querySelectorAll('.ensemble-balance-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            setEnsembleBalanceLevel(btn.dataset.holdLevel);
+            setEnsembleBalanceLevel(btn.dataset.balanceLevel);
           });
         });
 
@@ -2488,65 +2754,93 @@
           showToast('All holds released');
         });
 
-        // Step 3: Collapsible Card 2 — Event Details & Quote Preview
-        const toggleQuotePanelBtn = document.getElementById('toggleQuotePanelBtn');
-        toggleQuotePanelBtn.addEventListener('click', (e) => {
+        // Step 3 Panel 2: Event Details & Quote Preview (Smooth Expand + Center Card on Open)
+        const toggleEventPanelBtn = document.getElementById('toggleEventPanelBtn');
+        toggleEventPanelBtn.addEventListener('click', (e) => {
           e.preventDefault();
+          const willExpand = !state.eventPanelExpanded;
           preserveScrollAcrossUpdate(() => {
-            state.quotePanelExpanded = !state.quotePanelExpanded;
-            toggleQuotePanelBtn.setAttribute('aria-expanded', String(state.quotePanelExpanded));
-            document.getElementById('quotePreviewPanel').classList.toggle('hidden', !state.quotePanelExpanded);
-            document.getElementById('quotePanelChevron').style.transform = state.quotePanelExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
-            renderQuotePreview();
+            state.eventPanelExpanded = willExpand;
+            toggleEventPanelBtn.setAttribute('aria-expanded', String(willExpand));
+            renderEventDetailsPanel();
           });
+          if (willExpand) {
+            centerCardInViewport(document.getElementById('eventDetailsCard'));
+          }
+        });
+
+        document.querySelectorAll('.show-preset-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.showPreset;
+            state.showPreset = state.showPreset === val ? '' : val;
+            renderEventDetailsPanel();
+            renderInternalBreakdownPanel();
+            syncQuoteActions();
+          });
+        });
+
+        document.getElementById('travelLocalBtn').addEventListener('click', () => {
+          state.travelMode = 'local';
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
+        });
+
+        document.getElementById('travelOutstationBtn').addEventListener('click', () => {
+          state.travelMode = 'outstation';
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
         });
 
         document.getElementById('clientNameInput').addEventListener('input', (e) => {
           state.clientName = e.target.value;
-          renderQuotePreview();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
         });
 
         document.getElementById('eventDateInput').addEventListener('input', (e) => {
           state.eventDate = e.target.value;
-          renderQuotePreview();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
         });
 
         document.getElementById('venueCityInput').addEventListener('input', (e) => {
           state.venueCity = e.target.value;
-          renderQuotePreview();
+          renderEventDetailsPanel();
+          renderInternalBreakdownPanel();
+          syncQuoteActions();
         });
 
-        const clientModeBtn = document.getElementById('quoteModeClientBtn');
-        const internalModeBtn = document.getElementById('quoteModeInternalBtn');
-
-        function setQuoteFormat(fmt) {
+        // Step 3 Panel 3: Internal Margin Breakdown (Smooth Expand + Center Card on Open)
+        const toggleInternalPanelBtn = document.getElementById('toggleInternalPanelBtn');
+        toggleInternalPanelBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const willExpand = !state.internalPanelExpanded;
           preserveScrollAcrossUpdate(() => {
-            state.quoteFormat = fmt;
-            const isClient = fmt === 'client';
-            clientModeBtn.setAttribute('aria-selected', String(isClient));
-            clientModeBtn.className = isClient
-              ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
-              : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
-
-            internalModeBtn.setAttribute('aria-selected', String(!isClient));
-            internalModeBtn.className = !isClient
-              ? 'min-h-[38px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
-              : 'min-h-[38px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
-
-            renderQuotePreview();
+            state.internalPanelExpanded = willExpand;
+            toggleInternalPanelBtn.setAttribute('aria-expanded', String(willExpand));
+            renderInternalBreakdownPanel();
           });
-        }
+          if (willExpand) {
+            centerCardInViewport(document.getElementById('internalBreakdownCard'));
+          }
+        });
 
-        clientModeBtn.addEventListener('click', () => setQuoteFormat('client'));
-        internalModeBtn.addEventListener('click', () => setQuoteFormat('internal'));
+        document.getElementById('copyInternalBtn').addEventListener('click', () => {
+          copyTextSafe(buildInternalBreakdownText(), 'Internal breakdown copied');
+        });
 
-        // Persistent Liquid Glass Dock: Share & Copy
+        // Bottom Dock: Share & Copy Quote
         document.getElementById('shareQuoteBtn').addEventListener('click', async () => {
-          const text = buildQuoteText(state.quoteFormat);
+          const text = buildClientProposalText();
+          const cleanBrand = (state.brandName || '').trim();
           if (navigator.share) {
             try {
               await navigator.share({
-                title: 'Mehfil Productions — Live Ensemble Proposal',
+                title: cleanBrand ? `${cleanBrand} — Live Performance Quotation` : 'Live Performance Quotation',
                 text: text
               });
             } catch (err) {
@@ -2560,11 +2854,10 @@
         });
 
         document.getElementById('copyQuoteBtn').addEventListener('click', () => {
-          const msg = state.quoteFormat === 'client' ? 'Client Proposal copied' : 'Internal Split copied';
-          copyTextSafe(buildQuoteText(state.quoteFormat), msg);
+          copyTextSafe(buildClientProposalText(), 'Client quote copied');
         });
 
-        // Rates & Margin Bottom Sheet Modal
+        // Rate Settings Modal
         const ratesModal = document.getElementById('ratesModal');
         const modalCommInput = document.getElementById('modalCommissionInput');
         const marginalBtn = document.getElementById('commModeMarginalBtn');
@@ -2655,7 +2948,7 @@
           saveLeadLadderToStorage();
           saveCommissionSettingsToStorage();
           state.targetBudget = Math.max(getDynamicBudgetFloor(), state.targetBudget);
-          selectRecommendedForCurrentBudget();
+          syncSelectionToClosestMatch();
           showToast('Default rates restored');
         });
 
@@ -2679,8 +2972,8 @@
           saveLeadLadderToStorage();
 
           state.targetBudget = Math.max(getDynamicBudgetFloor(), state.targetBudget);
-          alignEnsembleWithLeadVocalist(state.roster);
-          selectRecommendedForCurrentBudget();
+          alignMusiciansWithLeadVocals(state.roster);
+          syncSelectionToClosestMatch();
 
           ratesModal.classList.add('hidden');
           ratesModal.classList.remove('flex');
@@ -2691,7 +2984,7 @@
       window.addEventListener('DOMContentLoaded', () => {
         ROLE_LADDERS.lead = leadLadder;
         bindEvents();
-        selectRecommendedForCurrentBudget();
+        syncSelectionToClosestMatch();
       });
     })();
   </script>
