@@ -26,7 +26,7 @@
     };
   </script>
   <style>
-    /* Apple Human Interface Guidelines Semantic Tokens */
+    /* Apple Human Interface Guidelines Semantic Palette */
     :root {
       --bg-grouped: #f5f5f7;
       --bg-surface: #ffffff;
@@ -236,7 +236,7 @@
       class="grid grid-cols-4 p-1 rounded-2xl hig-secondary">
       <button type="button" data-genre="All" role="tab" aria-selected="true"
         class="genre-seg min-h-[38px] px-1.5 rounded-xl text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
-        All Styles
+        All
       </button>
       <button type="button" data-genre="Sufi & Ghazal" role="tab" aria-selected="false"
         class="genre-seg min-h-[38px] px-1.5 rounded-xl text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
@@ -252,8 +252,8 @@
       </button>
     </div>
 
-    <!-- Primary Unified Control Card: Budget, Stage Size & Overall Artist Level -->
-    <section aria-label="Budget, Stage Size and Artist Level Controls" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+    <!-- Primary Unified Control Card: Budget, Stage Size & Tier Fixer -->
+    <section aria-label="Budget, Stage Size and Tier Fixer Controls" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
 
       <!-- Control 1: Client Budget -->
       <div class="p-4 sm:p-6 hig-hairline-b space-y-3">
@@ -262,7 +262,7 @@
             <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Client Budget</span>
             <div class="flex items-center gap-2 mt-1 flex-wrap">
               <span id="budgetHeroDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</span>
-              <span id="budgetVariancePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--green-soft)] text-[var(--green)] whitespace-nowrap">₹3,400 under</span>
+              <span id="budgetVariancePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--green-soft)] text-[var(--green)] whitespace-nowrap">Within Budget</span>
             </div>
           </div>
 
@@ -277,12 +277,12 @@
 
         <!-- Quick Budget Presets -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" id="minFloorChip" data-budget="20700" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹20.7k</button>
-          <button type="button" data-budget="35000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹35k</button>
-          <button type="button" data-budget="60000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹60k</button>
+          <button type="button" id="minFloorChip" data-budget="20700" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹20.7k Floor</button>
+          <button type="button" data-budget="50000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹50k</button>
           <button type="button" data-budget="100000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition tabular-nums">₹1L</button>
-          <button type="button" data-budget="175000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹1.75L</button>
-          <button type="button" data-budget="300000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹3L</button>
+          <button type="button" data-budget="150000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹1.5L</button>
+          <button type="button" data-budget="250000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹2.5L</button>
+          <button type="button" data-budget="400000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹4L</button>
         </div>
 
         <div>
@@ -322,7 +322,7 @@
           <!-- Populated dynamically -->
         </div>
 
-        <!-- Calm Inline Floor Notice (shown only if locked stage size exceeds current budget) -->
+        <!-- Calm Inline Floor Notice -->
         <div id="floorWarningBanner" class="hidden rounded-2xl p-3.5 bg-[var(--amber-soft)] border border-amber-500/25 space-y-2.5">
           <p id="floorWarningText" class="text-xs font-medium text-hig-primary leading-relaxed">
             Starts at ₹27,600 for 2 artists on stage.
@@ -340,47 +340,53 @@
         </div>
       </div>
 
-      <!-- Control 3: 4-Step Overall Artist Level Selector -->
+      <!-- Control 3: Ensemble-Level Tier Fixer (Auto + Fixed Tier 1..4) -->
       <div class="p-4 sm:p-6 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Overall Artist Level</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Tier Fixer</span>
+              <span id="tierFixerStatusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent whitespace-nowrap">
+                Auto Budget Fit
+              </span>
+            </div>
             <p id="overallLevelSummary" class="text-xs font-medium text-hig-secondary mt-0.5">
-              Balanced to budget · Lead Tier 2
+              Lead Tier 2 (Standard) · Automatically matched to budget
             </p>
           </div>
-          <button id="autoBalanceBtn" type="button"
-            class="min-h-[32px] px-3 rounded-full bg-hig-accent-soft text-hig-accent text-xs font-semibold hover:opacity-85 active:scale-[0.98] transition shrink-0">
-            Auto-Fit
-          </button>
         </div>
 
-        <div role="group" aria-label="Overall Artist Level" class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl hig-secondary">
-          <button type="button" data-tier="1" class="master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
+        <!-- 5-Step Segmented Selector: Auto | Tier 1 | Tier 2 | Tier 3 | Tier 4 -->
+        <div role="group" aria-label="Ensemble Tier Fixer" class="grid grid-cols-5 gap-1 p-1 rounded-2xl hig-secondary">
+          <button type="button" data-lock-tier="auto" class="tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
+            <span class="text-xs font-semibold leading-tight">Auto</span>
+            <span class="text-[9px] opacity-80 leading-tight mt-0.5">Budget Fit</span>
+          </button>
+          <button type="button" data-lock-tier="1" class="tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
             <span class="text-xs font-semibold leading-tight">Tier 1</span>
-            <span class="text-[10px] opacity-80 leading-tight mt-0.5">Emerging</span>
+            <span class="text-[9px] opacity-80 leading-tight mt-0.5">Emerging</span>
           </button>
-          <button type="button" data-tier="2" class="master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
+          <button type="button" data-lock-tier="2" class="tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
             <span class="text-xs font-semibold leading-tight">Tier 2</span>
-            <span class="text-[10px] opacity-80 leading-tight mt-0.5">Standard</span>
+            <span class="text-[9px] opacity-80 leading-tight mt-0.5">Standard</span>
           </button>
-          <button type="button" data-tier="3" class="master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
+          <button type="button" data-lock-tier="3" class="tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
             <span class="text-xs font-semibold leading-tight">Tier 3</span>
-            <span class="text-[10px] opacity-80 leading-tight mt-0.5">Senior</span>
+            <span class="text-[9px] opacity-80 leading-tight mt-0.5">Senior</span>
           </button>
-          <button type="button" data-tier="4" class="master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
+          <button type="button" data-lock-tier="4" class="tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center transition flex flex-col items-center justify-center">
             <span class="text-xs font-semibold leading-tight">Tier 4</span>
-            <span class="text-[10px] opacity-80 leading-tight mt-0.5">Signature</span>
+            <span class="text-[9px] opacity-80 leading-tight mt-0.5">Signature</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Best-Fit Recommendations & Full Lineup Catalog -->
+    <!-- Curated Top-3 Recommendations & Full Catalog -->
     <section aria-label="Recommended Ensembles" class="space-y-2">
       <div class="flex items-center justify-between px-1 gap-2">
         <h2 id="recommendationsHeading" class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">
-          Best-Fit Options for ₹1,00,000
+          Recommended for ₹1,00,000
         </h2>
         <button id="toggleAllLineupsBtn" type="button" aria-expanded="false"
           class="text-xs font-semibold text-hig-accent hover:underline min-h-[32px] shrink-0">
@@ -393,22 +399,23 @@
       </div>
     </section>
 
-    <!-- Progressive Disclosure 1: Customize Individual Artist Levels -->
+    <!-- Progressive Disclosure 1: Customize Artist Levels & Per-Artist Pin Locks -->
     <section aria-label="Selected Ensemble Lineup" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
       <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h2 id="activeEnsembleHeading" class="text-base sm:text-lg font-semibold text-hig-primary leading-snug">Sufi-Fusion Quintet</h2>
             <span id="customLineupTag" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent">Custom</span>
+            <span id="pinnedCountBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">1 Pinned</span>
           </div>
           <p id="activeEnsembleSubheading" class="text-xs text-hig-secondary mt-0.5 leading-relaxed">
-            5 artists on stage · Fine-tune individual artist levels
+            5 artists on stage · Pin individual artist tiers or fit unlocked to budget
           </p>
         </div>
 
         <button id="toggleCustomizeBtn" type="button" aria-expanded="false"
           class="min-h-[42px] px-4 rounded-full bg-hig-accent-soft text-hig-accent text-xs sm:text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition self-start sm:self-auto shrink-0">
-          Customize Individual Artist Levels
+          Customize Artist Levels
         </button>
       </div>
 
@@ -417,8 +424,25 @@
         <div id="compactChipsRow" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Expanded Per-Artist Tier Editor -->
+      <!-- Expanded Per-Artist Tier Editor with Lock Pins -->
       <div id="expandedRosterEditor" class="hidden hig-hairline-t">
+        <!-- Pin Controls Toolbar -->
+        <div class="px-4 sm:px-6 py-3 hig-secondary hig-hairline-b flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-medium text-hig-secondary">
+            Pin any artist to hold their tier fixed while balancing budget
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="unpinAllBtn" type="button"
+              class="hidden min-h-[34px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-secondary hover:text-hig-primary transition">
+              Unpin All
+            </button>
+            <button id="fitUnlockedBtn" type="button"
+              class="min-h-[34px] px-3.5 rounded-full bg-hig-accent text-white text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition">
+              Fit Unlocked to Budget
+            </button>
+          </div>
+        </div>
+
         <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
           <!-- Populated dynamically -->
         </div>
@@ -455,7 +479,7 @@
         class="w-full min-h-[58px] px-4 sm:px-6 flex items-center justify-between gap-3 text-left hover:opacity-85 transition">
         <div class="min-w-0">
           <span class="text-sm sm:text-base font-semibold text-hig-primary block">Event Details & Quote Preview</span>
-          <span class="text-xs text-hig-secondary block mt-0.5">Client name, venue, logistics, GST & proposal preview</span>
+          <span class="text-xs text-hig-secondary block mt-0.5">Event name, venue, sound, logistics, GST & proposal format</span>
         </div>
         <span id="quotePreviewChevron" class="text-hig-secondary text-lg transition-transform duration-200 shrink-0">⌄</span>
       </button>
@@ -495,7 +519,7 @@
           </div>
         </div>
 
-        <!-- Client Proposal vs. Internal Breakdown Segmented Control -->
+        <!-- Client Proposal vs. Internal Cost Breakdown Toggle -->
         <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-hig-tertiary">Preview Format</span>
           <div role="tablist" aria-label="Proposal format" class="grid grid-cols-2 p-1 rounded-xl hig-secondary">
@@ -545,29 +569,29 @@
     </div>
   </footer>
 
-  <!-- Rate Settings Bottom Sheet Modal (4-Tier Matrix + Agency Commission %) -->
+  <!-- Rate Settings Bottom Sheet Modal (4-Tier Matrix + Agency Commission >= 5%) -->
   <div id="rateMatrixModal" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle"
     class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
     <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="rateModalTitle" class="text-lg font-bold text-hig-primary">Rate Settings</h2>
-          <p class="text-xs text-hig-secondary mt-0.5">Net artist tier payouts (INR) and booking commission.</p>
+          <p class="text-xs text-hig-secondary mt-0.5">Net artist tier payouts (INR) and agency booking commission.</p>
         </div>
         <button id="closeRateModalBtn" type="button" aria-label="Close rate settings"
           class="w-9 h-9 rounded-full hig-secondary text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold shrink-0">✕</button>
       </div>
 
-      <!-- Agency Booking Commission (No 0% Direct Option) -->
+      <!-- Agency Booking Commission (Minimum 5%, Default 15%, No 0% Direct option) -->
       <div class="p-4 rounded-2xl hig-secondary space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="text-sm font-semibold text-hig-primary block">Booking Commission</span>
-            <span class="text-[11px] text-hig-tertiary block">Added on top of net artist payouts</span>
+            <span class="text-sm font-semibold text-hig-primary block">Agency Commission</span>
+            <span class="text-[11px] text-hig-tertiary block">Added on top of net artist payouts (min 5%)</span>
           </div>
           <div class="relative shrink-0" style="width: 88px;">
-            <input id="modalCommissionInput" type="number" min="1" max="50" step="1" value="15"
-              aria-label="Booking commission percentage"
+            <input id="modalCommissionInput" type="number" min="5" max="50" step="1" value="15"
+              aria-label="Agency commission percentage"
               class="w-full min-h-[40px] pl-3 pr-7 rounded-xl hig-surface text-right text-sm font-bold text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-hig-tertiary text-xs font-semibold pointer-events-none">%</span>
           </div>
@@ -675,7 +699,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. DEFAULT 4-TIER RATE MATRIX & ENSEMBLE CATALOG (1 TO 12+ ARTISTS)
+      // 1. DEFAULT 4-TIER RATE MATRIX & 27 ENSEMBLE PRESETS (1 TO 12+ ARTISTS)
       // =========================================================================
       const DEFAULT_RATE_MATRIX = {
         lead: { 1: 18000, 2: 45000, 3: 100000, 4: 200000 },
@@ -1123,6 +1147,7 @@
         selectedPresetId: 'quintet-sufi-fusion',
         isCustomLineup: false,
         showAllLineups: false,
+        ensembleLockedTier: null, // null = Auto Budget Fit, or 1 | 2 | 3 | 4
         roster: [],
         rosterExpanded: false,
         quotePreviewExpanded: false,
@@ -1139,10 +1164,10 @@
       // =========================================================================
       function loadCommissionPct() {
         try {
-          const saved = localStorage.getItem('mehfil_commission_pct_v3');
+          const saved = localStorage.getItem('mehfil_commission_pct_v4');
           if (saved !== null) {
             const parsed = Number(saved);
-            if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 50) {
+            if (!Number.isNaN(parsed) && parsed >= 5 && parsed <= 50) {
               return parsed;
             }
           }
@@ -1154,19 +1179,19 @@
 
       function saveCommissionPctToStorage(pct) {
         try {
-          localStorage.setItem('mehfil_commission_pct_v3', String(pct));
+          localStorage.setItem('mehfil_commission_pct_v4', String(pct));
         } catch (e) {
           console.warn('Unable to save commission setting:', e);
         }
       }
 
       function applyCommissionMarkup(netArtistAmount, pct = state.commissionPct) {
-        const cleanPct = Math.max(1, Number(pct) || 15);
+        const cleanPct = Math.max(5, Number(pct) || 15);
         return Math.round(netArtistAmount * (1 + cleanPct / 100));
       }
 
       function getMaxNetArtistBudget(clientBudget, pct = state.commissionPct) {
-        const cleanPct = Math.max(1, Number(pct) || 15);
+        const cleanPct = Math.max(5, Number(pct) || 15);
         return Math.floor(clientBudget / (1 + cleanPct / 100));
       }
 
@@ -1196,7 +1221,7 @@
 
       function loadRateMatrix() {
         try {
-          const saved = localStorage.getItem('mehfil_rate_matrix_v5');
+          const saved = localStorage.getItem('mehfil_rate_matrix_v6');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && parsed.lead && parsed.instrumentalist && parsed.backing) {
@@ -1211,7 +1236,7 @@
 
       function saveRateMatrixToStorage() {
         try {
-          localStorage.setItem('mehfil_rate_matrix_v5', JSON.stringify(rateMatrix));
+          localStorage.setItem('mehfil_rate_matrix_v6', JSON.stringify(rateMatrix));
         } catch (e) {
           console.warn('Unable to save rate matrix:', e);
         }
@@ -1249,6 +1274,14 @@
           max += Number(cat[4]) || 0;
         });
         return { min, max };
+      }
+
+      function getPresetClientPriceAtTier(members, tier) {
+        const net = members.reduce((sum, m) => {
+          const cat = rateMatrix[m.category] || rateMatrix.instrumentalist;
+          return sum + (Number(cat[tier]) || 0);
+        }, 0);
+        return applyCommissionMarkup(net);
       }
 
       let toastTimer = null;
@@ -1290,20 +1323,44 @@
       }
 
       // =========================================================================
-      // 4. REALISTIC BEST-FIT SCORING & BUDGET OPTIMIZER
+      // 4. PIN-AWARE BUDGET SOLVER & QUALITY-BALANCED RECOMMENDATION ENGINE
       // =========================================================================
+      /**
+       * Optimizes artist tiers around any pinned/locked artists while:
+       * 1. Respecting Ensemble-Level Tier Lock (if state.ensembleLockedTier is set)
+       * 2. Preserving per-artist pinned tiers (m.pinned === true)
+       * 3. Strictly honoring supportingTier <= leadTier at all times
+       */
       function optimizeTiersForBudget(roster, targetClientBudget) {
         if (!roster || roster.length === 0) return [];
+
+        // If Ensemble-Level Tier Lock is active, every artist sits at that fixed tier
+        if (state.ensembleLockedTier !== null) {
+          const fixedTier = Number(state.ensembleLockedTier);
+          const lockedClone = roster.map(m => ({ ...m, tier: fixedTier }));
+          enforceLeadSingerCeiling(lockedClone);
+          return lockedClone;
+        }
+
         const maxNetBudget = getMaxNetArtistBudget(targetClientBudget, state.commissionPct);
-        const cloned = roster.map(m => ({ ...m, tier: 1 }));
-        const floorSum = getRosterSubtotal(cloned);
-        if (maxNetBudget <= floorSum) {
+
+        // Start unlocked artists at Tier 1 while keeping pinned artists at their pinned tier
+        const cloned = roster.map(m => ({
+          ...m,
+          tier: m.pinned ? Number(m.tier) : 1
+        }));
+
+        // Enforce Lead Singer ceiling immediately (if Lead is pinned at T2, supporting artists cannot exceed T2)
+        enforceLeadSingerCeiling(cloned);
+
+        const baseSum = getRosterSubtotal(cloned);
+        if (maxNetBudget <= baseSum) {
           return cloned;
         }
 
-        // Upgrade Lead Vocalist first so supporting artists can rise underneath
+        // If Lead Vocalist is unlocked, upgrade Lead Vocalist first so supporting artists can rise underneath
         const leadIdx = cloned.findIndex(m => m.category === 'lead');
-        if (leadIdx !== -1) {
+        if (leadIdx !== -1 && !cloned[leadIdx].pinned) {
           for (let t = 4; t >= 2; t--) {
             const currentSum = getRosterSubtotal(cloned);
             const currentFee = getArtistFee(cloned[leadIdx]);
@@ -1315,10 +1372,10 @@
           }
         }
 
-        // Step up artist tiers greedily while strictly respecting supportingTier <= leadTier
+        // Greedily raise unlocked artists without exceeding maxNetBudget or Lead Vocalist's tier
         let improved = true;
         let guard = 0;
-        while (improved && guard < 120) {
+        while (improved && guard < 140) {
           improved = false;
           guard++;
           const leadCeiling = getLeadSingerTier(cloned);
@@ -1329,6 +1386,7 @@
 
           for (let i = 0; i < cloned.length; i++) {
             const m = cloned[i];
+            if (m.pinned) continue;
             const maxAllowed = m.category === 'lead' ? 4 : leadCeiling;
             if (m.tier >= maxAllowed) continue;
 
@@ -1358,10 +1416,23 @@
       }
 
       function evaluatePresetSimulation(preset) {
+        if (state.ensembleLockedTier !== null) {
+          const fixedTier = Number(state.ensembleLockedTier);
+          const simulated = preset.members.map(m => ({
+            role: m.role,
+            category: m.category,
+            tier: fixedTier
+          }));
+          const netSum = getRosterSubtotal(simulated);
+          const clientTotal = applyCommissionMarkup(netSum);
+          return { simulated, netSum, clientTotal, avgTier: fixedTier, leadTier: fixedTier };
+        }
+
         let simulated = preset.members.map(m => ({
           role: m.role,
           category: m.category,
-          tier: 1
+          tier: 1,
+          pinned: false
         }));
         simulated = optimizeTiersForBudget(simulated, state.targetBudget);
         const netSum = getRosterSubtotal(simulated);
@@ -1373,11 +1444,18 @@
 
       /**
        * Realistic Quality-Balanced Fit Score:
-       * Penalizes oversized ensembles (like 11- or 12-piece bands) that are forced
-       * down to all-Tier-1 on a ₹1,00,000 budget, favoring well-balanced 4- to 6-artist
-       * ensembles where the Lead Vocalist and musicians sit at realistic tiers (Tier 2+).
+       * Respects locked ensemble tier if set; otherwise avoids recommending
+       * diluted all-Tier-1 11/12-piece bands on mid budgets, favoring balanced
+       * ensembles where Lead Vocalist and musicians sit at realistic tiers.
        */
       function scorePresetRealism(preset, targetBudget) {
+        if (state.ensembleLockedTier !== null) {
+          const fixedPrice = getPresetClientPriceAtTier(preset.members, state.ensembleLockedTier);
+          if (fixedPrice > targetBudget) return -1;
+          const utilization = fixedPrice / targetBudget;
+          return 60 + utilization * 40 + preset.count * 2;
+        }
+
         const netBounds = getPresetBounds(preset.members);
         const clientFloor = applyCommissionMarkup(netBounds.min);
         if (clientFloor > targetBudget) return -1;
@@ -1385,8 +1463,6 @@
         const sim = evaluatePresetSimulation(preset);
         const utilization = Math.min(1, sim.clientTotal / targetBudget);
 
-        // Ideal headcount scales realistically with budget:
-        // ~₹20.7k -> 1 | ~₹35k -> 2–3 | ~₹60k -> 3–4 | ~₹1L -> 5 | ~₹1.75L -> 6–7 | ~₹3L+ -> 8–12
         let idealHeadcount = 1;
         if (targetBudget >= 320000) idealHeadcount = 10;
         else if (targetBudget >= 230000) idealHeadcount = 8;
@@ -1398,8 +1474,6 @@
 
         const headcountDiff = Math.abs(preset.count - idealHeadcount);
         const headcountScore = Math.max(0, 42 - headcountDiff * 11);
-
-        // Reward higher Lead Vocalist & musician quality tiers; penalize diluted all-T1 large bands
         const qualityScore = sim.leadTier * 12 + sim.avgTier * 14;
         const dilutionPenalty = (preset.count >= 6 && sim.avgTier < 1.35) ? 45 : 0;
         const utilizationScore = utilization * 25;
@@ -1429,6 +1503,14 @@
       }
 
       function selectBestPresetForBudget(targetBudget) {
+        // If user has pinned individual artists on a custom/edited lineup, preserve their pinned tiers
+        const hasPinnedArtists = state.roster.some(m => m.pinned);
+        if (hasPinnedArtists) {
+          state.roster = optimizeTiersForBudget(state.roster, targetBudget);
+          renderAll();
+          return;
+        }
+
         const chosen = findBestFittingPreset(targetBudget);
         if (chosen) {
           applyPreset(chosen.id, true);
@@ -1449,7 +1531,6 @@
         const results = [];
         const usedIds = new Set();
 
-        // 1. Primary Best-Fit Match
         const topPick = scored[0].preset;
         results.push({
           preset: topPick,
@@ -1457,7 +1538,6 @@
         });
         usedIds.add(topPick.id);
 
-        // 2. Alternative Style or Slightly Larger Ensemble within realistic range
         const secondPick = scored.find(item =>
           !usedIds.has(item.preset.id) &&
           item.preset.genre !== topPick.genre &&
@@ -1472,7 +1552,6 @@
           usedIds.add(secondPick.preset.id);
         }
 
-        // 3. Intimate / Higher-Artist-Tier Alternative
         const intimatePick = scored.find(item =>
           !usedIds.has(item.preset.id) &&
           item.preset.count < topPick.count &&
@@ -1482,7 +1561,7 @@
         if (intimatePick) {
           results.push({
             preset: intimatePick.preset,
-            badge: 'Higher Artist Tier'
+            badge: state.ensembleLockedTier !== null ? 'Compact Lineup' : 'Higher Artist Tier'
           });
           usedIds.add(intimatePick.preset.id);
         }
@@ -1491,7 +1570,7 @@
       }
 
       // =========================================================================
-      // 5. ROSTER MUTATIONS
+      // 5. ROSTER & TIER FIXER MUTATIONS
       // =========================================================================
       function applyPreset(presetId, fitBudget = true) {
         const preset = ENSEMBLE_PRESETS.find(p => p.id === presetId) || ENSEMBLE_PRESETS[0];
@@ -1502,10 +1581,13 @@
           uid: 'artist_' + idx + '_' + Math.random().toString(36).slice(2, 7),
           role: m.role,
           category: m.category,
-          tier: 1
+          tier: state.ensembleLockedTier !== null ? Number(state.ensembleLockedTier) : 1,
+          pinned: false
         }));
 
-        if (fitBudget) {
+        if (state.ensembleLockedTier !== null) {
+          enforceLeadSingerCeiling(nextRoster);
+        } else if (fitBudget) {
           nextRoster = optimizeTiersForBudget(nextRoster, state.targetBudget);
         } else {
           enforceLeadSingerCeiling(nextRoster);
@@ -1524,12 +1606,23 @@
         }
       }
 
-      function setAllArtistsTier(tier) {
-        state.roster.forEach(m => {
-          m.tier = tier;
-        });
-        enforceLeadSingerCeiling(state.roster);
-        renderAll();
+      function setEnsembleTierFixer(lockValue) {
+        if (lockValue === 'auto') {
+          state.ensembleLockedTier = null;
+          state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          renderAll();
+          showToast('Tier Fixer set to Auto Budget Fit');
+        } else {
+          const fixedTier = Number(lockValue);
+          state.ensembleLockedTier = fixedTier;
+          state.roster.forEach(m => {
+            m.tier = fixedTier;
+            m.pinned = false;
+          });
+          enforceLeadSingerCeiling(state.roster);
+          renderAll();
+          showToast(`Fixed all artists to Tier ${fixedTier} (${TIER_LEVEL_NAMES[fixedTier]})`);
+        }
       }
 
       function addArtistToRoster(roleName, category) {
@@ -1547,12 +1640,17 @@
         }
 
         const leadCeiling = getLeadSingerTier(state.roster);
+        const initialTier = state.ensembleLockedTier !== null
+          ? Number(state.ensembleLockedTier)
+          : Math.min(2, leadCeiling);
+
         state.isCustomLineup = true;
         state.roster.push({
           uid: 'artist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           role: roleName,
           category: category,
-          tier: Math.min(2, leadCeiling)
+          tier: initialTier,
+          pinned: false
         });
 
         state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
@@ -1595,9 +1693,11 @@
         const count = state.roster.length;
         const grandInfo = getGrandTotalInfo();
         const netBounds = getPresetBounds(state.roster);
-        const clientMinFloor = applyCommissionMarkup(netBounds.min);
+        const clientMinFloor = state.ensembleLockedTier !== null
+          ? getPresetClientPriceAtTier(state.roster, state.ensembleLockedTier)
+          : applyCommissionMarkup(netBounds.min);
 
-        // 1. Update dynamic budget floor controls
+        // 1. Dynamic budget floor controls
         const slider = document.getElementById('budgetSlider');
         slider.min = String(dynamicFloor);
         slider.value = String(Math.min(650000, Math.max(dynamicFloor, state.targetBudget)));
@@ -1605,7 +1705,7 @@
 
         const minFloorChip = document.getElementById('minFloorChip');
         minFloorChip.dataset.budget = String(dynamicFloor);
-        minFloorChip.textContent = formatCompactINR(dynamicFloor);
+        minFloorChip.textContent = `${formatCompactINR(dynamicFloor)} Floor`;
 
         document.getElementById('budgetHeroDisplay').textContent = formatINR(state.targetBudget);
         const budgetInput = document.getElementById('budgetInput');
@@ -1620,21 +1720,21 @@
             : 'budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums';
         });
 
-        // Crisp single-line status pill
+        // Variance Pill
         const delta = grandInfo.clientPerformanceFee - state.targetBudget;
         const variancePill = document.getElementById('budgetVariancePill');
         if (delta === 0) {
-          variancePill.textContent = 'Exact match';
+          variancePill.textContent = 'Exact Match';
           variancePill.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent whitespace-nowrap';
         } else if (delta < 0) {
-          variancePill.textContent = `${formatINR(Math.abs(delta))} under`;
+          variancePill.textContent = `Within Budget · ${formatINR(Math.abs(delta))} under`;
           variancePill.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--green-soft)] text-[var(--green)] whitespace-nowrap';
         } else {
-          variancePill.textContent = `${formatINR(delta)} over`;
+          variancePill.textContent = `Over Budget · +${formatINR(delta)}`;
           variancePill.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)] whitespace-nowrap';
         }
 
-        // 2. Stage Size Hero, Pill Strip & Calm Inline Floor Notice
+        // 2. Stage Size Hero, Pill Strip & Floor Notice
         document.getElementById('artistCountHero').textContent = `${count} ${count === 1 ? 'Artist' : 'Artists'}`;
         document.getElementById('artistEnsembleForm').textContent = STAGE_FORM_NAMES[count] || 'Custom Ensemble';
 
@@ -1646,9 +1746,15 @@
 
         if (state.targetBudget < clientMinFloor) {
           const bestFit = findBestFittingPreset(state.targetBudget);
-          const bestFitPrice = applyCommissionMarkup(getPresetBounds(bestFit.members).min);
+          const bestFitPrice = state.ensembleLockedTier !== null
+            ? getPresetClientPriceAtTier(bestFit.members, state.ensembleLockedTier)
+            : applyCommissionMarkup(getPresetBounds(bestFit.members).min);
+
+          const tierNote = state.ensembleLockedTier !== null
+            ? ` at fixed Tier ${state.ensembleLockedTier}`
+            : '';
           document.getElementById('floorWarningText').textContent =
-            `${count} ${count === 1 ? 'artist' : 'artists'} on stage starts at ${formatINR(clientMinFloor)}.`;
+            `${count} ${count === 1 ? 'artist' : 'artists'} on stage${tierNote} requires ${formatINR(clientMinFloor)}.`;
           fallbackBtn.textContent = `Switch to ${bestFit.name} (${formatINR(bestFitPrice)})`;
           raiseBudgetBtn.textContent = `Set Budget to ${formatINR(clientMinFloor)}`;
           floorBanner.classList.remove('hidden');
@@ -1656,19 +1762,33 @@
           floorBanner.classList.add('hidden');
         }
 
-        // 3. Overall Artist Level 4-Step Selector
+        // 3. Ensemble-Level Tier Fixer UI
         const leadTier = getLeadSingerTier();
-        const uniformTier = state.roster.every(m => m.tier === state.roster[0].tier) ? state.roster[0].tier : null;
-        document.getElementById('overallLevelSummary').textContent = uniformTier
-          ? `Uniform Tier ${uniformTier} (${TIER_LEVEL_NAMES[uniformTier]})`
-          : `Lead Tier ${leadTier} (${TIER_LEVEL_NAMES[leadTier]}) · Mixed artist levels`;
+        const pinnedCount = state.roster.filter(m => m.pinned).length;
+        const statusBadge = document.getElementById('tierFixerStatusBadge');
+        const summaryLine = document.getElementById('overallLevelSummary');
 
-        document.querySelectorAll('.master-detent-btn').forEach(btn => {
-          const t = Number(btn.dataset.tier);
-          const isMatch = uniformTier === t || (!uniformTier && leadTier === t);
-          btn.className = isMatch
-            ? 'master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center hig-surface text-hig-primary shadow-sm transition flex flex-col items-center justify-center'
-            : 'master-detent-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center text-hig-secondary hover:text-hig-primary transition flex flex-col items-center justify-center';
+        if (state.ensembleLockedTier !== null) {
+          statusBadge.textContent = `Fixed · Tier ${state.ensembleLockedTier}`;
+          statusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)] whitespace-nowrap';
+          summaryLine.textContent = `All artists held at Tier ${state.ensembleLockedTier} (${TIER_LEVEL_NAMES[state.ensembleLockedTier]})`;
+        } else if (pinnedCount > 0) {
+          statusBadge.textContent = `${pinnedCount} Artist ${pinnedCount === 1 ? 'Pin' : 'Pins'} Active`;
+          statusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)] whitespace-nowrap';
+          summaryLine.textContent = `Lead Tier ${leadTier} (${TIER_LEVEL_NAMES[leadTier]}) · Unlocked artists fit budget`;
+        } else {
+          statusBadge.textContent = 'Auto Budget Fit';
+          statusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent whitespace-nowrap';
+          summaryLine.textContent = `Lead Tier ${leadTier} (${TIER_LEVEL_NAMES[leadTier]}) · Scales automatically with budget`;
+        }
+
+        document.querySelectorAll('.tier-fixer-btn').forEach(btn => {
+          const val = btn.dataset.lockTier;
+          const isSelected = (val === 'auto' && state.ensembleLockedTier === null) ||
+                             (val !== 'auto' && Number(val) === state.ensembleLockedTier);
+          btn.className = isSelected
+            ? 'tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center hig-surface text-hig-primary shadow-sm transition flex flex-col items-center justify-center'
+            : 'tier-fixer-btn min-h-[44px] px-1 py-1.5 rounded-xl text-center text-hig-secondary hover:text-hig-primary transition flex flex-col items-center justify-center';
         });
 
         renderEnsembleCards();
@@ -1712,22 +1832,16 @@
         }
       }
 
-      /**
-       * Full-width stacked mobile card layout:
-       * Top row: Badge/Tag + Exact Calculated Live Price (never squeezes titles)
-       * Middle row: Full-width Ensemble Title + Checkmark
-       * Bottom row: Full-width single-line subtitle (no mid-word ellipsis on 375px screens)
-       */
       function renderEnsembleCards() {
         const container = document.getElementById('ensembleCardsContainer');
         const heading = document.getElementById('recommendationsHeading');
         const toggleBtn = document.getElementById('toggleAllLineupsBtn');
 
         toggleBtn.setAttribute('aria-expanded', String(state.showAllLineups));
-        toggleBtn.textContent = state.showAllLineups ? 'Show best-fit picks' : 'See all lineups';
+        toggleBtn.textContent = state.showAllLineups ? 'Show top picks' : 'See all lineups';
 
         if (!state.showAllLineups) {
-          heading.textContent = `Best-Fit Options for ${formatINR(state.targetBudget)}`;
+          heading.textContent = `Recommended for ${formatINR(state.targetBudget)}`;
           const curated = getCuratedRecommendations();
 
           container.innerHTML = curated.map(({ preset, badge }) => {
@@ -1807,10 +1921,19 @@
           ? `${state.roster.length}-Piece Custom Ensemble`
           : (activePreset ? activePreset.name : 'Live Ensemble');
 
+        const pinnedCount = state.roster.filter(m => m.pinned).length;
+
         document.getElementById('activeEnsembleHeading').textContent = title;
         document.getElementById('customLineupTag').classList.toggle('hidden', !state.isCustomLineup);
+
+        const pinnedBadge = document.getElementById('pinnedCountBadge');
+        pinnedBadge.classList.toggle('hidden', pinnedCount === 0);
+        pinnedBadge.textContent = `${pinnedCount} Pinned`;
+
+        document.getElementById('unpinAllBtn').classList.toggle('hidden', pinnedCount === 0);
+
         document.getElementById('activeEnsembleSubheading').textContent =
-          `${state.roster.length} ${state.roster.length === 1 ? 'artist' : 'artists'} on stage · Fine-tune individual artist levels`;
+          `${state.roster.length} ${state.roster.length === 1 ? 'artist' : 'artists'} on stage · Pin individual artist tiers or fit unlocked to budget`;
 
         const leadTier = getLeadSingerTier();
 
@@ -1820,12 +1943,13 @@
 
         document.getElementById('compactChipsRow').innerHTML = state.roster.map(m => `
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hig-secondary text-xs font-medium text-hig-primary">
+            ${m.pinned ? '<span class="text-[var(--amber)] text-[10px]" aria-label="Pinned">●</span>' : ''}
             <span>${m.role}</span>
             <span class="text-hig-accent font-semibold">T${m.tier}</span>
           </span>
         `).join('');
 
-        // Expanded Per-Artist Tier Editor
+        // Expanded Per-Artist Tier Editor with Lock Pins
         const expandedEl = document.getElementById('expandedRosterEditor');
         expandedEl.classList.toggle('hidden', !state.rosterExpanded);
 
@@ -1847,8 +1971,28 @@
                   }">${roleTag}</span>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-sm font-bold text-hig-primary tabular-nums">${formatINR(fee)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-sm font-bold text-hig-primary tabular-nums mr-1">${formatINR(fee)}</span>
+
+                  <!-- Per-Artist Pin / Lock Button -->
+                  <button type="button" data-pin-uid="${member.uid}"
+                    aria-pressed="${String(Boolean(member.pinned))}"
+                    aria-label="${member.pinned ? 'Unpin tier for' : 'Pin tier for'} ${member.role}"
+                    title="${member.pinned ? 'Tier pinned (click to unpin)' : 'Pin this artist tier'}"
+                    class="pin-artist-btn h-8 px-2.5 rounded-full text-[11px] font-semibold flex items-center gap-1 transition ${
+                      member.pinned
+                        ? 'bg-[var(--amber-soft)] text-[var(--amber)]'
+                        : 'hig-secondary text-hig-secondary hover:text-hig-primary'
+                    }">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      ${member.pinned
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />'
+                        : '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />'
+                      }
+                    </svg>
+                    <span>${member.pinned ? 'Pinned' : 'Pin'}</span>
+                  </button>
+
                   <button type="button" data-remove-uid="${member.uid}" aria-label="Remove ${member.role}"
                     class="remove-artist-btn w-8 h-8 rounded-full hig-secondary text-hig-tertiary hover:text-rose-500 text-xs font-semibold flex items-center justify-center transition">
                     ✕
@@ -1881,6 +2025,7 @@
           `;
         }).join('');
 
+        // Tier selection per artist (automatically pins that artist & clears ensemble-wide lock)
         rowsContainer.querySelectorAll('.artist-detent-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             if (btn.disabled) return;
@@ -1893,12 +2038,25 @@
               return;
             }
 
+            state.ensembleLockedTier = null;
             target.tier = requestedTier;
+            target.pinned = true;
 
             if (target.category === 'lead') {
               enforceLeadSingerCeiling(state.roster);
             }
 
+            renderAll();
+          });
+        });
+
+        // Per-Artist Pin toggle
+        rowsContainer.querySelectorAll('.pin-artist-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.roster.find(m => m.uid === btn.dataset.pinUid);
+            if (!target) return;
+            state.ensembleLockedTier = null;
+            target.pinned = !target.pinned;
             renderAll();
           });
         });
@@ -1909,7 +2067,7 @@
       }
 
       // =========================================================================
-      // 7. EVENT INVITATION STYLE CLIENT PROPOSAL & INTERNAL BREAKDOWN
+      // 7. CLIENT PROPOSAL & INTERNAL COST BREAKDOWN
       // =========================================================================
       function buildRolledUpLineupBullets() {
         const bullets = [];
@@ -1970,7 +2128,8 @@
           lines.push('');
           lines.push('Net Artist Payouts:');
           state.roster.forEach((m, i) => {
-            lines.push(`${i + 1}. ${m.role} (Tier ${m.tier} · ${TIER_LEVEL_NAMES[m.tier]}) — ${formatINR(getArtistFee(m))}`);
+            const pinNote = m.pinned ? ' · Pinned' : '';
+            lines.push(`${i + 1}. ${m.role} (Tier ${m.tier} · ${TIER_LEVEL_NAMES[m.tier]}${pinNote}) — ${formatINR(getArtistFee(m))}`);
           });
           lines.push('');
           lines.push(`Net Artist Subtotal: ${formatINR(artistNetSubtotal)}`);
@@ -1978,7 +2137,7 @@
           lines.push(`Client Performance Fee: ${formatINR(clientPerformanceFee)}`);
           lines.push(`Client Budget: ${formatINR(state.targetBudget)} (${
             delta === 0
-              ? 'Exact match'
+              ? 'Exact Match'
               : delta < 0
                 ? `${formatINR(Math.abs(delta))} under`
                 : `${formatINR(delta)} over`
@@ -2057,13 +2216,16 @@
 
         // Floor Warning Action Buttons
         document.getElementById('switchToFittingFallbackBtn').addEventListener('click', () => {
-          selectBestPresetForBudget(state.targetBudget);
+          state.roster.forEach(m => { m.pinned = false; });
+          const chosen = findBestFittingPreset(state.targetBudget);
+          applyPreset(chosen.id, true);
           showToast('Updated to best-fitting ensemble');
         });
 
         document.getElementById('matchBudgetToFloorBtn').addEventListener('click', () => {
-          const bounds = getPresetBounds(state.roster);
-          const clientFloor = applyCommissionMarkup(bounds.min);
+          const clientFloor = state.ensembleLockedTier !== null
+            ? getPresetClientPriceAtTier(state.roster, state.ensembleLockedTier)
+            : applyCommissionMarkup(getPresetBounds(state.roster).min);
           state.targetBudget = clientFloor;
           state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
           renderAll();
@@ -2079,16 +2241,10 @@
           selectBestPresetForCount(Math.min(12, state.roster.length + 1));
         });
 
-        // Overall Artist Level 4-Step Buttons & Auto-Fit
-        document.getElementById('autoBalanceBtn').addEventListener('click', () => {
-          state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
-          renderAll();
-          showToast('Artist levels matched to budget');
-        });
-
-        document.querySelectorAll('.master-detent-btn').forEach(btn => {
+        // Ensemble-Level Tier Fixer Buttons
+        document.querySelectorAll('.tier-fixer-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            setAllArtistsTier(Number(btn.dataset.tier));
+            setEnsembleTierFixer(btn.dataset.lockTier);
           });
         });
 
@@ -2098,13 +2254,28 @@
           renderEnsembleCards();
         });
 
-        // Progressive Disclosure 1: Customize Individual Artist Levels
+        // Progressive Disclosure 1: Customize Artist Levels
         const toggleCustomizeBtn = document.getElementById('toggleCustomizeBtn');
         toggleCustomizeBtn.addEventListener('click', () => {
           state.rosterExpanded = !state.rosterExpanded;
           toggleCustomizeBtn.setAttribute('aria-expanded', String(state.rosterExpanded));
-          toggleCustomizeBtn.textContent = state.rosterExpanded ? 'Done' : 'Customize Individual Artist Levels';
+          toggleCustomizeBtn.textContent = state.rosterExpanded ? 'Done' : 'Customize Artist Levels';
           renderActiveRoster();
+        });
+
+        // Fit Unlocked to Budget & Unpin All
+        document.getElementById('fitUnlockedBtn').addEventListener('click', () => {
+          state.ensembleLockedTier = null;
+          state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          renderAll();
+          showToast('Unlocked artists fitted to budget');
+        });
+
+        document.getElementById('unpinAllBtn').addEventListener('click', () => {
+          state.roster.forEach(m => { m.pinned = false; });
+          state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          renderAll();
+          showToast('All artist pins cleared');
         });
 
         // Add Artist
@@ -2211,7 +2382,7 @@
         }
 
         modalCommInput.addEventListener('input', (e) => {
-          const val = Math.min(50, Math.max(1, Math.round(Number(e.target.value) || 15)));
+          const val = Math.min(50, Math.max(5, Math.round(Number(e.target.value) || 15)));
           syncModalCommChips(val);
         });
 
@@ -2261,7 +2432,7 @@
         });
 
         document.getElementById('saveRatesBtn').addEventListener('click', () => {
-          const nextComm = Math.min(50, Math.max(1, Math.round(Number(modalCommInput.value) || 15)));
+          const nextComm = Math.min(50, Math.max(5, Math.round(Number(modalCommInput.value) || 15)));
           state.commissionPct = nextComm;
           saveCommissionPctToStorage(nextComm);
 
