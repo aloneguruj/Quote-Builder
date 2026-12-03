@@ -31,15 +31,18 @@
       --bg-grouped: #f5f5f7;
       --bg-surface: #ffffff;
       --bg-secondary: #f2f2f7;
-      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-glass: rgba(255, 255, 255, 0.82);
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
       --text-tertiary: #86868b;
       --hairline: rgba(60, 60, 67, 0.14);
       --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --accent-soft: rgba(0, 113, 227, 0.10);
-      --track-bg: rgba(120, 120, 128, 0.20);
+      --accent-soft: rgba(0, 113, 227, 0.11);
+      --green: #248a3d;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --amber: #b25000;
+      --amber-soft: rgba(255, 159, 10, 0.16);
+      --track-bg: rgba(120, 120, 128, 0.22);
       --thumb-bg: #ffffff;
       --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.25);
     }
@@ -49,14 +52,17 @@
         --bg-grouped: #000000;
         --bg-surface: #1c1c1e;
         --bg-secondary: #2c2c2e;
-        --bg-glass: rgba(28, 28, 30, 0.78);
+        --bg-glass: rgba(28, 28, 30, 0.82);
         --text-primary: #f5f5f7;
         --text-secondary: #a1a1a6;
         --text-tertiary: #8e8e93;
         --hairline: rgba(255, 255, 255, 0.13);
         --accent: #0a84ff;
-        --accent-hover: #409cff;
-        --accent-soft: rgba(10, 132, 255, 0.16);
+        --accent-soft: rgba(10, 132, 255, 0.18);
+        --green: #30d158;
+        --green-soft: rgba(48, 209, 88, 0.18);
+        --amber: #ff9f0a;
+        --amber-soft: rgba(255, 159, 10, 0.18);
         --track-bg: rgba(120, 120, 128, 0.36);
         --thumb-bg: #ffffff;
         --thumb-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
@@ -92,10 +98,6 @@
 
     .hig-hairline-t {
       border-top: 1px solid var(--hairline);
-    }
-
-    .hig-hairline {
-      border: 1px solid var(--hairline);
     }
 
     .text-hig-primary { color: var(--text-primary); }
@@ -182,7 +184,6 @@
       transform: translateX(20px);
     }
 
-    /* Clean Horizontal Scroll Strip */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -200,7 +201,7 @@
       <div class="flex items-center gap-2 shrink-0">
         <button id="openRateMatrixBtn" type="button"
           class="min-h-[44px] px-3.5 rounded-full hig-secondary hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-medium text-hig-primary transition flex items-center gap-1.5">
-          <span>Rate Tiers</span>
+          <span>Rate Sheet</span>
         </button>
       </div>
     </div>
@@ -215,51 +216,67 @@
     </div>
   </div>
 
-  <!-- Main Single-Column Precision Instrument Layout -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+  <!-- Main Single-Column Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-5">
 
-    <!-- Segmented Genre Filter (iOS Segmented Control) -->
-    <div class="flex items-center justify-between gap-3 flex-wrap">
-      <div id="genreSegments" role="tablist" aria-label="Ensemble style"
-        class="inline-flex p-1 rounded-xl hig-secondary w-full sm:w-auto">
-        <button type="button" data-genre="All" role="tab" aria-selected="true"
-          class="genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold hig-surface text-hig-primary shadow-sm transition">
-          All Styles
+    <!-- Primary Entry Mode Switcher: Start with Budget vs. Start with Headcount -->
+    <div class="space-y-3">
+      <div role="tablist" aria-label="Configuration mode" class="grid grid-cols-2 p-1 rounded-2xl hig-secondary">
+        <button id="modeBudgetBtn" type="button" role="tab" aria-selected="true"
+          class="min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-semibold hig-surface text-hig-primary shadow-sm transition">
+          Start with Budget
         </button>
-        <button type="button" data-genre="Sufi & Ghazal" role="tab" aria-selected="false"
-          class="genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-          Sufi & Ghazal
-        </button>
-        <button type="button" data-genre="Bollywood" role="tab" aria-selected="false"
-          class="genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-          Bollywood
-        </button>
-        <button type="button" data-genre="Fusion" role="tab" aria-selected="false"
-          class="genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-          Fusion
+        <button id="modeHeadcountBtn" type="button" role="tab" aria-selected="false"
+          class="min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
+          Start with Headcount
         </button>
       </div>
 
-      <!-- Auto-Fit Toggle -->
-      <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto px-1">
-        <span class="text-xs sm:text-sm font-medium text-hig-secondary">Auto-fit tiers to budget</span>
-        <button id="autoSyncSwitch" type="button" role="switch" aria-checked="true" aria-label="Auto-fit tiers to budget" class="ios-switch">
-          <span class="ios-switch-thumb"></span>
-        </button>
+      <!-- Genre Filter & Auto-Fit Switch -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div id="genreSegments" role="tablist" aria-label="Ensemble style"
+          class="inline-flex p-1 rounded-xl hig-secondary w-full sm:w-auto">
+          <button type="button" data-genre="All" role="tab" aria-selected="true"
+            class="genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
+            All
+          </button>
+          <button type="button" data-genre="Sufi & Ghazal" role="tab" aria-selected="false"
+            class="genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+            Sufi & Ghazal
+          </button>
+          <button type="button" data-genre="Bollywood" role="tab" aria-selected="false"
+            class="genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+            Bollywood
+          </button>
+          <button type="button" data-genre="Fusion" role="tab" aria-selected="false"
+            class="genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+            Fusion
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto px-1">
+          <span class="text-xs font-medium text-hig-secondary">Auto-fit tiers to budget</span>
+          <button id="autoSyncSwitch" type="button" role="switch" aria-checked="true" aria-label="Auto-fit tiers to budget" class="ios-switch">
+            <span class="ios-switch-thumb"></span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Primary Controls Card: Dual Synchronized Budget + Stage Strength + Master Graduation -->
-    <section aria-label="Primary Controls" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+    <!-- Primary Controls Card (Ordered Dynamically by Active Mode) -->
+    <section aria-label="Primary Controls" id="primaryControlsCard" class="hig-surface rounded-3xl overflow-hidden shadow-sm flex flex-col">
 
-      <!-- 1. Client Budget Control -->
-      <div class="p-5 sm:p-7 hig-hairline-b space-y-3">
-        <div class="flex items-baseline justify-between gap-4">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Client Budget</span>
-            <div class="flex items-baseline gap-2.5 mt-1">
+      <!-- Control Block A: Client Budget -->
+      <div id="budgetControlBlock" class="p-5 sm:p-6 hig-hairline-b space-y-3 order-1">
+        <div class="flex items-baseline justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Target Budget</span>
+              <span id="budgetPrimaryBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent">Primary</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
               <span id="budgetHeroDisplay" class="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</span>
-              <span id="budgetFitPill" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent">Exact fit</span>
+              <span id="budgetVarianceBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full">Exact Fit</span>
             </div>
           </div>
 
@@ -270,6 +287,16 @@
               aria-label="Enter target budget in rupees"
               class="w-full min-h-[44px] pl-7 pr-3 rounded-xl hig-secondary text-right text-sm sm:text-base font-semibold text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)] tabular-nums" />
           </div>
+        </div>
+
+        <!-- Quick Budget Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <button type="button" data-budget="25000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹25k</button>
+          <button type="button" data-budget="50000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹50k</button>
+          <button type="button" data-budget="85000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹85k</button>
+          <button type="button" data-budget="125000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹1.25L</button>
+          <button type="button" data-budget="200000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹2L</button>
+          <button type="button" data-budget="350000" class="budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums">₹3.5L</button>
         </div>
 
         <div>
@@ -284,11 +311,14 @@
         </div>
       </div>
 
-      <!-- 2. Stage Strength (Number of Artists) -->
-      <div class="p-5 sm:p-7 hig-hairline-b space-y-3">
+      <!-- Control Block B: Stage Headcount (Number of Artists) -->
+      <div id="headcountControlBlock" class="p-5 sm:p-6 hig-hairline-b space-y-3 order-2">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Artists on Stage</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Artists on Stage</span>
+              <span id="headcountPrimaryBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent">Primary</span>
+            </div>
             <div class="flex items-baseline gap-2 mt-1">
               <span id="artistCountHero" class="text-2xl sm:text-3xl font-bold tracking-tight text-hig-primary tabular-nums">5 Artists</span>
               <span id="artistEnsembleForm" class="text-sm font-medium text-hig-secondary">Quintet</span>
@@ -305,23 +335,43 @@
           </div>
         </div>
 
+        <!-- Quick Headcount Pill Strip (1 to 12) -->
+        <div id="headcountPillStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Populated dynamically -->
+        </div>
+
         <div>
           <input id="artistSlider" type="range" min="1" max="12" step="1" value="5"
             aria-label="Number of artists slider" class="apple-slider" />
-          <div class="flex justify-between text-[11px] font-medium text-hig-tertiary tabular-nums px-1">
-            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+        </div>
+
+        <!-- Floor Exceeds Target Budget Banner -->
+        <div id="floorWarningBanner" class="hidden rounded-2xl p-3.5 bg-amber-500/12 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="text-xs text-hig-primary">
+            <span class="font-semibold">Minimum floor for <span id="floorWarnCount">8</span> artists is <span id="floorWarnAmount" class="tabular-nums">₹58,000</span></span>
+            <span class="text-hig-secondary block sm:inline"> (even with all artists at Tier 1).</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="raiseBudgetToFloorBtn" type="button"
+              class="min-h-[34px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold hover:opacity-90 transition">
+              Set Budget to Floor
+            </button>
+            <button id="switchToBudgetModeBtn" type="button"
+              class="min-h-[34px] px-3 rounded-full hig-surface text-xs font-semibold text-hig-primary hover:opacity-85 transition">
+              See Fitting Ensembles
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- 3. Master 4-Tier Graduation Detent Control -->
-      <div class="p-5 sm:p-7 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+      <!-- Control Block C: Master 4-Tier Graduation Detent Control -->
+      <div class="p-5 sm:p-6 space-y-3 order-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Artist Graduation</span>
-            <div id="masterGraduationSubtitle" class="text-sm font-medium text-hig-secondary mt-0.5">Mixed Combination · Avg Tier 2.2</div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Ensemble Graduation</span>
+            <div id="masterGraduationSubtitle" class="text-sm font-medium text-hig-secondary mt-0.5">Lead Tier 3 · Supporting capped at Tier 3</div>
           </div>
-          <span id="spanHintText" class="text-xs text-hig-tertiary tabular-nums">₹42,000 – ₹4,00,000</span>
+          <span id="spanHintText" class="text-xs text-hig-tertiary tabular-nums">Floor ₹42,000 · Peak ₹4,00,000</span>
         </div>
 
         <!-- 4-Detent Segmented Bar -->
@@ -346,12 +396,14 @@
       </div>
     </section>
 
-    <!-- Best-Fit Presets Strip (Clean Horizontal Pills for Any Budget) -->
-    <section aria-label="Recommended Ensembles" class="space-y-2.5">
+    <!-- Best-Fit Ensembles Strip (Prominent in Budget-First Mode, Always Available) -->
+    <section id="recommendedSection" aria-label="Best-Fit Ensembles for Target Budget" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Best-Fit Options for <span id="recBudgetLabel" class="text-hig-primary">₹1,00,000</span></h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">
+          Best-Fit Ensembles for <span id="recBudgetLabel" class="text-hig-primary tabular-nums">₹1,00,000</span>
+        </h2>
         <button id="autoFitActionBtn" type="button" class="text-xs font-semibold text-hig-accent hover:underline min-h-[32px] px-1">
-          Re-balance Tiers
+          Auto-Balance Tiers
         </button>
       </div>
       <div id="recommendedStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
@@ -360,7 +412,7 @@
     </section>
 
     <!-- Ensemble Configurations for Selected Headcount -->
-    <section aria-label="Ensemble Lineups" class="space-y-3">
+    <section aria-label="Ensemble Lineups" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">
           <span id="lineupSectionCount">5-Artist</span> Configurations
@@ -373,53 +425,61 @@
       </div>
     </section>
 
-    <!-- Active Stage Lineup & Progressive Disclosure for Individual 4-Tier Graduations -->
+    <!-- Active Stage Lineup & Progressive Disclosure: Customize Individual Artist Tiers -->
     <section aria-label="Stage Lineup" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
       <div class="p-5 sm:p-6 flex items-center justify-between gap-3">
-        <div>
-          <h2 id="activeEnsembleHeading" class="text-base sm:text-lg font-semibold text-hig-primary">Sufi-Fusion Quintet</h2>
-          <p class="text-xs sm:text-sm text-hig-secondary mt-0.5">
-            Lead Vocalist plays Harmonium when required (never Keyboard) · No duets
+        <div class="min-w-0">
+          <h2 id="activeEnsembleHeading" class="text-base sm:text-lg font-semibold text-hig-primary truncate">Sufi-Fusion Quintet</h2>
+          <p class="text-xs text-hig-secondary mt-0.5">
+            1 Lead Vocalist (Harmonium only when needed; never Keyboard) · No duets · Max 4 Backing Vocalists
           </p>
         </div>
 
         <button id="toggleCustomizeBtn" type="button" aria-expanded="false"
           class="min-h-[44px] px-4 rounded-full bg-hig-accent-soft text-hig-accent text-xs sm:text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition shrink-0">
-          Customize Artists
+          Customize Individual Artist Tiers
         </button>
       </div>
 
-      <!-- Compact Read-Only Lineup Preview (Shown when collapsed) -->
+      <!-- Compact Summary of Active Lineup (Collapsed State) -->
       <div id="compactRosterPreview" class="px-5 sm:px-6 pb-5 flex flex-wrap gap-2">
         <!-- Populated dynamically -->
       </div>
 
-      <!-- Progressive Disclosure: Expanded Individual Artist 4-Tier Stepped Controls -->
+      <!-- Expanded Individual Artist 4-Tier Controls -->
       <div id="expandedRosterEditor" class="hidden hig-hairline-t">
+        <!-- Lead Singer Tier Ceiling Status Bar -->
+        <div class="px-5 sm:px-6 py-3 hig-secondary flex items-center justify-between gap-2 text-xs">
+          <span class="text-hig-secondary">
+            Supporting artist ceiling: <strong id="leadCeilingLabel" class="text-hig-primary font-semibold">Tier 3</strong> (cannot exceed Lead Vocalist)
+          </span>
+          <span id="ceilingInlineNotice" class="text-hig-accent font-medium hidden"></span>
+        </div>
+
         <div id="artistRowsContainer" class="divide-y divide-[var(--hairline)]">
           <!-- Populated dynamically -->
         </div>
 
         <!-- Add Artist Bar -->
-        <div class="p-4 sm:p-5 hig-secondary flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="p-4 sm:p-5 hig-secondary flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 hig-hairline-t">
           <select id="addRoleSelect" aria-label="Choose artist role to add"
             class="flex-1 min-h-[44px] px-3.5 rounded-xl hig-surface text-xs sm:text-sm font-medium text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
-            <option value="Tabla Player|instrumentalist">Tabla Player</option>
-            <option value="Dholak / Percussionist|instrumentalist">Dholak / Percussionist</option>
-            <option value="Octapad / Percussionist|instrumentalist">Octapad / Percussionist</option>
-            <option value="Drum Kit Player|instrumentalist">Drum Kit Player</option>
-            <option value="Keyboardist / Synth|instrumentalist">Keyboardist / Synth</option>
-            <option value="Lead Guitarist|instrumentalist">Lead Guitarist</option>
-            <option value="Acoustic Guitarist|instrumentalist">Acoustic Guitarist</option>
-            <option value="Bass Guitarist|instrumentalist">Bass Guitarist</option>
-            <option value="Sarangi Player|instrumentalist">Sarangi Player</option>
-            <option value="Violinist|instrumentalist">Violinist</option>
-            <option value="Bansuri Player|instrumentalist">Bansuri Player</option>
-            <option value="Saxophonist|instrumentalist">Saxophonist</option>
-            <option value="Sitar Player|instrumentalist">Sitar Player</option>
-            <option value="Punjabi Dhol Player|instrumentalist">Punjabi Dhol Player</option>
-            <option value="Backing Vocalist|backing">Backing Vocalist (Max 4)</option>
-            <option value="Lead Vocalist (Harmonium)|lead">Lead Vocalist (Harmonium)</option>
+            <option value="Tabla Player|instrumentalist|Indian classical & filmi rhythm">Tabla Player</option>
+            <option value="Dholak / Percussionist|instrumentalist|Folk & Bollywood groove">Dholak / Percussionist</option>
+            <option value="Octapad / Percussionist|instrumentalist|Electronic & live percussion pads">Octapad / Percussionist</option>
+            <option value="Drum Kit Player|instrumentalist|Acoustic/hybrid drum kit">Drum Kit Player</option>
+            <option value="Keyboardist / Synth|instrumentalist|Dedicated keys, pads & synth leads">Keyboardist / Synth (Separate Player)</option>
+            <option value="Lead Guitarist|instrumentalist|Electric/acoustic solos & riffs">Lead Guitarist</option>
+            <option value="Acoustic Guitarist|instrumentalist|Unplugged strumming & fingerstyle">Acoustic Guitarist</option>
+            <option value="Bass Guitarist|instrumentalist|4/5-string electric & synth bass">Bass Guitarist</option>
+            <option value="Sarangi Player|instrumentalist|Bowed Sufi & ghazal accompaniment">Sarangi Player</option>
+            <option value="Violinist|instrumentalist|Solo Hindustani/Western violin">Violinist</option>
+            <option value="Bansuri Player|instrumentalist|Indian bamboo flute">Bansuri Player</option>
+            <option value="Saxophonist|instrumentalist|Alto/tenor sax hooks & solos">Saxophonist</option>
+            <option value="Sitar Player|instrumentalist|Classical & fusion plucked strings">Sitar Player</option>
+            <option value="Punjabi Dhol Player|instrumentalist|High-energy folk & baraat dhol">Punjabi Dhol Player</option>
+            <option value="Backing Vocalist|backing|Chorus & vocal harmony (max 4)">Backing Vocalist (Max 4)</option>
+            <option value="Lead Vocalist (Harmonium)|lead|Frontliner · Harmonium only when needed">Lead Vocalist (Harmonium)</option>
           </select>
           <button id="addArtistBtn" type="button"
             class="min-h-[44px] px-5 rounded-xl bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shrink-0">
@@ -429,22 +489,22 @@
       </div>
     </section>
 
-    <!-- Progressive Disclosure: Optional Event Details, Logistics & GST -->
-    <section aria-label="Optional Proposal Details" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
-      <button id="toggleExtrasBtn" type="button" aria-expanded="false"
+    <!-- Progressive Disclosure: Event Details & Quote Preview (Client Quote vs. Internal Breakdown) -->
+    <section aria-label="Event Details and Quote Preview" class="hig-surface rounded-3xl overflow-hidden shadow-sm">
+      <button id="toggleQuotePreviewBtn" type="button" aria-expanded="false"
         class="w-full min-h-[56px] px-5 sm:px-6 flex items-center justify-between text-left hover:opacity-85 transition">
         <div>
-          <span class="text-sm sm:text-base font-semibold text-hig-primary">Event Details & Optional Add-ons</span>
-          <span id="extrasSummarySub" class="block text-xs text-hig-secondary mt-0.5">Client name, venue, sound, travel & GST (optional)</span>
+          <span class="text-sm sm:text-base font-semibold text-hig-primary">Event Details & Quote Preview</span>
+          <span class="block text-xs text-hig-secondary mt-0.5">Client name, city/venue, and Client vs. Internal quote view</span>
         </div>
-        <span id="extrasChevron" class="text-hig-secondary text-base transition-transform duration-200">⌄</span>
+        <span id="quotePreviewChevron" class="text-hig-secondary text-base transition-transform duration-200">⌄</span>
       </button>
 
-      <div id="extrasPanel" class="hidden p-5 sm:p-6 hig-hairline-t space-y-4">
+      <div id="quotePreviewPanel" class="hidden p-5 sm:p-6 hig-hairline-t space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="clientNameInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Client / Event Name</label>
-            <input id="clientNameInput" type="text" placeholder="e.g. Kapoor Sangeet Night"
+            <input id="clientNameInput" type="text" placeholder="e.g. Sharma Sangeet Night"
               class="w-full min-h-[44px] px-3.5 rounded-xl hig-secondary text-sm text-hig-primary focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
           </div>
           <div>
@@ -454,23 +514,24 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label for="soundAddonInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Sound / PA (₹)</label>
-            <input id="soundAddonInput" type="number" min="0" step="1000" value="0"
-              class="w-full min-h-[44px] px-3 rounded-xl hig-secondary text-sm text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
-          </div>
-          <div>
-            <label for="travelAddonInput" class="block text-xs font-medium text-hig-secondary mb-1.5">Travel / Stay (₹)</label>
-            <input id="travelAddonInput" type="number" min="0" step="1000" value="0"
-              class="w-full min-h-[44px] px-3 rounded-xl hig-secondary text-sm text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
-          </div>
-          <div>
-            <label for="gstPercentInput" class="block text-xs font-medium text-hig-secondary mb-1.5">GST (%)</label>
-            <input id="gstPercentInput" type="number" min="0" max="28" step="1" value="0"
-              class="w-full min-h-[44px] px-3 rounded-xl hig-secondary text-sm text-hig-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <!-- Client Quote vs. Internal Breakdown Segmented Toggle -->
+        <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-hig-tertiary">Quote Format</span>
+          <div role="tablist" aria-label="Quote format mode" class="inline-flex p-1 rounded-xl hig-secondary">
+            <button id="quoteModeClientBtn" type="button" role="tab" aria-selected="true"
+              class="min-h-[34px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition">
+              Client Quote
+            </button>
+            <button id="quoteModeInternalBtn" type="button" role="tab" aria-selected="false"
+              class="min-h-[34px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition">
+              Internal Breakdown
+            </button>
           </div>
         </div>
+
+        <!-- Live Formatted Quote Preview Box -->
+        <pre id="quoteLivePreviewText"
+          class="p-4 rounded-2xl hig-secondary text-xs sm:text-[13px] leading-relaxed text-hig-primary whitespace-pre-wrap font-sans select-all"></pre>
       </div>
     </section>
 
@@ -480,18 +541,15 @@
   <footer class="fixed bottom-0 inset-x-0 z-30 hig-glass border-t">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <div class="flex items-baseline gap-2">
-          <span id="dockTotalDisplay" class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-hig-primary">₹1,05,000</span>
-          <span id="dockHeadcountDisplay" class="text-xs font-medium text-hig-secondary truncate">· 5 Artists</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="dockTotalDisplay" class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-hig-primary">₹1,00,000</span>
+          <span id="dockHeadcountDisplay" class="text-xs font-medium text-hig-secondary">· 5 Artists</span>
+          <span id="dockStatusPill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent">Exact Fit</span>
         </div>
-        <p id="dockSubnote" class="text-[11px] text-hig-tertiary truncate">Artist fees only · Sound, travel & GST extra</p>
+        <p id="dockSubnote" class="text-[11px] text-hig-tertiary truncate">Client Quote ready · Sound, travel & taxes separate</p>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="copyShortPitchBtn" type="button"
-          class="min-h-[44px] px-3.5 sm:px-4 rounded-full hig-secondary hover:opacity-85 active:scale-[0.98] text-xs sm:text-sm font-semibold text-hig-primary transition hidden sm:inline-flex items-center justify-center">
-          Short Pitch
-        </button>
         <button id="copyQuoteBtn" type="button"
           class="min-h-[44px] px-5 sm:px-6 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition shadow-sm flex items-center justify-center">
           Copy Quote
@@ -500,14 +558,14 @@
     </div>
   </footer>
 
-  <!-- Progressive Disclosure Sheet: Editable 4-Tier Rate Matrix -->
+  <!-- Editable 4-Tier Rate Sheet Sheet Modal -->
   <div id="rateMatrixModal" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle"
     class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
     <div class="hig-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="rateModalTitle" class="text-lg font-bold text-hig-primary">4-Tier Graduation Rates</h2>
-          <p class="text-xs text-hig-secondary mt-0.5">Configure default T1–T4 fees per artist role (INR).</p>
+          <h2 id="rateModalTitle" class="text-lg font-bold text-hig-primary">4-Tier Graduation Rate Sheet</h2>
+          <p class="text-xs text-hig-secondary mt-0.5">Default fees per artist role (INR). Supporting artists never exceed Lead Vocalist tier.</p>
         </div>
         <button id="closeRateModalBtn" type="button" aria-label="Close rate settings"
           class="w-9 h-9 rounded-full hig-secondary text-hig-secondary hover:text-hig-primary flex items-center justify-center text-sm font-semibold">✕</button>
@@ -595,10 +653,10 @@
 
       <div class="flex items-center justify-between gap-3 pt-1">
         <button id="resetRatesBtn" type="button" class="min-h-[44px] px-4 rounded-full hig-secondary text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition">
-          Reset Defaults
+          Reset to Default
         </button>
         <button id="saveRatesBtn" type="button" class="min-h-[44px] px-6 rounded-full bg-hig-accent text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition">
-          Done
+          Save & Done
         </button>
       </div>
     </div>
@@ -609,7 +667,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. DEFAULT 4-TIER RATE MATRIX & ENSEMBLE PRESETS
+      // 1. DEFAULT 4-TIER RATE MATRIX & ENSEMBLE PRESETS (1 TO 12 ARTISTS)
       // =========================================================================
       const DEFAULT_RATE_MATRIX = {
         lead: { 1: 18000, 2: 45000, 3: 100000, 4: 200000 },
@@ -630,12 +688,12 @@
         11: '11-Piece', 12: '12-Piece'
       };
 
-      // Strictly adheres to all domain rules:
-      // - 1 Lead Vocalist (Harmonium only when playing, never Keyboard)
-      // - Separate dedicated Keyboardists
-      // - 0 duets, 1 to 4 Backing Vocalists max
-      // - Zero references to 'Qawwali'
-      // - Acoustic Unplugged Duo strictly with Acoustic Guitarist
+      // Strictly enforces:
+      // - 1 Lead Vocalist (Harmonium only when needed; never Keyboard)
+      // - No duets
+      // - 1 to 4 Backing Vocalists max
+      // - Keyboardist always a separate dedicated instrumentalist
+      // - Zero Qawwali labels
       const ENSEMBLE_PRESETS = [
         {
           id: 'solo-1',
@@ -644,7 +702,7 @@
           genre: 'Sufi & Ghazal',
           note: 'Intimate mehfil, unplugged ghazal & Sufi repertoire',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' }
           ]
         },
         {
@@ -654,8 +712,8 @@
           genre: 'Sufi & Ghazal',
           note: 'Traditional harmonium-vocal & tabla mehfil pairing',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Tabla Player', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & ghazal theka' }
           ]
         },
         {
@@ -663,10 +721,10 @@
           count: 2,
           name: 'Acoustic Unplugged Duo',
           genre: 'Sufi & Ghazal',
-          note: 'Strictly acoustic guitar accompaniment without percussion',
+          note: 'Acoustic guitar accompaniment only (no percussion)',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Acoustic Guitarist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Acoustic Guitarist', category: 'instrumentalist', detail: 'Unplugged strumming & fingerstyle' }
           ]
         },
         {
@@ -674,10 +732,10 @@
           count: 2,
           name: 'Bollywood Synth Duo',
           genre: 'Bollywood',
-          note: 'Dedicated keyboardist/synth backing for modern Bollywood sets',
+          note: 'Separate dedicated keyboardist/synth for modern Bollywood sets',
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
-            { role: 'Keyboardist / Synth', category: 'instrumentalist' }
+            { role: 'Lead Vocalist', category: 'lead', detail: 'Frontliner · Vocals only' },
+            { role: 'Keyboardist / Synth', category: 'instrumentalist', detail: 'Dedicated keys, pads & synth leads' }
           ]
         },
         {
@@ -687,9 +745,9 @@
           genre: 'Sufi & Ghazal',
           note: 'Balanced acoustic Sufi & ghazal ensemble',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Acoustic / Lead Guitarist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & mehfil percussion' },
+            { role: 'Acoustic / Lead Guitarist', category: 'instrumentalist', detail: 'Melodic chords & solos' }
           ]
         },
         {
@@ -699,9 +757,9 @@
           genre: 'Bollywood',
           note: 'Upbeat Bollywood party & sangeet groove',
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
-            { role: 'Keyboardist / Synth', category: 'instrumentalist' },
-            { role: 'Octapad / Percussionist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist', category: 'lead', detail: 'Frontliner · Vocals only' },
+            { role: 'Keyboardist / Synth', category: 'instrumentalist', detail: 'Dedicated keys & arrangements' },
+            { role: 'Octapad / Percussionist', category: 'instrumentalist', detail: 'Live electronic & hand percussion' }
           ]
         },
         {
@@ -711,9 +769,9 @@
           genre: 'Fusion',
           note: 'Seamless transition between Sufi harmonium and Bollywood keys',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Tabla / Percussionist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synth patches' },
+            { role: 'Tabla / Percussionist', category: 'instrumentalist', detail: 'Acoustic & filmi rhythm' }
           ]
         },
         {
@@ -723,10 +781,10 @@
           genre: 'Fusion',
           note: 'Full rhythm & guitar support for mixed mehfil-to-dance sets',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Acoustic / Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Percussionist (Dholak/Cajón/Octapad)', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & Bollywood tabla' },
+            { role: 'Acoustic / Lead Guitarist', category: 'instrumentalist', detail: 'Rhythm & lead guitar' },
+            { role: 'Percussionist (Dholak/Cajón/Octapad)', category: 'instrumentalist', detail: 'Multi-percussion groove' }
           ]
         },
         {
@@ -736,10 +794,10 @@
           genre: 'Sufi & Ghazal',
           note: 'Featured classical solo instrument for deep ghazal & Sufi nights',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Sarangi / Violin / Bansuri', category: 'instrumentalist' },
-            { role: 'Acoustic Guitarist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Traditional theka & laggis' },
+            { role: 'Sarangi / Violin / Bansuri', category: 'instrumentalist', detail: 'Featured melodic solo instrument' },
+            { role: 'Acoustic Guitarist', category: 'instrumentalist', detail: 'Harmonic acoustic accompaniment' }
           ]
         },
         {
@@ -749,10 +807,10 @@
           genre: 'Sufi & Ghazal',
           note: 'Vocal harmony response with rhythmic & string backing',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Guitarist / Percussionist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist', category: 'backing', detail: 'Chorus & vocal harmony' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Core Indian percussion' },
+            { role: 'Guitarist / Percussionist', category: 'instrumentalist', detail: 'Harmonic & rhythmic support' }
           ]
         },
         {
@@ -762,10 +820,10 @@
           genre: 'Bollywood',
           note: 'Modern commercial Bollywood band lineup',
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist', category: 'lead', detail: 'Frontliner · Vocals only' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synth leads' },
+            { role: 'Guitarist', category: 'instrumentalist', detail: 'Electric & acoustic guitar' },
+            { role: 'Drum Kit / Octapad', category: 'instrumentalist', detail: 'Full Bollywood drum groove' }
           ]
         },
         {
@@ -775,11 +833,11 @@
           genre: 'Fusion',
           note: 'Full low-end bass + tabla + percussion groove',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Percussionist (Dholak/Drum Kit)', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Core Indian percussion' },
+            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist', detail: 'Electric & acoustic solos' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Low-end groove foundation' },
+            { role: 'Percussionist (Dholak/Drum Kit)', category: 'instrumentalist', detail: 'Folk & contemporary beat' }
           ]
         },
         {
@@ -789,11 +847,11 @@
           genre: 'Sufi & Ghazal',
           note: 'Traditional mehfil sound with backing vocal support',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Percussionist', category: 'instrumentalist' },
-            { role: 'Acoustic Guitarist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist', category: 'backing', detail: 'Chorus & vocal harmony' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & semi-classical tabla' },
+            { role: 'Dholak / Percussionist', category: 'instrumentalist', detail: 'Folk & mehfil percussion' },
+            { role: 'Acoustic Guitarist', category: 'instrumentalist', detail: 'Acoustic chord & melodic support' }
           ]
         },
         {
@@ -803,11 +861,11 @@
           genre: 'Bollywood',
           note: 'Complete 5-piece pop/rock Bollywood stage band',
           members: [
-            { role: 'Lead Vocalist', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist', category: 'lead', detail: 'Frontliner · Vocals only' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synth rigs' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead riffs & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass foundation' },
+            { role: 'Drum Kit / Octapad', category: 'instrumentalist', detail: 'Acoustic/hybrid drums' }
           ]
         },
         {
@@ -817,11 +875,11 @@
           genre: 'Fusion',
           note: 'Covers both Sufi harmonium sets and high-energy Bollywood sets',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Guitarist', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & Bollywood synths' },
+            { role: 'Guitarist', category: 'instrumentalist', detail: 'Acoustic & electric guitar' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & filmi tabla' },
+            { role: 'Dholak / Octapad', category: 'instrumentalist', detail: 'High-energy percussion' }
           ]
         },
         {
@@ -831,12 +889,12 @@
           genre: 'Sufi & Ghazal',
           note: 'Rich acoustic texture with Sarangi/Violin & backing harmony',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Percussionist', category: 'instrumentalist' },
-            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist' },
-            { role: 'Sarangi / Violinist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist', category: 'backing', detail: 'Chorus & vocal harmony' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Core classical percussion' },
+            { role: 'Dholak / Percussionist', category: 'instrumentalist', detail: 'Folk & mehfil rhythm' },
+            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist', detail: 'Harmonic & solo guitar' },
+            { role: 'Sarangi / Violinist', category: 'instrumentalist', detail: 'Bowed classical solo voice' }
           ]
         },
         {
@@ -846,12 +904,12 @@
           genre: 'Bollywood',
           note: 'Full Western rhythm section plus Indian percussion',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla / Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synth patches' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass groove' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic/hybrid drum kit' },
+            { role: 'Tabla / Dholak / Octapad', category: 'instrumentalist', detail: 'Indian & electronic percussion' }
           ]
         },
         {
@@ -861,12 +919,12 @@
           genre: 'Sufi & Ghazal',
           note: 'Dual backing vocalists with tabla, dholak & melodic lead',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak Player', category: 'instrumentalist' },
-            { role: 'Guitarist / Sarangi', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony (Soprano/Alto)' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony (Tenor/Low)' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & Sufi tabla' },
+            { role: 'Dholak Player', category: 'instrumentalist', detail: 'Traditional dholak accompaniment' },
+            { role: 'Guitarist / Sarangi', category: 'instrumentalist', detail: 'Featured melodic accompaniment' }
           ]
         },
         {
@@ -876,13 +934,13 @@
           genre: 'Fusion',
           note: 'Contemporary studio-style Sufi fusion with drums, bass & tabla',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist', category: 'backing' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Dholak / Percussionist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium on Sufi sets' },
+            { role: 'Backing Vocalist', category: 'backing', detail: 'Chorus & vocal texture' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Ambient & rock guitar leads' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Deep groove foundation' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Intricate Indian percussion' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Full acoustic drum kit' },
+            { role: 'Dholak / Percussionist', category: 'instrumentalist', detail: 'Folk & hand percussion' }
           ]
         },
         {
@@ -892,13 +950,13 @@
           genre: 'Bollywood',
           note: 'Complete band plus dedicated melodic soloist (Sarangi/Violin/Bansuri/Sax)',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla / Dholak', category: 'instrumentalist' },
-            { role: 'Melodic Soloist (Sarangi/Violin/Bansuri/Sax)', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & orchestral patches' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Electric & acoustic guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla / Dholak', category: 'instrumentalist', detail: 'Indian percussion specialist' },
+            { role: 'Melodic Soloist (Sarangi/Violin/Bansuri/Sax)', category: 'instrumentalist', detail: 'Featured lead instrument' }
           ]
         },
         {
@@ -908,13 +966,13 @@
           genre: 'Sufi & Ghazal',
           note: 'High-impact mehfil lineup with 2 backing vocalists and Sarangi/Violin',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak Player', category: 'instrumentalist' },
-            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist' },
-            { role: 'Sarangi / Violinist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & mehfil tabla' },
+            { role: 'Dholak Player', category: 'instrumentalist', detail: 'High-energy dholak' },
+            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist', detail: 'Chord & solo accompaniment' },
+            { role: 'Sarangi / Violinist', category: 'instrumentalist', detail: 'Bowed classical solo voice' }
           ]
         },
         {
@@ -924,14 +982,14 @@
           genre: 'Bollywood',
           note: 'Concert-grade Bollywood & Sufi show band with 2 backing vocalists',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla / Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synth rigs' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Electric & acoustic guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla / Dholak / Octapad', category: 'instrumentalist', detail: 'Multi-percussion specialist' }
           ]
         },
         {
@@ -941,14 +999,14 @@
           genre: 'Fusion',
           note: 'Adds dedicated classical melodic soloist to full rhythm & keys core',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Sarangi / Violin / Bansuri', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist', category: 'backing', detail: 'Chorus & vocal harmony' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & string layers' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Electric & acoustic guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Classical & filmi tabla' },
+            { role: 'Sarangi / Violin / Bansuri', category: 'instrumentalist', detail: 'Featured classical soloist' }
           ]
         },
         {
@@ -958,15 +1016,15 @@
           genre: 'Bollywood',
           note: 'Separate Tabla and Dholak/Octapad players with full band & 2-part chorus',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synths' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Dedicated tabla' },
+            { role: 'Dholak / Octapad', category: 'instrumentalist', detail: 'Dedicated dholak & pads' }
           ]
         },
         {
@@ -976,15 +1034,15 @@
           genre: 'Sufi & Ghazal',
           note: 'Grand 3-voice chorus with Sarangi/Violin, Bass, Guitar, Tabla & Dholak',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Backing Vocalist 3', category: 'backing' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak Player', category: 'instrumentalist' },
-            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Sarangi / Violinist', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium accompaniment' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Backing Vocalist 3', category: 'backing', detail: 'Chorus harmony 3' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Dedicated tabla' },
+            { role: 'Dholak Player', category: 'instrumentalist', detail: 'Dedicated dholak' },
+            { role: 'Lead / Acoustic Guitarist', category: 'instrumentalist', detail: 'Harmonic & solo guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Low-end foundation' },
+            { role: 'Sarangi / Violinist', category: 'instrumentalist', detail: 'Featured classical soloist' }
           ]
         },
         {
@@ -994,16 +1052,16 @@
           genre: 'Bollywood',
           note: 'Flagship 10-piece stage ensemble with 3 backing vocalists & full section',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Backing Vocalist 3', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Backing Vocalist 3', category: 'backing', detail: 'Chorus harmony 3' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synths' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Dedicated tabla' },
+            { role: 'Dholak / Octapad', category: 'instrumentalist', detail: 'Dedicated dholak & pads' }
           ]
         },
         {
@@ -1013,38 +1071,38 @@
           genre: 'Fusion',
           note: 'Maximum 4-voice backing chorus with full Bollywood & Sufi rhythm section',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Backing Vocalist 3', category: 'backing' },
-            { role: 'Backing Vocalist 4', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Octapad', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Backing Vocalist 3', category: 'backing', detail: 'Chorus harmony 3' },
+            { role: 'Backing Vocalist 4', category: 'backing', detail: 'Chorus harmony 4' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synths' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Dedicated tabla' },
+            { role: 'Dholak / Octapad', category: 'instrumentalist', detail: 'Dedicated dholak & pads' }
           ]
         },
         {
           id: 'twelve-festival',
           count: 12,
-          name: '12-Piece Festival / Concert Lineup',
+          name: '12-Piece Festival Lineup',
           genre: 'Fusion',
           note: 'Full 4-chorus concert production plus featured melodic soloist',
           members: [
-            { role: 'Lead Vocalist (Harmonium)', category: 'lead' },
-            { role: 'Backing Vocalist 1', category: 'backing' },
-            { role: 'Backing Vocalist 2', category: 'backing' },
-            { role: 'Backing Vocalist 3', category: 'backing' },
-            { role: 'Backing Vocalist 4', category: 'backing' },
-            { role: 'Keyboardist', category: 'instrumentalist' },
-            { role: 'Lead Guitarist', category: 'instrumentalist' },
-            { role: 'Bass Guitarist', category: 'instrumentalist' },
-            { role: 'Drum Kit', category: 'instrumentalist' },
-            { role: 'Tabla Player', category: 'instrumentalist' },
-            { role: 'Dholak / Octapad', category: 'instrumentalist' },
-            { role: 'Melodic Soloist (Sarangi/Violin/Bansuri/Sax)', category: 'instrumentalist' }
+            { role: 'Lead Vocalist (Harmonium)', category: 'lead', detail: 'Frontliner · Harmonium when needed' },
+            { role: 'Backing Vocalist 1', category: 'backing', detail: 'Chorus harmony 1' },
+            { role: 'Backing Vocalist 2', category: 'backing', detail: 'Chorus harmony 2' },
+            { role: 'Backing Vocalist 3', category: 'backing', detail: 'Chorus harmony 3' },
+            { role: 'Backing Vocalist 4', category: 'backing', detail: 'Chorus harmony 4' },
+            { role: 'Keyboardist', category: 'instrumentalist', detail: 'Dedicated keys & synths' },
+            { role: 'Lead Guitarist', category: 'instrumentalist', detail: 'Lead & rhythm guitar' },
+            { role: 'Bass Guitarist', category: 'instrumentalist', detail: 'Electric bass' },
+            { role: 'Drum Kit', category: 'instrumentalist', detail: 'Acoustic drum kit' },
+            { role: 'Tabla Player', category: 'instrumentalist', detail: 'Dedicated tabla' },
+            { role: 'Dholak / Octapad', category: 'instrumentalist', detail: 'Dedicated dholak & pads' },
+            { role: 'Melodic Soloist (Sarangi/Violin/Bansuri/Sax)', category: 'instrumentalist', detail: 'Featured lead soloist' }
           ]
         }
       ];
@@ -1054,6 +1112,7 @@
       // =========================================================================
       let rateMatrix = loadRateMatrix();
       let state = {
+        entryMode: 'budget', // 'budget' | 'headcount'
         targetBudget: 100000,
         genreFilter: 'All',
         autoSyncBudget: true,
@@ -1061,16 +1120,14 @@
         isCustomLineup: false,
         roster: [],
         rosterExpanded: false,
-        extrasExpanded: false,
-        soundAddon: 0,
-        travelAddon: 0,
-        gstPercent: 0,
+        quotePreviewExpanded: false,
+        quoteFormat: 'client', // 'client' | 'internal'
         clientName: '',
         eventCity: ''
       };
 
       // =========================================================================
-      // 3. UTILITIES & INDIAN RUPEE FORMATTING
+      // 3. UTILITIES & LEAD SINGER TIER CEILING ENFORCEMENT
       // =========================================================================
       function formatINR(num) {
         const val = Math.round(Number(num) || 0);
@@ -1079,7 +1136,7 @@
 
       function loadRateMatrix() {
         try {
-          const saved = localStorage.getItem('mehfil_rate_matrix_v1');
+          const saved = localStorage.getItem('mehfil_rate_matrix_v2');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && parsed.lead && parsed.instrumentalist && parsed.backing) {
@@ -1094,10 +1151,32 @@
 
       function saveRateMatrixToStorage() {
         try {
-          localStorage.setItem('mehfil_rate_matrix_v1', JSON.stringify(rateMatrix));
+          localStorage.setItem('mehfil_rate_matrix_v2', JSON.stringify(rateMatrix));
         } catch (e) {
           console.warn('Unable to save rate matrix:', e);
         }
+      }
+
+      function getLeadSingerTier(roster = state.roster) {
+        const lead = roster.find(m => m.category === 'lead');
+        return lead ? Number(lead.tier) : 4;
+      }
+
+      /**
+       * Enforces strict rule: No supporting artist (instrumentalist or backing vocalist)
+       * can ever sit at a tier higher than the Lead Vocalist (supportingTier <= leadTier).
+       * Returns count of supporting artists that were stepped down.
+       */
+      function enforceLeadSingerCeiling(roster = state.roster) {
+        const leadTier = getLeadSingerTier(roster);
+        let steppedDownCount = 0;
+        roster.forEach(m => {
+          if (m.category !== 'lead' && m.tier > leadTier) {
+            m.tier = leadTier;
+            steppedDownCount++;
+          }
+        });
+        return steppedDownCount;
       }
 
       function getArtistFee(member) {
@@ -1131,7 +1210,18 @@
         toastTimer = setTimeout(() => {
           toast.classList.add('opacity-0', '-translate-y-1');
           toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
+        }, 2400);
+      }
+
+      function showCeilingInlineNotice(text) {
+        const el = document.getElementById('ceilingInlineNotice');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('hidden');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3200);
       }
 
       function copyTextSafe(text, successMsg) {
@@ -1163,7 +1253,7 @@
       }
 
       // =========================================================================
-      // 4. SMART 4-TIER AUTO-FIT OPTIMIZER
+      // 4. BUDGET AUTO-FIT SOLVER (RESPECTS supportingTier <= leadTier)
       // =========================================================================
       function optimizeTiersForBudget(roster, targetBudget) {
         if (!roster || roster.length === 0) return [];
@@ -1173,70 +1263,107 @@
           return cloned;
         }
 
+        // Priority 1: Upgrade Lead Vocalist first so ceiling opens organically
+        const leadIdx = cloned.findIndex(m => m.category === 'lead');
+        if (leadIdx !== -1) {
+          for (let t = 4; t >= 2; t--) {
+            const currentSum = getRosterSubtotal(cloned);
+            const currentFee = getArtistFee(cloned[leadIdx]);
+            const candidateFee = Number(rateMatrix.lead[t]);
+            const candidateSum = currentSum - currentFee + candidateFee;
+            if (candidateSum <= targetBudget) {
+              cloned[leadIdx].tier = t;
+              break;
+            }
+          }
+        }
+
+        // Priority 2: Iteratively upgrade supporting artists strictly within leadTier ceiling
         let improved = true;
         let safety = 0;
         while (improved && safety < 100) {
           improved = false;
           safety++;
-          let bestIdx = -1;
-          let bestNewTier = -1;
-          let bestScore = Infinity;
+          const leadCeiling = getLeadSingerTier(cloned);
           const currentSum = getRosterSubtotal(cloned);
+          let bestIdx = -1;
+          let bestNextTier = -1;
+          let bestRemainder = Infinity;
 
           for (let i = 0; i < cloned.length; i++) {
             const m = cloned[i];
-            if (m.tier >= 4) continue;
+            const maxAllowedTier = m.category === 'lead' ? 4 : leadCeiling;
+            if (m.tier >= maxAllowedTier) continue;
+
             const nextTier = m.tier + 1;
             const currentFee = getArtistFee(m);
             const nextFee = Number(rateMatrix[m.category][nextTier]);
             const candidateSum = currentSum - currentFee + nextFee;
 
-            const diff = targetBudget - candidateSum;
-            if (diff >= -targetBudget * 0.05) {
-              const absDiff = Math.abs(diff);
-              const currentAbsDiff = Math.abs(targetBudget - currentSum);
-              if (absDiff < currentAbsDiff && absDiff < bestScore) {
-                bestScore = absDiff;
+            if (candidateSum <= targetBudget) {
+              const remainder = targetBudget - candidateSum;
+              if (remainder < bestRemainder) {
+                bestRemainder = remainder;
                 bestIdx = i;
-                bestNewTier = nextTier;
+                bestNextTier = nextTier;
               }
             }
           }
 
           if (bestIdx !== -1) {
-            cloned[bestIdx].tier = bestNewTier;
+            cloned[bestIdx].tier = bestNextTier;
             improved = true;
           }
         }
 
-        for (let i = 0; i < cloned.length; i++) {
-          for (let j = 0; j < cloned.length; j++) {
-            if (i === j) continue;
-            if (cloned[i].tier < 4 && cloned[j].tier > 1) {
-              const beforeDiff = Math.abs(targetBudget - getRosterSubtotal(cloned));
-              cloned[i].tier += 1;
-              cloned[j].tier -= 1;
-              const afterSum = getRosterSubtotal(cloned);
-              const afterDiff = Math.abs(targetBudget - afterSum);
-              if (afterDiff < beforeDiff && afterSum <= targetBudget * 1.05) {
-                // Keep beneficial swap
-              } else {
-                cloned[i].tier -= 1;
-                cloned[j].tier += 1;
-              }
-            }
-          }
-        }
-
+        enforceLeadSingerCeiling(cloned);
         return cloned;
       }
 
       // =========================================================================
-      // 5. PRESET SELECTION & ROSTER OPERATIONS
+      // 5. PRESET SELECTION, MODE SWITCHING & ROSTER OPERATIONS
       // =========================================================================
       function getFilteredPresets() {
         if (state.genreFilter === 'All') return ENSEMBLE_PRESETS;
         return ENSEMBLE_PRESETS.filter(p => p.genre === state.genreFilter);
+      }
+
+      function setEntryMode(mode) {
+        state.entryMode = mode;
+        const isBudget = mode === 'budget';
+
+        const budgetBtn = document.getElementById('modeBudgetBtn');
+        const headcountBtn = document.getElementById('modeHeadcountBtn');
+
+        budgetBtn.setAttribute('aria-selected', String(isBudget));
+        budgetBtn.className = isBudget
+          ? 'min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-semibold hig-surface text-hig-primary shadow-sm transition'
+          : 'min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition';
+
+        headcountBtn.setAttribute('aria-selected', String(!isBudget));
+        headcountBtn.className = !isBudget
+          ? 'min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-semibold hig-surface text-hig-primary shadow-sm transition'
+          : 'min-h-[42px] px-3 rounded-xl text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition';
+
+        // Reorder primary controls cleanly based on active entry mode
+        const budgetBlock = document.getElementById('budgetControlBlock');
+        const headcountBlock = document.getElementById('headcountControlBlock');
+        const budgetBadge = document.getElementById('budgetPrimaryBadge');
+        const headcountBadge = document.getElementById('headcountPrimaryBadge');
+
+        if (isBudget) {
+          budgetBlock.classList.replace('order-2', 'order-1');
+          headcountBlock.classList.replace('order-1', 'order-2');
+          budgetBadge.classList.remove('hidden');
+          headcountBadge.classList.add('hidden');
+        } else {
+          headcountBlock.classList.replace('order-2', 'order-1');
+          budgetBlock.classList.replace('order-1', 'order-2');
+          headcountBadge.classList.remove('hidden');
+          budgetBadge.classList.add('hidden');
+        }
+
+        renderAll();
       }
 
       function applyPreset(presetId, fitBudget = state.autoSyncBudget) {
@@ -1248,11 +1375,14 @@
           uid: 'artist_' + idx + '_' + Math.random().toString(36).slice(2, 7),
           role: m.role,
           category: m.category,
+          detail: m.detail || '',
           tier: 2
         }));
 
         if (fitBudget) {
           baseRoster = optimizeTiersForBudget(baseRoster, state.targetBudget);
+        } else {
+          enforceLeadSingerCeiling(baseRoster);
         }
 
         state.roster = baseRoster;
@@ -1272,10 +1402,11 @@
         state.roster.forEach(m => {
           m.tier = tier;
         });
+        enforceLeadSingerCeiling(state.roster);
         renderAll();
       }
 
-      function addArtistToRoster(roleName, category) {
+      function addArtistToRoster(roleName, category, detail) {
         if (state.roster.length >= 16) {
           showToast('Maximum 16 stage artists allowed', '!');
           return;
@@ -1289,16 +1420,20 @@
           return;
         }
 
+        const leadCeiling = getLeadSingerTier(state.roster);
         state.isCustomLineup = true;
         state.roster.push({
           uid: 'artist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           role: roleName,
           category: category,
-          tier: 2
+          detail: detail || '',
+          tier: Math.min(2, leadCeiling)
         });
 
         if (state.autoSyncBudget) {
           state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+        } else {
+          enforceLeadSingerCeiling(state.roster);
         }
         renderAll();
         showToast(`Added ${roleName}`);
@@ -1313,6 +1448,8 @@
         state.roster = state.roster.filter(m => m.uid !== uid);
         if (state.autoSyncBudget) {
           state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+        } else {
+          enforceLeadSingerCeiling(state.roster);
         }
         renderAll();
       }
@@ -1323,10 +1460,10 @@
       function renderAll() {
         const count = state.roster.length;
         const subtotal = getRosterSubtotal();
-        const gstAmt = Math.round(subtotal * (state.gstPercent / 100));
-        const grandTotal = subtotal + state.soundAddon + state.travelAddon + gstAmt;
+        const leadTier = getLeadSingerTier();
+        const bounds = getPresetBounds(state.roster);
 
-        // 1. Budget Hero & Slider
+        // 1. Budget Hero, Slider & Variance Badge
         document.getElementById('budgetHeroDisplay').textContent = formatINR(state.targetBudget);
         const budgetInput = document.getElementById('budgetInput');
         if (document.activeElement !== budgetInput) {
@@ -1334,34 +1471,58 @@
         }
         document.getElementById('budgetSlider').value = Math.min(650000, Math.max(18000, state.targetBudget));
 
-        const delta = subtotal - state.targetBudget;
-        const fitPill = document.getElementById('budgetFitPill');
-        if (Math.abs(delta) <= 1500) {
-          fitPill.textContent = 'Exact fit';
-          fitPill.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-hig-accent-soft text-hig-accent';
-        } else if (delta < 0) {
-          fitPill.textContent = `${formatINR(Math.abs(delta))} under`;
-          fitPill.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full hig-secondary text-hig-secondary';
-        } else {
-          fitPill.textContent = `${formatINR(delta)} over`;
-          fitPill.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
-        }
+        // Highlight active quick budget chip
+        document.querySelectorAll('.budget-chip').forEach(chip => {
+          const isMatch = Number(chip.dataset.budget) === state.targetBudget;
+          chip.className = isMatch
+            ? 'budget-chip shrink-0 min-h-[32px] px-3 rounded-full bg-hig-accent text-white text-xs font-semibold transition tabular-nums'
+            : 'budget-chip shrink-0 min-h-[32px] px-3 rounded-full hig-secondary text-xs font-semibold text-hig-secondary hover:text-hig-primary transition tabular-nums';
+        });
 
-        // 2. Artist Count Hero & Stepper
+        const delta = subtotal - state.targetBudget;
+        const varianceBadge = document.getElementById('budgetVarianceBadge');
+        const dockStatusPill = document.getElementById('dockStatusPill');
+
+        let badgeText = '';
+        let badgeClasses = '';
+        if (Math.abs(delta) <= 1000) {
+          badgeText = 'Exact Fit';
+          badgeClasses = 'bg-hig-accent-soft text-hig-accent';
+        } else if (delta < 0) {
+          badgeText = `Within Budget · ${formatINR(Math.abs(delta))} buffer`;
+          badgeClasses = 'bg-[var(--green-soft)] text-[var(--green)]';
+        } else {
+          badgeText = `${formatINR(delta)} over budget`;
+          badgeClasses = 'bg-[var(--amber-soft)] text-[var(--amber)]';
+        }
+        varianceBadge.textContent = badgeText;
+        varianceBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeClasses}`;
+        dockStatusPill.textContent = badgeText;
+        dockStatusPill.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClasses}`;
+
+        // 2. Headcount Hero, Quick Pills & Floor Warning
         document.getElementById('artistSlider').value = Math.min(12, Math.max(1, count));
         document.getElementById('artistCountHero').textContent = `${count} ${count === 1 ? 'Artist' : 'Artists'}`;
         document.getElementById('artistEnsembleForm').textContent = COUNT_LABELS[count] || 'Custom';
+        document.getElementById('spanHintText').textContent = `Floor ${formatINR(bounds.min)} · Peak ${formatINR(bounds.max)}`;
 
-        const bounds = getPresetBounds(state.roster);
-        document.getElementById('spanHintText').textContent = `${formatINR(bounds.min)} – ${formatINR(bounds.max)}`;
+        renderHeadcountPills(count);
+
+        // Show floor warning if all-Tier-1 floor exceeds target budget
+        const floorBanner = document.getElementById('floorWarningBanner');
+        if (state.targetBudget < bounds.min) {
+          document.getElementById('floorWarnCount').textContent = count;
+          document.getElementById('floorWarnAmount').textContent = formatINR(bounds.min);
+          floorBanner.classList.remove('hidden');
+        } else {
+          floorBanner.classList.add('hidden');
+        }
 
         // 3. Master 4-Detent Graduation State
-        const avgTier = count > 0 ? state.roster.reduce((s, m) => s + m.tier, 0) / count : 1;
         const uniformTier = state.roster.every(m => m.tier === state.roster[0].tier) ? state.roster[0].tier : null;
-
         document.getElementById('masterGraduationSubtitle').textContent = uniformTier
-          ? `Uniform ${TIER_NAMES[uniformTier]}`
-          : `Mixed Combination · Avg Tier ${avgTier.toFixed(1)}`;
+          ? `Uniform ${TIER_NAMES[uniformTier]} across all artists`
+          : `Lead Vocalist Tier ${leadTier} · Supporting artists capped at Tier ${leadTier}`;
 
         document.querySelectorAll('.master-detent-btn').forEach(btn => {
           const t = Number(btn.dataset.tier);
@@ -1374,7 +1535,38 @@
         renderRecommendedStrip();
         renderPresetList();
         renderActiveRoster();
-        renderFloatingDock(subtotal, grandTotal);
+        renderQuotePreview();
+
+        // 4. Floating Dock
+        document.getElementById('dockTotalDisplay').textContent = formatINR(subtotal);
+        document.getElementById('dockHeadcountDisplay').textContent = `· ${count} ${count === 1 ? 'Artist' : 'Artists'}`;
+        document.getElementById('dockSubnote').textContent = state.quoteFormat === 'client'
+          ? 'Client Quote ready · Sound, travel & taxes separate'
+          : 'Internal Breakdown ready · Includes per-artist tiers & fees';
+      }
+
+      function renderHeadcountPills(activeCount) {
+        const strip = document.getElementById('headcountPillStrip');
+        const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        strip.innerHTML = nums.map(n => {
+          const isActive = n === activeCount;
+          return `
+            <button type="button" data-count="${n}"
+              class="hc-pill shrink-0 min-w-[36px] min-h-[32px] px-2.5 rounded-full text-xs font-semibold tabular-nums transition ${
+                isActive
+                  ? 'bg-hig-accent text-white shadow-sm'
+                  : 'hig-secondary text-hig-secondary hover:text-hig-primary'
+              }">
+              ${n}
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('.hc-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectBestPresetForCount(Number(btn.dataset.count));
+          });
+        });
       }
 
       function renderRecommendedStrip() {
@@ -1389,11 +1581,11 @@
           return { preset: p, bounds: b, fits, dist };
         }).sort((a, b) => a.dist - b.dist || b.preset.count - a.preset.count);
 
-        strip.innerHTML = ranked.slice(0, 7).map(({ preset, bounds, fits }) => {
+        strip.innerHTML = ranked.slice(0, 8).map(({ preset, bounds, fits }) => {
           const isActive = !state.isCustomLineup && preset.id === state.selectedPresetId;
           return `
             <button type="button" data-preset-id="${preset.id}"
-              class="rec-pill shrink-0 min-h-[44px] text-left px-3.5 py-2.5 rounded-2xl transition ${
+              class="rec-pill shrink-0 min-h-[48px] text-left px-3.5 py-2.5 rounded-2xl transition ${
                 isActive
                   ? 'hig-surface ring-2 ring-[var(--accent)] shadow-sm'
                   : 'hig-surface hover:opacity-85'
@@ -1402,8 +1594,11 @@
                 <span class="text-[11px] font-semibold text-hig-accent">${preset.count}P</span>
                 <span class="text-xs sm:text-sm font-semibold text-hig-primary whitespace-nowrap">${preset.name}</span>
               </div>
-              <div class="text-[11px] mt-0.5 tabular-nums ${fits ? 'text-hig-secondary' : 'text-hig-tertiary'}">
-                ${formatINR(bounds.min)} – ${formatINR(bounds.max)}
+              <div class="text-[11px] mt-0.5 tabular-nums flex items-center gap-1.5">
+                <span class="${fits ? 'text-[var(--green)] font-medium' : 'text-hig-tertiary'}">
+                  ${fits ? 'Fits budget' : 'Outside target'}
+                </span>
+                <span class="text-hig-tertiary">· ${formatINR(bounds.min)}–${formatINR(bounds.max)}</span>
               </div>
             </button>
           `;
@@ -1418,7 +1613,7 @@
 
       function renderPresetList() {
         const count = state.roster.length;
-        document.getElementById('lineupSectionCount').textContent = `${count}-${count === 1 ? 'Artist' : 'Artist'}`;
+        document.getElementById('lineupSectionCount').textContent = `${count}-Artist`;
         document.getElementById('customStatusPill').classList.toggle('hidden', !state.isCustomLineup);
 
         const listEl = document.getElementById('presetList');
@@ -1428,7 +1623,7 @@
         if (matching.length === 0) {
           listEl.innerHTML = `
             <div class="p-5 text-xs sm:text-sm text-hig-secondary">
-              Custom ${count}-artist ensemble active. Slide between 1 and 12 artists to browse standard templates.
+              Custom ${count}-artist ensemble active. Select 1 to 12 artists to browse standard templates.
             </div>
           `;
           return;
@@ -1455,8 +1650,8 @@
                   <div class="text-xs font-medium tabular-nums ${fits ? 'text-hig-primary' : 'text-hig-tertiary'}">
                     ${formatINR(b.min)} – ${formatINR(b.max)}
                   </div>
-                  <div class="text-[11px] ${fits ? 'text-hig-accent font-medium' : 'text-hig-tertiary'}">
-                    ${fits ? 'Within budget' : 'Outside target'}
+                  <div class="text-[11px] ${fits ? 'text-[var(--green)] font-medium' : 'text-hig-tertiary'}">
+                    ${fits ? 'Within budget' : `Floor ${formatINR(b.min)}`}
                   </div>
                 </div>
                 <span class="w-5 text-center font-bold text-hig-accent">${isSelected ? '✓' : ''}</span>
@@ -1479,8 +1674,10 @@
           : (activePreset ? activePreset.name : 'Live Ensemble');
 
         document.getElementById('activeEnsembleHeading').textContent = title;
+        const leadTier = getLeadSingerTier();
+        document.getElementById('leadCeilingLabel').textContent = `Tier ${leadTier}`;
 
-        // Compact Preview Chips (Progressive Disclosure Collapsed View)
+        // Collapsed Compact Summary Chips
         const previewEl = document.getElementById('compactRosterPreview');
         previewEl.classList.toggle('hidden', state.rosterExpanded);
         previewEl.innerHTML = state.roster.map(m => `
@@ -1490,7 +1687,7 @@
           </span>
         `).join('');
 
-        // Expanded Per-Artist Stepped 4-Tier Controls
+        // Expanded Individual Artist Rows
         const expandedEl = document.getElementById('expandedRosterEditor');
         expandedEl.classList.toggle('hidden', !state.rosterExpanded);
 
@@ -1498,15 +1695,21 @@
         rowsContainer.innerHTML = state.roster.map((member, idx) => {
           const catRates = rateMatrix[member.category] || rateMatrix.instrumentalist;
           const fee = getArtistFee(member);
+          const isLead = member.category === 'lead';
+          const roleBadge = isLead ? 'Frontliner' : (member.category === 'backing' ? 'Chorus' : 'Instrument');
 
           return `
             <div class="p-4 sm:px-6 sm:py-4 space-y-3">
-              <div class="flex items-center justify-between gap-3">
+              <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-xs font-semibold text-hig-tertiary tabular-nums">${idx + 1}.</span>
-                    <span class="text-sm sm:text-base font-semibold text-hig-primary truncate">${member.role}</span>
+                    <span class="text-sm sm:text-base font-semibold text-hig-primary">${member.role}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                      isLead ? 'bg-hig-accent-soft text-hig-accent' : 'hig-secondary text-hig-secondary'
+                    }">${roleBadge}</span>
                   </div>
+                  ${member.detail ? `<p class="text-xs text-hig-secondary mt-0.5 pl-5">${member.detail}</p>` : ''}
                 </div>
 
                 <div class="flex items-center gap-2.5 shrink-0">
@@ -1518,19 +1721,26 @@
                 </div>
               </div>
 
-              <!-- Stepped 4-Tier Detent Control per Artist -->
+              <!-- Stepped 4-Tier Detent Control per Artist (Clamped at Lead Vocalist Tier) -->
               <div role="group" aria-label="Tier for ${member.role}" class="grid grid-cols-4 gap-1.5 p-1 rounded-xl hig-secondary">
                 ${[1, 2, 3, 4].map(t => {
                   const isActive = member.tier === t;
+                  const isLockedByLead = !isLead && t > leadTier;
                   return `
                     <button type="button" data-uid="${member.uid}" data-tier="${t}"
-                      class="artist-detent-btn min-h-[40px] px-1.5 py-1 rounded-lg text-center transition flex flex-col items-center justify-center ${
+                      ${isLockedByLead ? 'aria-disabled="true"' : ''}
+                      class="artist-detent-btn min-h-[42px] px-1.5 py-1 rounded-lg text-center transition flex flex-col items-center justify-center ${
                         isActive
                           ? 'hig-surface text-hig-primary font-semibold shadow-sm'
-                          : 'text-hig-secondary hover:text-hig-primary font-medium'
+                          : isLockedByLead
+                            ? 'opacity-40 cursor-not-allowed text-hig-tertiary'
+                            : 'text-hig-secondary hover:text-hig-primary font-medium'
                       }">
-                      <span class="text-[11px]">Tier ${t}</span>
-                      <span class="text-[11px] tabular-nums ${isActive ? 'text-hig-accent' : 'opacity-75'}">${formatINR(catRates[t])}</span>
+                      <span class="text-[11px] flex items-center gap-1">
+                        <span>T${t}</span>
+                        ${isLockedByLead ? '<span class="text-[9px]">🔒</span>' : ''}
+                      </span>
+                      <span class="text-[11px] tabular-nums ${isActive ? 'text-hig-accent' : 'opacity-80'}">${formatINR(catRates[t])}</span>
                     </button>
                   `;
                 }).join('')}
@@ -1542,10 +1752,29 @@
         rowsContainer.querySelectorAll('.artist-detent-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const target = state.roster.find(m => m.uid === btn.dataset.uid);
-            if (target) {
-              target.tier = Number(btn.dataset.tier);
-              renderAll();
+            if (!target) return;
+            const requestedTier = Number(btn.dataset.tier);
+            const currentLeadTier = getLeadSingerTier();
+
+            if (target.category !== 'lead' && requestedTier > currentLeadTier) {
+              const notice = `Capped at Lead Vocalist tier (Tier ${currentLeadTier})`;
+              showCeilingInlineNotice(notice);
+              showToast(notice, '🔒');
+              return;
             }
+
+            target.tier = requestedTier;
+
+            if (target.category === 'lead') {
+              const adjusted = enforceLeadSingerCeiling(state.roster);
+              if (adjusted > 0) {
+                const msg = `${adjusted} supporting ${adjusted === 1 ? 'artist' : 'artists'} stepped down to Tier ${requestedTier}`;
+                showCeilingInlineNotice(msg);
+                showToast(msg, '↓');
+              }
+            }
+
+            renderAll();
           });
         });
 
@@ -1556,71 +1785,73 @@
         });
       }
 
-      function renderFloatingDock(subtotal, grandTotal) {
-        document.getElementById('dockTotalDisplay').textContent = formatINR(grandTotal);
-        document.getElementById('dockHeadcountDisplay').textContent = `· ${state.roster.length} ${state.roster.length === 1 ? 'Artist' : 'Artists'}`;
-
-        const hasAddons = state.soundAddon > 0 || state.travelAddon > 0 || state.gstPercent > 0;
-        document.getElementById('dockSubnote').textContent = hasAddons
-          ? `Artist fees ${formatINR(subtotal)} + configured add-ons`
-          : 'Artist fees only · Sound, travel & GST extra';
-      }
-
       // =========================================================================
-      // 7. CLEAN CLIENT QUOTE GENERATOR
+      // 7. QUOTE FORMATTING (CLIENT QUOTE VS. INTERNAL BREAKDOWN)
       // =========================================================================
-      function buildClientQuoteText(shortPitch = false) {
+      function buildQuoteText(format = state.quoteFormat) {
         const activePreset = ENSEMBLE_PRESETS.find(p => p.id === state.selectedPresetId);
         const title = state.isCustomLineup
           ? `${state.roster.length}-Piece Custom Live Ensemble`
           : (activePreset ? activePreset.name : 'Live Ensemble');
 
         const subtotal = getRosterSubtotal();
-        const gstAmt = Math.round(subtotal * (state.gstPercent / 100));
-        const grandTotal = subtotal + state.soundAddon + state.travelAddon + gstAmt;
-
+        const delta = subtotal - state.targetBudget;
         const lines = [];
-        lines.push('MEHFIL PRODUCTIONS — LIVE ENSEMBLE PROPOSAL');
-        if (state.clientName.trim()) lines.push(`Event: ${state.clientName.trim()}`);
-        if (state.eventCity.trim()) lines.push(`Venue / City: ${state.eventCity.trim()}`);
-        lines.push(`Ensemble: ${title} (${state.roster.length} Artists on Stage)`);
-        lines.push('');
 
-        if (shortPitch) {
+        if (format === 'client') {
+          lines.push('MEHFIL PRODUCTIONS — LIVE ENSEMBLE PROPOSAL');
+          if (state.clientName.trim()) lines.push(`Event: ${state.clientName.trim()}`);
+          if (state.eventCity.trim()) lines.push(`Venue / City: ${state.eventCity.trim()}`);
+          lines.push(`Ensemble: ${title} (${state.roster.length} ${state.roster.length === 1 ? 'Artist' : 'Artists'} on Stage)`);
+          lines.push('');
           lines.push('Stage Lineup:');
           state.roster.forEach((m, i) => {
             lines.push(`${i + 1}. ${m.role}`);
           });
           lines.push('');
-          lines.push(`Total Performance Fee: ${formatINR(grandTotal)}`);
+          lines.push(`Total Performance Fee: ${formatINR(subtotal)}`);
+          lines.push('');
+          lines.push('Note: Sound/PA production, travel, accommodation & applicable taxes are billed separately unless specified.');
         } else {
-          lines.push('Lineup & Fee Breakdown:');
+          lines.push('MEHFIL PRODUCTIONS — INTERNAL COST BREAKDOWN');
+          if (state.clientName.trim()) lines.push(`Event: ${state.clientName.trim()}`);
+          if (state.eventCity.trim()) lines.push(`Venue / City: ${state.eventCity.trim()}`);
+          lines.push(`Ensemble: ${title} (${state.roster.length} Artists · Lead Tier T${getLeadSingerTier()})`);
+          lines.push('');
+          lines.push('Per-Artist Tier & Fee Breakdown:');
           state.roster.forEach((m, i) => {
-            lines.push(`${i + 1}. ${m.role} (${TIER_NAMES[m.tier]}) — ${formatINR(getArtistFee(m))}`);
+            lines.push(`${i + 1}. ${m.role} [T${m.tier}] — ${formatINR(getArtistFee(m))}`);
           });
           lines.push('');
-          lines.push(`Artist Performance Subtotal: ${formatINR(subtotal)}`);
-          if (state.soundAddon > 0) lines.push(`Sound & PA Production: ${formatINR(state.soundAddon)}`);
-          if (state.travelAddon > 0) lines.push(`Travel & Accommodation: ${formatINR(state.travelAddon)}`);
-          if (state.gstPercent > 0) lines.push(`GST (${state.gstPercent}%): ${formatINR(gstAmt)}`);
-          lines.push(`Grand Total: ${formatINR(grandTotal)}`);
+          lines.push(`Artist Fee Subtotal: ${formatINR(subtotal)}`);
+          lines.push(`Target Budget: ${formatINR(state.targetBudget)} (${
+            Math.abs(delta) <= 1000
+              ? 'Exact Fit'
+              : delta < 0
+                ? `${formatINR(Math.abs(delta))} under budget`
+                : `${formatINR(delta)} over budget`
+          })`);
         }
 
-        lines.push('');
-        lines.push(
-          state.soundAddon === 0 && state.travelAddon === 0
-            ? 'Note: Sound/PA production, travel, accommodation & applicable taxes are billed separately unless specified.'
-            : 'Note: Proposal valid for 7 days from date of issue.'
-        );
-
         return lines.join('\n');
+      }
+
+      function renderQuotePreview() {
+        const previewEl = document.getElementById('quoteLivePreviewText');
+        if (previewEl) {
+          previewEl.textContent = buildQuoteText(state.quoteFormat);
+        }
       }
 
       // =========================================================================
       // 8. EVENT BINDINGS
       // =========================================================================
       function bindEvents() {
-        // Budget Slider & Input
+        // Mode Switcher
+        document.getElementById('modeBudgetBtn').addEventListener('click', () => setEntryMode('budget'));
+        document.getElementById('modeHeadcountBtn').addEventListener('click', () => setEntryMode('headcount'));
+
+        // Budget Slider, Direct Input & Quick Chips
         document.getElementById('budgetSlider').addEventListener('input', (e) => {
           state.targetBudget = Number(e.target.value);
           if (state.autoSyncBudget) {
@@ -1638,7 +1869,40 @@
           renderAll();
         });
 
-        // Auto-fit iOS Switch
+        document.querySelectorAll('.budget-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.targetBudget = Number(chip.dataset.budget);
+            if (state.autoSyncBudget) {
+              state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+            }
+            renderAll();
+          });
+        });
+
+        // Floor Warning Action Buttons
+        document.getElementById('raiseBudgetToFloorBtn').addEventListener('click', () => {
+          const bounds = getPresetBounds(state.roster);
+          state.targetBudget = bounds.min;
+          state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          renderAll();
+          showToast(`Budget adjusted to ${formatINR(bounds.min)}`);
+        });
+
+        document.getElementById('switchToBudgetModeBtn').addEventListener('click', () => {
+          setEntryMode('budget');
+          const ranked = getFilteredPresets().map(p => {
+            const b = getPresetBounds(p.members);
+            const fits = state.targetBudget >= b.min && state.targetBudget <= b.max;
+            const dist = fits ? 0 : (state.targetBudget < b.min ? b.min - state.targetBudget : state.targetBudget - b.max);
+            return { preset: p, dist };
+          }).sort((a, b) => a.dist - b.dist || b.preset.count - a.preset.count);
+
+          if (ranked.length > 0) {
+            applyPreset(ranked[0].preset.id, true);
+          }
+        });
+
+        // Auto-Fit Toggle & Re-balance Button
         const autoSwitch = document.getElementById('autoSyncSwitch');
         autoSwitch.addEventListener('click', () => {
           state.autoSyncBudget = !state.autoSyncBudget;
@@ -1652,7 +1916,7 @@
         document.getElementById('autoFitActionBtn').addEventListener('click', () => {
           state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
           renderAll();
-          showToast('Balanced tiers to match budget');
+          showToast('Balanced tiers within Lead Vocalist ceiling');
         });
 
         // Genre Segmented Control
@@ -1663,15 +1927,15 @@
               const active = seg.dataset.genre === state.genreFilter;
               seg.setAttribute('aria-selected', String(active));
               seg.className = active
-                ? 'genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold hig-surface text-hig-primary shadow-sm transition'
-                : 'genre-seg flex-1 sm:flex-initial min-h-[36px] px-3.5 rounded-lg text-xs sm:text-sm font-medium text-hig-secondary hover:text-hig-primary transition';
+                ? 'genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
+                : 'genre-seg flex-1 sm:flex-initial min-h-[34px] px-3 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
             });
             renderRecommendedStrip();
             renderPresetList();
           });
         });
 
-        // Artist Count Slider & Stepper
+        // Headcount Slider & Stepper
         document.getElementById('artistSlider').addEventListener('input', (e) => {
           selectBestPresetForCount(Number(e.target.value));
         });
@@ -1691,58 +1955,70 @@
           });
         });
 
-        // Progressive Disclosure: Customize Individual Artists
+        // Progressive Disclosure: Customize Individual Artist Tiers
         const toggleCustomizeBtn = document.getElementById('toggleCustomizeBtn');
         toggleCustomizeBtn.addEventListener('click', () => {
           state.rosterExpanded = !state.rosterExpanded;
           toggleCustomizeBtn.setAttribute('aria-expanded', String(state.rosterExpanded));
-          toggleCustomizeBtn.textContent = state.rosterExpanded ? 'Done' : 'Customize Artists';
+          toggleCustomizeBtn.textContent = state.rosterExpanded ? 'Done' : 'Customize Individual Artist Tiers';
           renderActiveRoster();
         });
 
         // Add Artist Button
         document.getElementById('addArtistBtn').addEventListener('click', () => {
-          const [roleName, category] = document.getElementById('addRoleSelect').value.split('|');
-          addArtistToRoster(roleName, category);
+          const [roleName, category, detail] = document.getElementById('addRoleSelect').value.split('|');
+          addArtistToRoster(roleName, category, detail);
         });
 
-        // Progressive Disclosure: Event Details & Add-ons
-        const toggleExtrasBtn = document.getElementById('toggleExtrasBtn');
-        toggleExtrasBtn.addEventListener('click', () => {
-          state.extrasExpanded = !state.extrasExpanded;
-          toggleExtrasBtn.setAttribute('aria-expanded', String(state.extrasExpanded));
-          document.getElementById('extrasPanel').classList.toggle('hidden', !state.extrasExpanded);
-          document.getElementById('extrasChevron').style.transform = state.extrasExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        // Progressive Disclosure: Event Details & Quote Preview
+        const toggleQuotePreviewBtn = document.getElementById('toggleQuotePreviewBtn');
+        toggleQuotePreviewBtn.addEventListener('click', () => {
+          state.quotePreviewExpanded = !state.quotePreviewExpanded;
+          toggleQuotePreviewBtn.setAttribute('aria-expanded', String(state.quotePreviewExpanded));
+          document.getElementById('quotePreviewPanel').classList.toggle('hidden', !state.quotePreviewExpanded);
+          document.getElementById('quotePreviewChevron').style.transform = state.quotePreviewExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+          renderQuotePreview();
         });
 
         document.getElementById('clientNameInput').addEventListener('input', (e) => {
           state.clientName = e.target.value;
+          renderQuotePreview();
         });
         document.getElementById('eventCityInput').addEventListener('input', (e) => {
           state.eventCity = e.target.value;
-        });
-        document.getElementById('soundAddonInput').addEventListener('input', (e) => {
-          state.soundAddon = Math.max(0, Number(e.target.value) || 0);
-          renderAll();
-        });
-        document.getElementById('travelAddonInput').addEventListener('input', (e) => {
-          state.travelAddon = Math.max(0, Number(e.target.value) || 0);
-          renderAll();
-        });
-        document.getElementById('gstPercentInput').addEventListener('input', (e) => {
-          state.gstPercent = Math.min(28, Math.max(0, Number(e.target.value) || 0));
-          renderAll();
+          renderQuotePreview();
         });
 
-        // Floating Dock Copy Buttons
+        // Quote Format Toggle: Client Quote vs. Internal Breakdown
+        const clientQuoteBtn = document.getElementById('quoteModeClientBtn');
+        const internalQuoteBtn = document.getElementById('quoteModeInternalBtn');
+
+        function setQuoteFormat(fmt) {
+          state.quoteFormat = fmt;
+          const isClient = fmt === 'client';
+          clientQuoteBtn.setAttribute('aria-selected', String(isClient));
+          clientQuoteBtn.className = isClient
+            ? 'min-h-[34px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
+            : 'min-h-[34px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+
+          internalQuoteBtn.setAttribute('aria-selected', String(!isClient));
+          internalQuoteBtn.className = !isClient
+            ? 'min-h-[34px] px-3.5 rounded-lg text-xs font-semibold hig-surface text-hig-primary shadow-sm transition'
+            : 'min-h-[34px] px-3.5 rounded-lg text-xs font-medium text-hig-secondary hover:text-hig-primary transition';
+
+          renderAll();
+        }
+
+        clientQuoteBtn.addEventListener('click', () => setQuoteFormat('client'));
+        internalQuoteBtn.addEventListener('click', () => setQuoteFormat('internal'));
+
+        // Floating Dock Primary Copy Quote Button
         document.getElementById('copyQuoteBtn').addEventListener('click', () => {
-          copyTextSafe(buildClientQuoteText(false), 'Client proposal copied');
-        });
-        document.getElementById('copyShortPitchBtn').addEventListener('click', () => {
-          copyTextSafe(buildClientQuoteText(true), 'Short pitch copied');
+          const label = state.quoteFormat === 'client' ? 'Client Quote copied' : 'Internal Breakdown copied';
+          copyTextSafe(buildQuoteText(state.quoteFormat), label);
         });
 
-        // Rate Matrix Sheet Modal
+        // Editable 4-Tier Rate Sheet Modal
         const rateModal = document.getElementById('rateMatrixModal');
         document.getElementById('openRateMatrixBtn').addEventListener('click', () => {
           document.querySelectorAll('.rate-edit-input').forEach(inp => {
@@ -1772,9 +2048,11 @@
           saveRateMatrixToStorage();
           if (state.autoSyncBudget) {
             state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          } else {
+            enforceLeadSingerCeiling(state.roster);
           }
           renderAll();
-          showToast('Restored standard rates');
+          showToast('Restored default rates');
         });
 
         document.getElementById('saveRatesBtn').addEventListener('click', () => {
@@ -1784,11 +2062,13 @@
           saveRateMatrixToStorage();
           if (state.autoSyncBudget) {
             state.roster = optimizeTiersForBudget(state.roster, state.targetBudget);
+          } else {
+            enforceLeadSingerCeiling(state.roster);
           }
           renderAll();
           rateModal.classList.add('hidden');
           rateModal.classList.remove('flex');
-          showToast('Rate tiers updated');
+          showToast('Rate sheet saved');
         });
       }
 
