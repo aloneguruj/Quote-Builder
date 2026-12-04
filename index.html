@@ -480,7 +480,6 @@
       flex-shrink: 0;
     }
 
-    /* 2-line balanced name wrap so full artist names never clip */
     .lead-name {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -725,7 +724,7 @@
       letter-spacing: 0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
@@ -733,9 +732,15 @@
       transition: transform 0.16s var(--spring), background 0.16s, border-color 0.16s;
     }
 
+    .headcount-btn.is-locked {
+      background: rgba(244, 184, 96, 0.25);
+      border-color: var(--tungsten);
+      box-shadow: 0 0 12px rgba(244, 184, 96, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
     .headcount-btn:active {
       transform: scale(0.9);
-      background: rgba(244, 184, 96, 0.28);
+      background: rgba(244, 184, 96, 0.32);
       border-color: var(--tungsten);
     }
 
@@ -966,6 +971,7 @@
       gap: 4px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--ink-secondary);
+      flex-shrink: 0;
     }
 
     .lock-toggle-row.is-locked .lock-pill-state {
@@ -1369,7 +1375,8 @@
     <footer class="dock-wrap">
       <div class="frosted-dock">
         <div class="dock-left">
-          <button type="button" class="headcount-btn" id="headcountBtn" aria-label="Select number of artists" onclick="openHeadcountSheet()">
+          <button type="button" class="headcount-btn" id="headcountBtn" aria-label="Select or lock number of artists" onclick="openHeadcountSheet()">
+            <span id="headcountLockIcon" style="display:none;align-items:center;"></span>
             <span id="headcountBadge">5P</span>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -1613,6 +1620,7 @@
       leadName: sanitizeLeadName(config.leadName),
       leadTier: 1,
       leadLocked: false,
+      lockedHeadcount: null, // null = unlocked | number = locked artist count (e.g., 5)
       harmonium: true,
       clientView: false,
       slots: JSON.parse(JSON.stringify(config.genres.Sufi.slots)),
@@ -1844,17 +1852,176 @@
     }
 
     /**
+     * Generates all wave-balanced tier steps from absolute Floor (Tier 0) to Maestro Ceiling (Tier 3)
+     * for a specific ensemble shape while respecting locked roles & genre Musical Load priority.
+     */
+    function buildWaveTierProgression(genre, baseLeadTier, baseSlots, lockedKeys) {
+      const chain = GENRE_PRIORITY[genre];
+      const workSlots = JSON.parse(JSON.stringify(baseSlots));
+      let workLead = state.leadLocked ? state.leadTier : 0;
+
+      Object.keys(workSlots).forEach(k => {
+        if (workSlots[k].active) {
+          if (lockedKeys.includes(k)) {
+            workSlots[k].tier = state.slots[k].tier;
+            workSlots[k].variant = state.slots[k].variant;
+            workSlots[k].locked = true;
+          } else {
+            workSlots[k].tier = 0;
+            workSlots[k].locked = false;
+          }
+        }
+      });
+
+      const snapshots = [];
+      const pushSnap = () => {
+        const evalRes = evaluateEnsemble(workLead, workSlots);
+        snapshots.push({
+          leadTier: workLead,
+          slots: JSON.parse(JSON.stringify(workSlots)),
+          _count: evalRes.count,
+          _net: evalRes.netArtist
+        });
+      };
+
+      pushSnap();
+
+      // Repeatedly perform one Wave-Up step until all unlocked active chairs reach Tier 3
+      for (let guard = 0; guard < 40; guard++) {
+        const candidates = [];
+        chain.forEach((token, priorityIdx) => {
+          if (token === "lead") {
+            if (!state.leadLocked && workLead < 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: workLead,
+                apply: () => { workLead += 1; }
+              });
+            }
+          } else if (token === "sarangi" || token === "customLead") {
+            const s = workSlots.soloist;
+            const matches = (token === "sarangi" && s.variant === "sarangi") || (token === "customLead" && s.variant !== "sarangi");
+            if (s.active && !s.locked && matches && s.tier < 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: s.tier,
+                apply: () => { s.tier += 1; }
+              });
+            }
+          } else if (token === "leadGuitar" || token === "backingGuitar") {
+            const g = workSlots.guitar;
+            const matches =
+              g.variant === "dualGuitar" ||
+              (token === "leadGuitar" && g.variant === "leadGuitar") ||
+              (token === "backingGuitar" && g.variant === "backingGuitar");
+            if (g.active && !g.locked && matches && g.tier < 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: g.tier,
+                apply: () => { g.tier += 1; }
+              });
+            }
+          } else if (token === "tabla") {
+            const p = workSlots.indianPerc;
+            if (p.active && !p.locked && p.tier < 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: p.tier,
+                apply: () => { p.tier += 1; }
+              });
+            }
+          } else if (token === "kit") {
+            const k = workSlots.kit;
+            if (k.active && !k.locked && k.tier < 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: k.tier,
+                apply: () => { k.tier += 1; }
+              });
+            }
+          } else if (workSlots[token] && workSlots[token].active && !workSlots[token].locked && workSlots[token].tier < 3) {
+            candidates.push({
+              priorityIdx,
+              currentTier: workSlots[token].tier,
+              apply: () => { workSlots[token].tier += 1; }
+            });
+          }
+        });
+
+        if (candidates.length === 0) break;
+        candidates.sort((a, b) => (a.currentTier - b.currentTier) || (a.priorityIdx - b.priorityIdx));
+        candidates[0].apply();
+        pushSnap();
+      }
+
+      return snapshots;
+    }
+
+    /**
      * Lock-Aware Ladder Builder:
-     * Injects all locked roles, variants, and pay tiers into every ladder step,
-     * preserving locked artist counts and filtering out configurations smaller than the locked minimum headcount.
+     * - When Headcount Lock is active (e.g., 5P 🔒), builds the full floor-to-Maestro wave progression
+     *   across all valid lineups of that exact headcount in the selected genre.
+     * - When Headcount is unlocked, scales cleanly from 2P–10P while respecting any locked roles.
      */
     function getEffectiveGenreLadder(genre) {
       const rawLadder = getGenreLadder(genre);
       const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
-      const hasAnyLock = state.leadLocked || lockedKeys.length > 0;
+      const hasRoleLocks = state.leadLocked || lockedKeys.length > 0;
 
-      if (!hasAnyLock) {
-        return { steps: rawLadder, minLockedHeadcount: 1, hasLocks: false };
+      // Mode A: Headcount Lock Active -> Explore full lowest-to-highest tier wave for that exact headcount!
+      if (state.lockedHeadcount !== null) {
+        const targetHC = state.lockedHeadcount;
+        const seedTemplates = [];
+
+        // Always include the user's current active stage shape as primary seed
+        seedTemplates.push({
+          leadTier: state.leadTier,
+          slots: JSON.parse(JSON.stringify(state.slots))
+        });
+
+        // Also include any genre ladder presets that match targetHC (with locked roles injected)
+        rawLadder.forEach(st => {
+          const clone = {
+            leadTier: state.leadLocked ? state.leadTier : st.leadTier,
+            slots: JSON.parse(JSON.stringify(st.slots))
+          };
+          lockedKeys.forEach(k => {
+            clone.slots[k] = {
+              active: true,
+              variant: state.slots[k].variant,
+              tier: state.slots[k].tier,
+              locked: true
+            };
+          });
+          if (evaluateEnsemble(clone.leadTier, clone.slots).count === targetHC) {
+            seedTemplates.push(clone);
+          }
+        });
+
+        const uniqueMap = new Map();
+        seedTemplates.forEach(tmpl => {
+          const waveSteps = buildWaveTierProgression(genre, tmpl.leadTier, tmpl.slots, lockedKeys);
+          waveSteps.forEach(ws => {
+            if (ws._count !== targetHC) return;
+            const sig = `${ws._net}|${Object.keys(ws.slots).filter(k => ws.slots[k].active).map(k => `${k}:${ws.slots[k].variant || ""}:${ws.slots[k].tier}`).join(",")}`;
+            if (!uniqueMap.has(sig)) {
+              uniqueMap.set(sig, ws);
+            }
+          });
+        });
+
+        const sorted = Array.from(uniqueMap.values()).sort((a, b) => a._net - b._net);
+        return {
+          steps: sorted,
+          minLockedHeadcount: targetHC,
+          hasLocks: true,
+          isHeadcountLocked: true
+        };
+      }
+
+      // Mode B: Headcount Unlocked
+      if (!hasRoleLocks) {
+        return { steps: rawLadder, minLockedHeadcount: 1, hasLocks: false, isHeadcountLocked: false };
       }
 
       const adapted = rawLadder.map(st => {
@@ -1873,7 +2040,6 @@
         return clone;
       });
 
-      // Deduplicate identical states and sort by ascending headcount then ascending netArtist fee
       const uniqueMap = new Map();
       adapted.forEach(st => {
         const evalRes = evaluateEnsemble(st.leadTier, st.slots);
@@ -1889,11 +2055,12 @@
       });
 
       const minLockedHeadcount = sorted.length > 0 ? sorted[0]._count : 1;
-      return { steps: sorted, minLockedHeadcount, hasLocks: true };
+      return { steps: sorted, minLockedHeadcount, hasLocks: true, isHeadcountLocked: false };
     }
 
     function getLockedCount() {
       let n = state.leadLocked ? 1 : 0;
+      if (state.lockedHeadcount !== null) n++;
       Object.keys(state.slots).forEach(k => {
         if (state.slots[k].active && state.slots[k].locked) n++;
       });
@@ -1902,18 +2069,34 @@
 
     function unlockAllRoles() {
       state.leadLocked = false;
+      state.lockedHeadcount = null;
       Object.keys(state.slots).forEach(k => {
         state.slots[k].locked = false;
       });
       triggerTactileFeedback();
       renderAll();
-      showToast("All roles unlocked");
+      showToast("All locks cleared");
+    }
+
+    function toggleHeadcountLock() {
+      const currentCount = computeQuote().count;
+      if (state.lockedHeadcount !== null) {
+        state.lockedHeadcount = null;
+        triggerTactileFeedback();
+        renderAll();
+        openHeadcountSheet();
+        showToast("Ensemble size unlocked");
+      } else {
+        state.lockedHeadcount = currentCount;
+        triggerTactileFeedback();
+        renderAll();
+        openHeadcountSheet();
+        showToast(`Locked to ${currentCount}P — roll dial for full tier range`);
+      }
     }
 
     /**
-     * Fixed-Headcount Budget Shifting (− / +)
-     * Follows the exact Musical Load & Exposure horizontal priority order per genre,
-     * SKIPPING any locked roles so locked artists keep their exact pay tier!
+     * Fixed-Headcount Budget Shifting (− / +) — Wave / Banded Priority Stepping
      */
     function shiftFixedHeadcountBudget(dir) {
       const btnId = dir < 0 ? "stepDownBtn" : "stepUpBtn";
@@ -1924,99 +2107,128 @@
       }
 
       const chain = GENRE_PRIORITY[state.genre];
-      const order = dir < 0 ? [...chain].reverse() : [...chain];
-      let steppedSlotKey = null;
-      let steppedLabel = "";
+      const candidates = [];
 
-      for (const token of order) {
+      chain.forEach((token, priorityIdx) => {
         if (token === "lead") {
-          if (state.leadLocked) continue;
-          const nt = state.leadTier + dir;
-          if (nt >= 0 && nt <= 3) {
-            state.leadTier = nt;
-            steppedSlotKey = "lead";
-            steppedLabel = `Lead Vocal → ${TIER_NAMES[nt]}`;
-            break;
+          if (!state.leadLocked) {
+            const nt = state.leadTier + dir;
+            if (nt >= 0 && nt <= 3) {
+              candidates.push({
+                priorityIdx,
+                currentTier: state.leadTier,
+                nextTier: nt,
+                slotKey: "lead",
+                label: `Lead Vocal → ${TIER_NAMES[nt]}`,
+                apply: () => { state.leadTier = nt; }
+              });
+            }
           }
         } else if (token === "sarangi" || token === "customLead") {
           const s = state.slots.soloist;
-          if (s.locked) continue;
           const matches = (token === "sarangi" && s.variant === "sarangi") || (token === "customLead" && s.variant !== "sarangi");
-          if (s.active && matches) {
+          if (s.active && !s.locked && matches) {
             const nt = s.tier + dir;
             if (nt >= 0 && nt <= 3) {
-              s.tier = nt;
-              steppedSlotKey = "soloist";
-              steppedLabel = `${VARIANT_LABELS[s.variant]} → ${TIER_NAMES[nt]}`;
-              break;
+              candidates.push({
+                priorityIdx,
+                currentTier: s.tier,
+                nextTier: nt,
+                slotKey: "soloist",
+                label: `${VARIANT_LABELS[s.variant]} → ${TIER_NAMES[nt]}`,
+                apply: () => { s.tier = nt; }
+              });
             }
           }
         } else if (token === "leadGuitar" || token === "backingGuitar") {
           const g = state.slots.guitar;
-          if (g.locked) continue;
           const matches =
             g.variant === "dualGuitar" ||
             (token === "leadGuitar" && g.variant === "leadGuitar") ||
             (token === "backingGuitar" && g.variant === "backingGuitar");
-          if (g.active && matches) {
+          if (g.active && !g.locked && matches) {
             const nt = g.tier + dir;
             if (nt >= 0 && nt <= 3) {
-              g.tier = nt;
-              steppedSlotKey = "guitar";
-              steppedLabel = `${VARIANT_LABELS[g.variant]} → ${TIER_NAMES[nt]}`;
-              break;
+              candidates.push({
+                priorityIdx,
+                currentTier: g.tier,
+                nextTier: nt,
+                slotKey: "guitar",
+                label: `${VARIANT_LABELS[g.variant]} → ${TIER_NAMES[nt]}`,
+                apply: () => { g.tier = nt; }
+              });
             }
           }
         } else if (token === "tabla") {
           const p = state.slots.indianPerc;
-          if (p.locked) continue;
-          if (p.active) {
+          if (p.active && !p.locked) {
             const nt = p.tier + dir;
             if (nt >= 0 && nt <= 3) {
-              p.tier = nt;
-              steppedSlotKey = "indianPerc";
-              steppedLabel = `${VARIANT_LABELS[p.variant]} → ${TIER_NAMES[nt]}`;
-              break;
+              candidates.push({
+                priorityIdx,
+                currentTier: p.tier,
+                nextTier: nt,
+                slotKey: "indianPerc",
+                label: `${VARIANT_LABELS[p.variant]} → ${TIER_NAMES[nt]}`,
+                apply: () => { p.tier = nt; }
+              });
             }
           }
         } else if (token === "kit") {
           const k = state.slots.kit;
-          if (k.locked) continue;
-          if (k.active) {
+          if (k.active && !k.locked) {
             const nt = k.tier + dir;
             if (nt >= 0 && nt <= 3) {
-              k.tier = nt;
-              steppedSlotKey = "kit";
-              steppedLabel = `${VARIANT_LABELS[k.variant]} → ${TIER_NAMES[nt]}`;
-              break;
+              candidates.push({
+                priorityIdx,
+                currentTier: k.tier,
+                nextTier: nt,
+                slotKey: "kit",
+                label: `${VARIANT_LABELS[k.variant]} → ${TIER_NAMES[nt]}`,
+                apply: () => { k.tier = nt; }
+              });
             }
           }
-        } else if (state.slots[token] && state.slots[token].active) {
-          if (state.slots[token].locked) continue;
+        } else if (state.slots[token] && state.slots[token].active && !state.slots[token].locked) {
           const nt = state.slots[token].tier + dir;
           if (nt >= 0 && nt <= 3) {
-            state.slots[token].tier = nt;
-            steppedSlotKey = token;
             const mapName = token === "bgPair" ? "BG Vocals (2)" : token === "bass" ? "Bass Guitar" : token === "percussion" ? "Percussion" : "Keyboard";
-            steppedLabel = `${mapName} → ${TIER_NAMES[nt]}`;
-            break;
+            candidates.push({
+              priorityIdx,
+              currentTier: state.slots[token].tier,
+              nextTier: nt,
+              slotKey: token,
+              label: `${mapName} → ${TIER_NAMES[nt]}`,
+              apply: () => { state.slots[token].tier = nt; }
+            });
           }
         }
+      });
+
+      let chosen = null;
+      if (candidates.length > 0) {
+        if (dir > 0) {
+          candidates.sort((a, b) => (a.currentTier - b.currentTier) || (a.priorityIdx - b.priorityIdx));
+        } else {
+          candidates.sort((a, b) => (b.currentTier - a.currentTier) || (b.priorityIdx - a.priorityIdx));
+        }
+        chosen = candidates[0];
+        chosen.apply();
       }
 
-      if (steppedSlotKey) {
+      if (chosen) {
         triggerTactileFeedback();
         renderDock();
         flashDockTotal();
-        flashPulse([steppedSlotKey]);
-        showToast(steppedLabel);
+        flashPulse([chosen.slotKey]);
+        showToast(chosen.label);
       } else {
         triggerTactileFeedback();
-        const hasLocks = getLockedCount() > 0;
+        const hasRoleLocks = state.leadLocked || Object.keys(state.slots).some(k => state.slots[k].active && state.slots[k].locked);
         showToast(
           dir < 0
-            ? (hasLocks ? "Unlocked roles at floor rates" : "At floor rates for this headcount")
-            : (hasLocks ? "Unlocked roles at max rates" : "At max rates for this headcount")
+            ? (hasRoleLocks ? "Unlocked roles at floor rates" : "At floor rates for this headcount")
+            : (hasRoleLocks ? "Unlocked roles at max rates" : "At max rates for this headcount")
         );
       }
     }
@@ -2036,7 +2248,6 @@
       state.leadTier = state.leadLocked ? state.leadTier : stepObj.leadTier;
       Object.keys(next).forEach(k => {
         if (state.slots[k].active && state.slots[k].locked) {
-          // Preserve locked slot intact
           return;
         }
         state.slots[k] = {
@@ -2058,6 +2269,7 @@
       state.harmonium = gDef.harmonium;
       state.leadTier = gDef.leadTier;
       state.leadLocked = false;
+      state.lockedHeadcount = null;
       state.slots = JSON.parse(JSON.stringify(gDef.slots));
       Object.keys(state.slots).forEach(k => { state.slots[k].locked = false; });
 
@@ -2186,6 +2398,11 @@
     function handleSlotTap(slotKey) {
       const slot = state.slots[slotKey];
       if (!slot.active) {
+        if (state.lockedHeadcount !== null) {
+          triggerTactileFeedback();
+          showToast(`Unlock ${state.lockedHeadcount}P headcount to add slots`);
+          return;
+        }
         slot.active = true;
         slot.locked = false;
         triggerTactileFeedback();
@@ -2203,8 +2420,24 @@
 
     function renderDock() {
       const q = computeQuote();
+      if (state.lockedHeadcount !== null && state.lockedHeadcount !== q.count) {
+        state.lockedHeadcount = q.count;
+      }
+
+      const hcBtn = document.getElementById("headcountBtn");
+      const hcLockIcon = document.getElementById("headcountLockIcon");
+      const isHcLocked = state.lockedHeadcount !== null;
+
+      if (hcBtn) hcBtn.classList.toggle("is-locked", isHcLocked);
+      if (hcLockIcon) {
+        hcLockIcon.style.display = isHcLocked ? "inline-flex" : "none";
+        hcLockIcon.innerHTML = isHcLocked ? ICONS.lockClosed : "";
+      }
+
       document.getElementById("headcountBadge").textContent = `${q.count}P`;
-      document.getElementById("dockGenreSub").textContent = `${state.genre.toUpperCase()} ENSEMBLE`;
+      document.getElementById("dockGenreSub").textContent = isHcLocked
+        ? `${state.genre.toUpperCase()} • ${q.count}P LOCKED`
+        : `${state.genre.toUpperCase()} ENSEMBLE`;
       document.getElementById("dockTotal").textContent = formatINR(q.grandTotal);
       drawVerticalWheel();
     }
@@ -2277,7 +2510,9 @@
         applyLadderStep(steps[next]);
       } else {
         triggerTactileFeedback();
-        if (dir < 0 && eff.hasLocks && eff.minLockedHeadcount > 2) {
+        if (eff.isHeadcountLocked) {
+          showToast(dir > 0 ? `Max ${state.lockedHeadcount}P Maestro tier` : `Min ${state.lockedHeadcount}P floor tier`);
+        } else if (dir < 0 && eff.hasLocks && eff.minLockedHeadcount > 2) {
           showToast(`Locked roles require at least ${eff.minLockedHeadcount}P`);
         } else {
           showToast(dir > 0 ? `Max ${state.genre} lineup` : `Min ${state.genre} lineup`);
@@ -2324,9 +2559,13 @@
           } else {
             drawVerticalWheel();
             const now = Date.now();
-            if (moved < 0 && eff.hasLocks && eff.minLockedHeadcount > 2 && now - lastClampToastAt > 1400) {
+            if (now - lastClampToastAt > 1400) {
               lastClampToastAt = now;
-              showToast(`Locked roles require at least ${eff.minLockedHeadcount}P`);
+              if (eff.isHeadcountLocked) {
+                showToast(moved > 0 ? `Max ${state.lockedHeadcount}P Maestro tier` : `Min ${state.lockedHeadcount}P floor tier`);
+              } else if (moved < 0 && eff.hasLocks && eff.minLockedHeadcount > 2) {
+                showToast(`Locked roles require at least ${eff.minLockedHeadcount}P`);
+              }
             }
           }
         } else {
@@ -2344,14 +2583,18 @@
       }, { passive: false });
     }
 
-    // Direct Number of Artists Selector (Headcount Picker Sheet)
+    // Direct Number of Artists Selector & Headcount Lock Sheet
     function openHeadcountSheet() {
       triggerTactileFeedback();
       const currentCount = computeQuote().count;
-      const eff = getEffectiveGenreLadder(state.genre);
+      const isHcLocked = state.lockedHeadcount !== null;
+      const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
+      const hasRoleLocks = state.leadLocked || lockedKeys.length > 0;
+
       const rawLadder = getGenreLadder(state.genre);
 
-      // Group raw genre ladder by headcount (2P..7P or 2P..10P)
+      // Compute minimum headcount required by locked roles
+      let minRoleLockedHC = 1;
       const byCount = new Map();
       rawLadder.forEach(st => {
         const { count, netArtist } = evaluateEnsemble(st.leadTier, st.slots);
@@ -2360,22 +2603,50 @@
         }
       });
 
-      // Also build lock-preserved mapping per headcount if locks exist
       const lockedByCount = new Map();
-      eff.steps.forEach(st => {
-        if (!lockedByCount.has(st._count)) {
-          lockedByCount.set(st._count, st);
+      rawLadder.forEach(st => {
+        const clone = {
+          leadTier: state.leadLocked ? state.leadTier : st.leadTier,
+          slots: JSON.parse(JSON.stringify(st.slots))
+        };
+        lockedKeys.forEach(k => {
+          clone.slots[k] = {
+            active: true,
+            variant: state.slots[k].variant,
+            tier: state.slots[k].tier,
+            locked: true
+          };
+        });
+        const ev = evaluateEnsemble(clone.leadTier, clone.slots);
+        if (!lockedByCount.has(ev.count)) {
+          lockedByCount.set(ev.count, clone);
         }
       });
+
+      if (hasRoleLocks && lockedByCount.size > 0) {
+        minRoleLockedHC = Math.min(...Array.from(lockedByCount.keys()));
+      }
 
       const allCounts = Array.from(byCount.keys()).sort((a, b) => a - b);
 
       document.getElementById("headcountSheetTitle").textContent = `${state.genre} Ensemble Size`;
       document.getElementById("headcountBody").innerHTML = `
-        ${eff.hasLocks ? `<div style="font-size:11.5px;color:var(--tungsten);background:rgba(244,184,96,0.1);border:1px solid rgba(244,184,96,0.28);padding:8px 11px;border-radius:12px;">Locked roles active — minimum ${eff.minLockedHeadcount}P required to keep locked artists.</div>` : ""}
+        <div class="lock-toggle-row ${isHcLocked ? "is-locked" : ""}" onclick="toggleHeadcountLock()">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink);">Lock ${currentCount}P Headcount</div>
+            <div style="font-size:11px;color:var(--ink-secondary);">Vertical wheel glides from lowest to highest tiers in ${currentCount}P</div>
+          </div>
+          <span class="lock-pill-state">
+            ${isHcLocked ? ICONS.lockClosed : ICONS.lockOpen}
+            <span>${isHcLocked ? "Locked" : "Unlocked"}</span>
+          </span>
+        </div>
+
+        ${hasRoleLocks ? `<div style="font-size:11.5px;color:var(--tungsten);background:rgba(244,184,96,0.1);border:1px solid rgba(244,184,96,0.28);padding:8px 11px;border-radius:12px;">Locked roles active — minimum ${minRoleLockedHC}P required.</div>` : ""}
+
         ${allCounts.map(cnt => {
-          const isBelowLock = eff.hasLocks && cnt < eff.minLockedHeadcount;
-          const targetStep = eff.hasLocks ? lockedByCount.get(cnt) : byCount.get(cnt).baseStep;
+          const isBelowLock = hasRoleLocks && cnt < minRoleLockedHC;
+          const targetStep = hasRoleLocks ? lockedByCount.get(cnt) : byCount.get(cnt).baseStep;
           const evalStep = targetStep || byCount.get(cnt).baseStep;
           const { netArtist } = evaluateEnsemble(evalStep.leadTier, evalStep.slots);
           const estQuote = roundThousand(netArtist * (1 + getCommissionPct(netArtist) / 100));
@@ -2385,7 +2656,7 @@
             <button
               type="button"
               class="hc-option ${cnt === currentCount ? "selected" : ""} ${isBelowLock ? "disabled" : ""}"
-              onclick="${isBelowLock ? `showToast('Locked roles require at least ${eff.minLockedHeadcount}P')` : `selectHeadcountPreset(${cnt})`}"
+              onclick="${isBelowLock ? `showToast('Locked roles require at least ${minRoleLockedHC}P')` : `selectHeadcountPreset(${cnt})`}"
             >
               <div style="min-width:0;flex:1;">
                 <div style="font-size:14px;font-weight:700;color:var(--ink);">${cnt} Artists (${cnt}P)</div>
@@ -2418,15 +2689,37 @@
     }
 
     function selectHeadcountPreset(targetCount) {
-      const eff = getEffectiveGenreLadder(state.genre);
-      const match = eff.steps.find(st => st._count === targetCount) ||
-        getGenreLadder(state.genre).find(st => evaluateEnsemble(st.leadTier, st.slots).count === targetCount);
+      const rawLadder = getGenreLadder(state.genre);
+      const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
+      let match = null;
+
+      for (const st of rawLadder) {
+        const clone = {
+          leadTier: state.leadLocked ? state.leadTier : st.leadTier,
+          slots: JSON.parse(JSON.stringify(st.slots))
+        };
+        lockedKeys.forEach(k => {
+          clone.slots[k] = {
+            active: true,
+            variant: state.slots[k].variant,
+            tier: state.slots[k].tier,
+            locked: true
+          };
+        });
+        if (evaluateEnsemble(clone.leadTier, clone.slots).count === targetCount) {
+          match = clone;
+          break;
+        }
+      }
 
       if (match) {
+        if (state.lockedHeadcount !== null) {
+          state.lockedHeadcount = targetCount;
+        }
         triggerTactileFeedback();
         closeAllSheets();
         applyLadderStep(match);
-        showToast(`Switched to ${targetCount}P ${state.genre} lineup`);
+        showToast(state.lockedHeadcount !== null ? `Switched & locked to ${targetCount}P` : `Switched to ${targetCount}P ${state.genre} lineup`);
       }
     }
 
@@ -2556,7 +2849,7 @@
                 <button
                   type="button"
                   class="opt-btn ${slot.variant === v ? "selected" : ""}"
-                  onclick="state.slots.soloist.variant='${v}'; triggerTactileFeedback(); renderAll(); openSlotInspector('soloist');"
+                  onclick="changeSlotVariant('soloist', '${v}')"
                 >${VARIANT_LABELS[v]}<span>${v === "dualSolo" ? "2 Artists" : "1 Artist"}</span></button>
               `).join("")}
             </div>
@@ -2581,7 +2874,7 @@
                 <button
                   type="button"
                   class="opt-btn ${slot.variant === v ? "selected" : ""}"
-                  onclick="state.slots.guitar.variant='${v}'; triggerTactileFeedback(); renderAll(); openSlotInspector('guitar');"
+                  onclick="changeSlotVariant('guitar', '${v}')"
                 >${VARIANT_LABELS[v]}<span>${v === "dualGuitar" ? "2 Artists" : "1 Artist"}</span></button>
               `).join("")}
             </div>
@@ -2598,12 +2891,12 @@
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "tabla" ? "selected" : ""}"
-                onclick="state.slots.indianPerc.variant='tabla'; triggerTactileFeedback(); renderAll(); openSlotInspector('indianPerc');"
+                onclick="changeSlotVariant('indianPerc', 'tabla')"
               >Tabla<span>Classical / Sufi / Ghazal</span></button>
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "dholak" ? "selected" : ""}"
-                onclick="state.slots.indianPerc.variant='dholak'; triggerTactileFeedback(); renderAll(); openSlotInspector('indianPerc');"
+                onclick="changeSlotVariant('indianPerc', 'dholak')"
               >Dholak<span>Bollywood / Folk Groove</span></button>
             </div>
           </div>
@@ -2619,12 +2912,12 @@
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "drums" ? "selected" : ""}"
-                onclick="state.slots.kit.variant='drums'; triggerTactileFeedback(); renderAll(); openSlotInspector('kit');"
+                onclick="changeSlotVariant('kit', 'drums')"
               >Drums<span>Full Acoustic / Hybrid</span></button>
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "cajon" ? "selected" : ""}"
-                onclick="state.slots.kit.variant='cajon'; triggerTactileFeedback(); renderAll(); openSlotInspector('kit');"
+                onclick="changeSlotVariant('kit', 'cajon')"
               >Cajon<span>₹6k–₹15k Acoustic</span></button>
             </div>
           </div>
@@ -2685,6 +2978,23 @@
       openSheet("inspectSheet");
     }
 
+    function changeSlotVariant(slotKey, newVariant) {
+      const slot = state.slots[slotKey];
+      const wasTwo = slot.variant === "dualSolo" || slot.variant === "dualGuitar";
+      const willBeTwo = newVariant === "dualSolo" || newVariant === "dualGuitar";
+
+      if (state.lockedHeadcount !== null && wasTwo !== willBeTwo) {
+        triggerTactileFeedback();
+        showToast(`Unlock ${state.lockedHeadcount}P headcount to switch between 1 & 2 artists`);
+        return;
+      }
+
+      slot.variant = newVariant;
+      triggerTactileFeedback();
+      renderAll();
+      openSlotInspector(slotKey);
+    }
+
     function setSlotTier(slotKey, tierIdx) {
       state.slots[slotKey].tier = tierIdx;
       triggerTactileFeedback();
@@ -2693,6 +3003,11 @@
     }
 
     function deactivateSlot(slotKey) {
+      if (state.lockedHeadcount !== null) {
+        triggerTactileFeedback();
+        showToast(`Unlock ${state.lockedHeadcount}P headcount to remove slots`);
+        return;
+      }
       state.slots[slotKey].active = false;
       state.slots[slotKey].locked = false;
       triggerTactileFeedback();
