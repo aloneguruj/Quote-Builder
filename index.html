@@ -28,6 +28,12 @@
       padding: 0;
     }
 
+    button, input {
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+    }
+
     html, body {
       width: 100%;
       height: 100dvh;
@@ -62,31 +68,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 8px) + 8px) 14px 6px 16px;
+      padding: calc(env(safe-area-inset-top, 8px) + 8px) 12px 6px 14px;
       gap: 6px;
     }
 
     .brand-title {
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--ink);
       white-space: nowrap;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .mode-pill {
-      height: 30px;
-      padding: 0 10px;
+      height: 29px;
+      padding: 0 9px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
       background: var(--surface);
@@ -99,6 +103,7 @@
       gap: 5px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.16s var(--spring), border-color 0.2s, background 0.2s, color 0.2s;
     }
 
@@ -128,8 +133,8 @@
     }
 
     .unlock-pill {
-      height: 30px;
-      padding: 0 9px;
+      height: 29px;
+      padding: 0 8px;
       border-radius: 999px;
       border: 1px solid rgba(244, 184, 96, 0.42);
       background: rgba(244, 184, 96, 0.14);
@@ -140,8 +145,9 @@
       cursor: pointer;
       display: none;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.18s var(--spring), background 0.18s;
     }
 
@@ -155,8 +161,8 @@
     }
 
     .icon-circle-btn {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
       background: var(--surface);
@@ -233,6 +239,25 @@
       justify-content: space-between;
       gap: 10px;
       padding: 2px 0;
+      transition: transform 0.36s var(--spring);
+    }
+
+    .app.is-client .stage-canvas {
+      transform: perspective(920px) rotateX(4.5deg);
+    }
+
+    .app.is-client .slot-pill.active,
+    .app.is-client .lead-anchor,
+    .app.is-client .apron-pill.active {
+      box-shadow:
+        0 14px 28px -8px rgba(0, 0, 0, 0.78),
+        0 0 26px -4px rgba(244, 184, 96, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Hide internal pricing/margin levers in True Client Mode */
+    .app.is-client .internal-only {
+      display: none !important;
     }
 
     /* Strict 3-Column Symmetric Rows */
@@ -910,6 +935,11 @@
       overflow-y: auto;
       z-index: 50;
       transition: transform 0.34s var(--spring);
+      touch-action: pan-y;
+    }
+
+    .sheet.dragging {
+      transition: none !important;
     }
 
     .sheet.open {
@@ -933,19 +963,23 @@
     }
 
     .sheet-handle {
-      width: 36px;
-      height: 4px;
+      width: 40px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      margin: 0 auto 2px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 4px;
       flex-shrink: 0;
+      cursor: grab;
     }
 
     .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-height: 34px;
+      cursor: grab;
+      flex-shrink: 0;
     }
 
     .sheet-title-group {
@@ -953,23 +987,24 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1;
     }
 
     .sheet-badge {
       width: 34px;
       height: 34px;
-      flex-shrink: 0;
       border-radius: 11px;
-      background: rgba(244, 184, 96, 0.12);
-      border: 1px solid rgba(244, 184, 96, 0.26);
+      background: rgba(244, 184, 96, 0.14);
+      border: 1px solid rgba(244, 184, 96, 0.34);
       color: var(--tungsten);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .sheet-title {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -978,23 +1013,247 @@
       text-overflow: ellipsis;
     }
 
+    .sheet-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cancel-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-elevated);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.15s var(--spring), color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .cancel-pill:active {
+      transform: scale(0.92);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
     .done-pill {
       height: 32px;
       padding: 0 13px;
       border-radius: 999px;
-      border: 1px solid var(--hairline);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-elevated);
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s var(--spring), border-color 0.15s;
+      transition: transform 0.15s var(--spring), background 0.15s, border-color 0.15s, filter 0.15s;
     }
 
     .done-pill:active {
       transform: scale(0.92);
-      border-color: rgba(244, 184, 96, 0.45);
+      border-color: rgba(244, 184, 96, 0.5);
+    }
+
+    .done-pill.commit {
+      background: var(--tungsten);
+      border-color: var(--tungsten);
+      color: #0B0C0E;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(244, 184, 96, 0.28);
+    }
+
+    .done-pill.commit:active {
+      filter: brightness(1.07);
+    }
+
+    /* Interactive 3D Isometric Stage Simulation */
+    .stage-3d-viewport {
+      position: relative;
+      width: 100%;
+      height: 294px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(244, 184, 96, 0.14), transparent 62%),
+        linear-gradient(180deg, #0C0E12 0%, #08090B 100%);
+      border: 1px solid rgba(244, 184, 96, 0.22);
+      overflow: hidden;
+      perspective: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 18px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-3d-viewport:active {
+      cursor: grabbing;
+    }
+
+    .stage-3d-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .stage-3d-deck {
+      position: relative;
+      width: 288px;
+      height: 224px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(28, 31, 38, 0.92) 0%, rgba(16, 18, 23, 0.96) 100%);
+      border: 1px solid rgba(244, 184, 96, 0.34);
+      box-shadow:
+        0 26px 46px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(244, 184, 96, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.08s ease-out;
+    }
+
+    .stage-3d-riser {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 12px;
+      height: 62px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transform: translateZ(10px);
+      pointer-events: none;
+    }
+
+    .stage-3d-takht {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 22px;
+      height: 92px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(244, 184, 96, 0.16), rgba(180, 83, 9, 0.08) 70%, transparent 100%);
+      border: 1px dashed rgba(244, 184, 96, 0.34);
+      box-shadow: inset 0 0 18px rgba(244, 184, 96, 0.08);
+      transform: translateZ(5px);
+      pointer-events: none;
+    }
+
+    .stage-3d-apron-line {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 10px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(244, 184, 96, 0.55), transparent);
+      box-shadow: 0 0 12px rgba(244, 184, 96, 0.45);
+      pointer-events: none;
+    }
+
+    @keyframes stageBeamPulse {
+      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) translateZ(16px) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) translateZ(19px) scale(1.04); }
+    }
+
+    .stage-node-3d {
+      position: absolute;
+      transform: translate(-50%, -50%) translateZ(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      pointer-events: none;
+      animation: stageBeamPulse 3.2s ease-in-out infinite;
+    }
+
+    .stage-node-3d.lead {
+      transform: translate(-50%, -50%) translateZ(24px);
+    }
+
+    .stage-node-orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F8CC82, #D97706);
+      color: #0B0C0E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 18px rgba(244, 184, 96, 0.65),
+        0 6px 12px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .stage-node-3d.lead .stage-node-orb {
+      width: 34px;
+      height: 34px;
+      box-shadow:
+        0 0 26px rgba(244, 184, 96, 0.85),
+        0 8px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    .stage-node-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(11, 12, 14, 0.88);
+      border: 1px solid rgba(244, 184, 96, 0.35);
+      color: var(--ink);
+      font-size: 8.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 78px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-quote-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-elevated);
+    }
+
+    .saved-quote-main {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .saved-quote-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .sheet-tabs {
@@ -1558,7 +1817,7 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="appRoot">
     <!-- 1. Slim Single-Line Header -->
     <header class="topbar">
       <div class="brand-title">Ensemble Studio</div>
@@ -1571,13 +1830,18 @@
           <span class="dot"></span>
           <span id="modeLabel">Internal</span>
         </button>
+        <button type="button" class="icon-circle-btn" aria-label="Saved Quotes" title="Saved Quotes" onclick="openSavedQuotesSheet()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
         <button type="button" class="icon-circle-btn" aria-label="Reset stage to default" title="Reset stage" onclick="resetStageToDefault()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
             <polyline points="3 3 3 8 8 8"/>
           </svg>
         </button>
-        <button type="button" class="icon-circle-btn" aria-label="Defaults & Commission Rules" title="Studio defaults" onclick="openSettingsSheet()">
+        <button type="button" class="icon-circle-btn internal-only" aria-label="Defaults & Commission Rules" title="Studio defaults" onclick="openSettingsSheet()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -1601,35 +1865,36 @@
     <main class="stage-workspace">
       <div class="stage-canvas" id="stageCanvas"></div>
 
-      <!-- 34px Recessed Vertical Rotary Wheel -->
-      <aside class="wheel-rail">
-        <button type="button" class="wheel-nudge" aria-label="Scale up ensemble" onclick="nudgeWheel(1)">▲</button>
-        <div class="wheel-slot" id="wheelSlot" aria-label="Ensemble Progression Wheel">
-          <div class="wheel-needle"></div>
-          <div class="wheel-drum">
+      <!-- 4. Right-Edge 34px Machined Recessed Vertical Rotary Wheel -->
+      <aside class="wheel-rail" aria-label="Ensemble Scale Wheel">
+        <button type="button" class="wheel-nudge" aria-label="Scale Up" onclick="nudgeWheel(1)">▲</button>
+        <div class="wheel-slot" id="wheelSlot" title="Roll up or down to scale ensemble">
+          <div class="wheel-drum" id="wheelDrum">
             <canvas class="wheel-canvas" id="wheelCanvas"></canvas>
+            <div class="wheel-needle"></div>
           </div>
         </div>
-        <button type="button" class="wheel-nudge" aria-label="Scale down ensemble" onclick="nudgeWheel(-1)">▼</button>
+        <button type="button" class="wheel-nudge" aria-label="Scale Down" onclick="nudgeWheel(-1)">▼</button>
       </aside>
     </main>
 
-    <!-- 4. Floating Frosted Glass Budget Dock -->
+    <!-- 5. Floating Frosted Glass Budget Dock -->
     <footer class="dock-wrap">
       <div class="frosted-dock">
         <div class="dock-left">
-          <button type="button" class="headcount-btn" id="headcountBtn" aria-label="Select or lock number of artists" onclick="openStudioSheet('size')">
-            <span id="headcountLockIcon" style="display:none;align-items:center;"></span>
+          <button type="button" class="headcount-btn" id="headcountBtn" onclick="openStudioSheet('size')">
             <span id="headcountBadge">5P</span>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span id="headcountLockIcon" style="display:none;align-items:center;"></span>
+            <span style="opacity:0.75;font-size:9px;">▾</span>
           </button>
-          <div class="dock-price-stack" id="dockPriceStack" aria-label="Explore or lock target budget" onclick="openStudioSheet('budget')">
+
+          <div class="dock-price-stack" id="dockPriceStack" aria-label="Explore or lock target budget" onclick="handleDockPriceTap()">
             <span class="dock-genre-sub" id="dockGenreSub">GHAZAL</span>
             <span class="dock-total" id="dockTotal">₹75,000</span>
           </div>
         </div>
         <div class="dock-right">
-          <div class="stepper-group" title="Shift budget at same headcount">
+          <div class="stepper-group internal-only" title="Shift budget at same headcount">
             <button type="button" class="step-btn" id="stepDownBtn" aria-label="Lower tier at same headcount" onclick="shiftFixedHeadcountBudget(-1)">−</button>
             <button type="button" class="step-btn" id="stepUpBtn" aria-label="Raise tier at same headcount" onclick="shiftFixedHeadcountBudget(1)">+</button>
           </div>
@@ -1639,8 +1904,8 @@
     </footer>
   </div>
 
-  <!-- Backdrop & Native Bottom Sheets -->
-  <div class="backdrop" id="backdrop" onclick="closeAllSheets()"></div>
+  <!-- Backdrop & Native Bottom Sheets (Swipe Down or Tap Cancel to Revert; Tap Done to Commit) -->
+  <div class="backdrop" id="backdrop" onclick="cancelAndCloseSheets()"></div>
 
   <div class="sheet" id="inspectSheet">
     <div class="sheet-handle"></div>
@@ -1649,7 +1914,10 @@
         <div class="sheet-badge" id="inspectIcon"></div>
         <div class="sheet-title" id="inspectTitle">Instrument</div>
       </div>
-      <button type="button" class="done-pill" onclick="closeAllSheets()">Done</button>
+      <div class="sheet-header-actions">
+        <button type="button" class="cancel-pill" onclick="cancelAndCloseSheets()">Cancel</button>
+        <button type="button" class="done-pill commit" onclick="commitAndCloseSheets()">Done</button>
+      </div>
     </div>
     <div id="inspectBody" style="display:flex;flex-direction:column;gap:14px;"></div>
   </div>
@@ -1659,10 +1927,13 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title" id="studioSheetTitle">Ensemble & Budget</div>
-      <button type="button" class="done-pill" onclick="closeAllSheets()">Done</button>
+      <div class="sheet-header-actions">
+        <button type="button" class="cancel-pill" onclick="cancelAndCloseSheets()">Cancel</button>
+        <button type="button" class="done-pill commit" onclick="commitAndCloseSheets()">Done</button>
+      </div>
     </div>
     <div id="studioConstraintBar"></div>
-    <div class="sheet-tabs">
+    <div class="sheet-tabs" id="studioTabsBar">
       <button type="button" class="sheet-tab active" id="tabSizeBtn" onclick="switchStudioTab('size')">Ensemble Size</button>
       <button type="button" class="sheet-tab" id="tabBudgetBtn" onclick="switchStudioTab('budget')">Budget Explorer</button>
     </div>
@@ -1672,17 +1943,33 @@
   <div class="sheet" id="shareSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <div class="sheet-title">Client Card & Quote</div>
-      <button type="button" class="done-pill" onclick="closeAllSheets()">Close</button>
+      <div class="sheet-title">Client Card & 3D Stage</div>
+      <div class="sheet-header-actions">
+        <button type="button" class="done-pill commit" onclick="commitAndCloseSheets()">Done</button>
+      </div>
     </div>
     <div id="shareBody" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+
+  <div class="sheet" id="savedQuotesSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Saved Event Quotes</div>
+      <div class="sheet-header-actions">
+        <button type="button" class="done-pill commit" onclick="commitAndCloseSheets()">Done</button>
+      </div>
+    </div>
+    <div id="savedQuotesBody" style="display:flex;flex-direction:column;gap:12px;"></div>
   </div>
 
   <div class="sheet" id="settingsSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title">Studio Defaults</div>
-      <button type="button" class="done-pill" onclick="closeAllSheets()">Done</button>
+      <div class="sheet-header-actions">
+        <button type="button" class="cancel-pill" onclick="cancelAndCloseSheets()">Cancel</button>
+        <button type="button" class="done-pill commit" onclick="commitAndCloseSheets()">Done</button>
+      </div>
     </div>
     <div id="settingsBody" style="display:flex;flex-direction:column;gap:14px;"></div>
   </div>
@@ -1771,6 +2058,7 @@
 
     const STORAGE_KEY = "ensemble_studio_obsidian_v13";
     const SESSION_KEY = "ensemble_studio_session_v13";
+    const SAVED_QUOTES_KEY = "ensemble_studio_saved_quotes_v1";
 
     const DEFAULT_CONFIG = {
       leadName: "Javed Kalawant",
@@ -1955,7 +2243,11 @@
     let pulseTimer = null;
     let wheelOffset = 0;
     let cachedCardDataUrl = null;
+    let cachedStage3dDataUrl = null;
+    let sharePreviewTab = "card"; // "card" | "stage3d"
+    let stage3dRot = { x: 46, z: 0 };
     let currentTargetBudgetInput = null;
+    let sheetSnapshot = null;
 
     let pendingSlotTapTimer = null;
     let lastTappedSlotKey = null;
@@ -2360,7 +2652,32 @@
         const standardAndUp = allItems
           .filter(st => st.leadTier >= 1)
           .sort((a, b) => (a.leadTier - b.leadTier) || (a._count - b._count) || (a._net - b._net));
-        return [...entryMin, ...standardAndUp];
+
+        // True Maestro & Cross-Genre Grand Production Ceiling Steps (pushes All mode to its real limit)
+        const ceilingSteps = [
+          make(3, {
+            soloist: { variant: "dualSolo", dualFirst: "sarangi", dualSecond: "sax", tier: 3 },
+            keyboard: { tier: 3 },
+            guitar: { variant: "leadGuitar", tier: 3 },
+            indianPerc: { variant: "tabla", tier: 3 },
+            kit: { variant: "drums", tier: 3 },
+            bass: { tier: 3 },
+            percussion: { tier: 3 },
+            bgPair: { tier: 3 }
+          }, "Sufi / Fusion"),
+          make(3, {
+            soloist: { variant: "dualSolo", dualFirst: "violin", dualSecond: "sax", tier: 3 },
+            keyboard: { tier: 3 },
+            guitar: { variant: "dualGuitar", tier: 3 },
+            indianPerc: { variant: "dholak", tier: 3 },
+            kit: { variant: "drums", tier: 3 },
+            bass: { tier: 3 },
+            percussion: { tier: 3 },
+            bgPair: { tier: 3 }
+          }, "Bollywood / Fusion")
+        ];
+
+        return [...entryMin, ...standardAndUp, ...ceilingSteps];
       }
 
       if (genre === "Sufi") {
@@ -3175,18 +3492,32 @@
     function toggleClientMode() {
       state.clientView = !state.clientView;
       triggerTactileFeedback();
+      const appRoot = document.getElementById("appRoot");
+      if (appRoot) appRoot.classList.toggle("is-client", state.clientView);
       const pill = document.getElementById("modePill");
       pill.classList.toggle("client", state.clientView);
       document.getElementById("modeLabel").textContent = state.clientView ? "Client" : "Internal";
       saveSessionState();
 
-      // Immediately refresh any open sheet so prices/tiers never leak in Client View
+      // Immediately refresh any open sheet so internal margins never leak in Client View
       if (document.getElementById("shareSheet").classList.contains("open")) {
         renderShareSheet();
+      }
+      if (document.getElementById("studioSheet").classList.contains("open")) {
+        if (state.clientView) activeStudioTab = "size";
+        renderStudioSheet();
       }
       if (document.getElementById("inspectSheet").classList.contains("open")) {
         if (activeInspectSlotKey === "lead") openLeadInspector();
         else if (activeInspectSlotKey) openSlotInspector(activeInspectSlotKey);
+      }
+    }
+
+    function handleDockPriceTap() {
+      if (state.clientView) {
+        openShareSheet();
+      } else {
+        openStudioSheet("budget");
       }
     }
 
@@ -3216,7 +3547,7 @@
       const unlockPill = document.getElementById("unlockAllPill");
       if (unlockPill) {
         unlockPill.classList.toggle("visible", lockedCount > 0);
-        document.getElementById("unlockAllLabel").textContent = `Unlock (${lockedCount})`;
+        document.getElementById("unlockAllLabel").textContent = `Unlock ${lockedCount}`;
       }
 
       canvas.innerHTML = `
@@ -3351,7 +3682,7 @@
         lastTappedSlotKey = null;
         triggerTactileFeedback();
         openSlotInspector(slotKey);
-      }, 240);
+      }, 190);
     }
 
     function renderDock() {
@@ -3569,7 +3900,7 @@
      */
     function openStudioSheet(initialTab) {
       triggerTactileFeedback();
-      activeStudioTab = initialTab || activeStudioTab;
+      activeStudioTab = state.clientView ? "size" : (initialTab || activeStudioTab);
       const q = computeQuote();
       currentTargetBudgetInput = hasConstraint("budget") && state.lockedBudget !== null
         ? state.lockedBudget
@@ -3579,6 +3910,7 @@
     }
 
     function switchStudioTab(tab) {
+      if (state.clientView && tab === "budget") return;
       activeStudioTab = tab;
       triggerTactileFeedback();
       renderStudioSheet();
@@ -3621,14 +3953,23 @@
 
     function renderStudioSheet() {
       const titlePrefix = state.genre === "All" ? "All Genres" : state.genre;
-      document.getElementById("studioSheetTitle").textContent = `${titlePrefix} Studio Controls`;
+      document.getElementById("studioSheetTitle").textContent = state.clientView
+        ? `${titlePrefix} Lineup Presets`
+        : `${titlePrefix} Studio Controls`;
+      const tabsBar = document.getElementById("studioTabsBar");
+      const constraintBar = document.getElementById("studioConstraintBar");
+      if (tabsBar) tabsBar.style.display = state.clientView ? "none" : "grid";
+      if (constraintBar) constraintBar.style.display = state.clientView ? "none" : "block";
+
       document.getElementById("tabSizeBtn").classList.toggle("active", activeStudioTab === "size");
       document.getElementById("tabBudgetBtn").classList.toggle("active", activeStudioTab === "budget");
 
-      renderStudioConstraintBar();
+      if (!state.clientView) {
+        renderStudioConstraintBar();
+      }
 
       const body = document.getElementById("studioSheetBody");
-      if (activeStudioTab === "size") {
+      if (activeStudioTab === "size" || state.clientView) {
         renderStudioSizeTab(body);
       } else {
         renderStudioBudgetTab(body);
@@ -4345,33 +4686,36 @@
       }
 
       const isPairSlot = slot.variant === "dualGuitar";
+      const hidePinsInClient = state.clientView;
 
       document.getElementById("inspectIcon").innerHTML = ICONS[iconKey] || ICONS.custom;
       document.getElementById("inspectTitle").textContent = title;
 
       document.getElementById("inspectBody").innerHTML = `
-        <div class="lock-toggle-row ${slot.locked ? "is-locked" : ""}" onclick="toggleRoleLock('${slotKey}')">
-          <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ink);">Pin ${escapeHtml(title)}</div>
-            <div style="font-size:11px;color:var(--ink-secondary);">Keep role & tier fixed across genres, dial & −/+</div>
+        ${!hidePinsInClient ? `
+          <div class="lock-toggle-row ${slot.locked ? "is-locked" : ""}" onclick="toggleRoleLock('${slotKey}')">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">Pin ${escapeHtml(title)}</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">Keep role & tier fixed across genres, dial & −/+</div>
+            </div>
+            <span class="lock-pill-state">
+              ${slot.locked ? ICONS.lockClosed : ICONS.lockOpen}
+              <span>${slot.locked ? "Pinned" : "Unpinned"}</span>
+            </span>
           </div>
-          <span class="lock-pill-state">
-            ${slot.locked ? ICONS.lockClosed : ICONS.lockOpen}
-            <span>${slot.locked ? "Pinned" : "Unpinned"}</span>
-          </span>
-        </div>
+        ` : ""}
 
         ${variantHtml}
 
         ${showSingleTierPicker ? `
           <div>
-            <div class="field-label">Artist Tier (${isPairSlot ? "Combined Pair Rate" : "Standard ₹10k Default"})</div>
+            <div class="field-label">Artist Tier ${isPairSlot ? "(Combined Pair Rate)" : ""}</div>
             <div class="grid-4">
               ${rateArray.map((amt, idx) => `
                 <button
                   type="button"
                   class="opt-btn ${slot.tier === idx ? "selected" : ""}"
-                  onclick="setSlotTier('${slotKey}', ${idx})"
+                  onclick="activeLadderIdx = -1; state.slots['${slotKey}'].tier = ${idx}; if (hasConstraint('tier')) state.lockedTierProfile = captureTierProfile(); triggerTactileFeedback(); renderAll(); openSlotInspector('${slotKey}');"
                 >
                   <span class="opt-top">${state.clientView ? `Tier ${idx + 1}` : formatINR(amt)}</span>
                   <span class="opt-sub">${TIER_NAMES[idx]}</span>
@@ -4381,21 +4725,34 @@
           </div>
         ` : ""}
 
-        ${helperNote ? `<div style="font-size:12px;color:var(--ink-secondary);background:var(--surface-elevated);padding:10px 12px;border-radius:12px;">${helperNote}</div>` : ""}
+        ${helperNote ? `<div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.4;">${helperNote}</div>` : ""}
 
         <button type="button" class="toggle-off-btn" onclick="deactivateSlot('${slotKey}', false)">
-          Turn Off ${escapeHtml(title)} (or Double-Tap Card)
+          ${slotKey === "bg1" || slotKey === "bg2" ? "Remove Backing Vocals Pair (2)" : `Remove ${escapeHtml(title)}`}
         </button>
       `;
 
       openSheet("inspectSheet");
     }
 
-    function setDualSoloistInstrument(which, key) {
+    function changeSlotVariant(slotKey, newVariant) {
       activeLadderIdx = -1;
-      const s = normalizeSoloistSlot(state.slots.soloist);
-      if (which === 1) s.dualFirst = key;
-      else s.dualSecond = key;
+      const slot = state.slots[slotKey];
+      if (!slot) return;
+      slot.variant = newVariant;
+      if (slotKey === "soloist") {
+        normalizeSoloistSlot(slot);
+      }
+      triggerTactileFeedback();
+      renderAll();
+      openSlotInspector(slotKey);
+    }
+
+    function setDualSoloistInstrument(which, instKey) {
+      activeLadderIdx = -1;
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      if (which === 1) slot.dualFirst = instKey;
+      else slot.dualSecond = instKey;
       triggerTactileFeedback();
       renderAll();
       openSlotInspector("soloist");
@@ -4403,176 +4760,378 @@
 
     function setDualSoloistTier(which, tierIdx) {
       activeLadderIdx = -1;
-      const s = normalizeSoloistSlot(state.slots.soloist);
-      if (which === 1) s.dualFirstTier = tierIdx;
-      else s.dualSecondTier = tierIdx;
-      s.tier = Math.max(s.dualFirstTier, s.dualSecondTier);
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      if (which === 1) slot.dualFirstTier = tierIdx;
+      else slot.dualSecondTier = tierIdx;
+      slot.tier = Math.max(slot.dualFirstTier, slot.dualSecondTier);
       if (hasConstraint("tier")) {
         state.lockedTierProfile = captureTierProfile();
       }
-      triggerTactileFeedback();
-      renderAll();
-      openSlotInspector("soloist");
-    }
-
-    function handleDualCustomSoloLive(which, val) {
-      const s = normalizeSoloistSlot(state.slots.soloist);
-      const cleaned = val.trim() || (which === 1 ? "Sitar" : "Rabab");
-      if (which === 1) s.dualFirstCustom = cleaned;
-      else s.dualSecondCustom = cleaned;
-      document.getElementById("inspectTitle").textContent = `Soloist • ${getSoloistDisplayLabel(s)}`;
-      const tagEl = document.querySelectorAll(".dual-solo-tag")[which - 1];
-      if (tagEl) tagEl.textContent = `Soloist ${which} • ${cleaned}`;
-      const chipsWrap = document.getElementById(`dualChips${which}`);
-      if (chipsWrap) {
-        chipsWrap.querySelectorAll(".preset-chip").forEach(chip => {
-          chip.classList.toggle("active", chip.textContent === cleaned);
-        });
-      }
-      renderAll();
-    }
-
-    function clearDualCustomSoloInput(which) {
-      const inp = document.getElementById(`dualCustomInput${which}`);
-      if (inp) {
-        inp.value = "";
-        inp.focus();
-      }
-      const s = normalizeSoloistSlot(state.slots.soloist);
-      if (which === 1) s.dualFirstCustom = "Custom Soloist";
-      else s.dualSecondCustom = "Custom Soloist";
-      document.getElementById("inspectTitle").textContent = `Soloist • ${getSoloistDisplayLabel(s)}`;
-      renderAll();
-    }
-
-    function setDualCustomSoloPreset(which, preset) {
-      const s = normalizeSoloistSlot(state.slots.soloist);
-      if (which === 1) s.dualFirstCustom = preset;
-      else s.dualSecondCustom = preset;
       triggerTactileFeedback();
       renderAll();
       openSlotInspector("soloist");
     }
 
     function handleCustomSoloNameLive(val) {
-      const cleaned = val.trim() || "Sitar";
-      state.slots.soloist.customName = cleaned;
-      document.getElementById("inspectTitle").textContent = `Soloist • ${getSoloistDisplayLabel(state.slots.soloist)}`;
-      renderAll();
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      slot.customName = val;
+      renderStage();
+      saveSessionState();
     }
 
     function clearCustomSoloInput() {
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      slot.customName = "";
       const inp = document.getElementById("customSoloInput");
-      if (inp) {
-        inp.value = "";
-        inp.focus();
-      }
-      state.slots.soloist.customName = "Custom Soloist";
-      document.getElementById("inspectTitle").textContent = `Soloist • ${getSoloistDisplayLabel(state.slots.soloist)}`;
-      renderAll();
+      if (inp) { inp.value = ""; inp.focus(); }
+      renderStage();
+      saveSessionState();
     }
 
     function setCustomSoloPreset(preset) {
-      state.slots.soloist.customName = preset;
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      slot.customName = preset;
       triggerTactileFeedback();
       renderAll();
       openSlotInspector("soloist");
     }
 
-    function changeSlotVariant(slotKey, newVariant) {
-      activeLadderIdx = -1;
-      const slot = slotKey === "soloist" ? normalizeSoloistSlot(state.slots.soloist) : state.slots[slotKey];
-      const wasTwo = slot.variant === "dualSolo" || slot.variant === "dualGuitar";
-      const willBeTwo = newVariant === "dualSolo" || newVariant === "dualGuitar";
-
-      if (hasConstraint("headcount") && wasTwo !== willBeTwo) {
-        triggerTactileFeedback();
-        showToast(`Unlock Headcount in Studio Controls to change artist count`);
-        return;
-      }
-
-      if (slotKey === "soloist" && newVariant === "dualSolo" && slot.variant !== "dualSolo") {
-        slot.dualFirst = slot.variant;
-        if (slot.variant === "custom") slot.dualFirstCustom = slot.customName || "Sitar";
-        slot.dualFirstTier = slot.tier;
-        slot.dualSecondTier = slot.tier;
-      }
-
-      slot.variant = newVariant;
-      if (slotKey === "soloist" && newVariant === "dualSolo") {
-        slot.tier = Math.max(slot.dualFirstTier, slot.dualSecondTier);
-      }
-      triggerTactileFeedback();
-      renderAll();
-      openSlotInspector(slotKey);
+    function handleDualCustomSoloLive(which, val) {
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      if (which === 1) slot.dualFirstCustom = val;
+      else slot.dualSecondCustom = val;
+      renderStage();
+      saveSessionState();
     }
 
-    function setSlotTier(slotKey, tierIdx) {
-      activeLadderIdx = -1;
-      state.slots[slotKey].tier = tierIdx;
-      if (hasConstraint("tier")) {
-        state.lockedTierProfile = captureTierProfile();
-      }
-      triggerTactileFeedback();
-      renderAll();
-      openSlotInspector(slotKey);
+    function clearDualCustomSoloInput(which) {
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      if (which === 1) slot.dualFirstCustom = "";
+      else slot.dualSecondCustom = "";
+      const inp = document.getElementById(`dualCustomInput${which}`);
+      if (inp) { inp.value = ""; inp.focus(); }
+      renderStage();
+      saveSessionState();
     }
 
-    function getSlotDisplayName(slotKey) {
-      const s = state.slots[slotKey];
-      if (slotKey === "bg1" || slotKey === "bg2") return "Backing Vocals (2)";
-      if (slotKey === "soloist") return getSoloistDisplayLabel(s);
-      if (slotKey === "keyboard") return "Keyboard";
-      if (slotKey === "guitar") return VARIANT_LABELS[s.variant];
-      if (slotKey === "indianPerc") return VARIANT_LABELS[s.variant];
-      if (slotKey === "kit") return VARIANT_LABELS[s.variant];
-      if (slotKey === "bass") return "Bass Guitar";
-      if (slotKey === "percussion") return "Percussion";
-      return "Artist";
+    function setDualCustomSoloPreset(which, preset) {
+      const slot = normalizeSoloistSlot(state.slots.soloist);
+      if (which === 1) slot.dualFirstCustom = preset;
+      else slot.dualSecondCustom = preset;
+      triggerTactileFeedback();
+      renderAll();
+      openSlotInspector("soloist");
     }
 
     function deactivateSlot(slotKey, fromDoubleTap) {
       activeLadderIdx = -1;
       if (hasConstraint("headcount")) {
         triggerTactileFeedback();
-        showToast(`Unlock Headcount in Studio Controls to remove slots`);
+        showToast("Unlock Headcount in Studio Controls to remove slots");
         return;
       }
-      const removedLabel = getSlotDisplayName(slotKey);
       if (slotKey === "bg1" || slotKey === "bg2") {
         state.slots.bg1.active = false;
         state.slots.bg1.locked = false;
         state.slots.bg2.active = false;
         state.slots.bg2.locked = false;
         triggerTactileFeedback();
-        if (!fromDoubleTap) closeAllSheets();
+        if (!fromDoubleTap) commitAndCloseSheets();
         renderAll();
         flashDockTotal();
-        showToast("Backing Vocals (2) removed");
+        showToast("Backing Vocals pair removed");
         return;
       }
-      state.slots[slotKey].active = false;
-      state.slots[slotKey].locked = false;
+      const slot = state.slots[slotKey];
+      if (!slot) return;
+      slot.active = false;
+      slot.locked = false;
       triggerTactileFeedback();
-      if (!fromDoubleTap) closeAllSheets();
+      if (!fromDoubleTap) commitAndCloseSheets();
       renderAll();
       flashDockTotal();
-      if (fromDoubleTap) {
-        showToast(`${removedLabel} deactivated`);
-      }
+      if (fromDoubleTap) showToast("Artist removed");
     }
 
-    // Share & Review Sheet
+    // Share & Review Sheet (Client Card + Interactive 3D Isometric Stage Simulation)
     function openShareSheet() {
       triggerTactileFeedback();
       renderShareSheet();
       openSheet("shareSheet");
     }
 
+    function switchSharePreviewTab(tab) {
+      sharePreviewTab = tab;
+      triggerTactileFeedback();
+      renderShareSheet();
+    }
+
+    function resolveStageGenreForPlot() {
+      if (state.genre !== "All") return state.genre;
+      const matches = detectMatchingGenres(state.slots);
+      if (matches.includes("Ghazal")) return "Ghazal";
+      if (matches.includes("Sufi")) return "Sufi";
+      if (matches.includes("Fusion")) return "Fusion";
+      return "Bollywood";
+    }
+
+    function getVenueFootprintMeta(count, plotGenre) {
+      const isMehfil = plotGenre === "Ghazal" || plotGenre === "Sufi";
+      if (count <= 4) {
+        return {
+          title: isMehfil ? "Intimate Mehfil Baithak" : "Acoustic Lounge Plot",
+          size: "12×10 ft",
+          hasRearRiser: false,
+          hasTakht: isMehfil
+        };
+      }
+      if (count <= 7) {
+        return {
+          title: isMehfil ? "Takht + Rear Arc Plot" : "Banquet 2-Tier Stage",
+          size: "20×14 ft",
+          hasRearRiser: !isMehfil || state.slots.kit.active || state.slots.bass.active,
+          hasTakht: isMehfil
+        };
+      }
+      return {
+        title: isMehfil ? "Grand Mehfil + Riser" : "Concert 3-Zone Riser",
+        size: "28×18 ft",
+        hasRearRiser: true,
+        hasTakht: isMehfil
+      };
+    }
+
+    function getActive3DStageNodes() {
+      const s = state.slots;
+      const solo = normalizeSoloistSlot(s.soloist);
+      const plotGenre = resolveStageGenreForPlot();
+      const firstName = state.leadName.split(" ")[0] || "Lead";
+      const isDualSolo = solo.active && solo.variant === "dualSolo";
+      const dualSoloNames = isDualSolo ? getDualSoloLabels(solo) : null;
+      const singleSoloLabel = getSoloistDisplayLabel(solo);
+      const isDualGuitar = s.guitar.active && s.guitar.variant === "dualGuitar";
+      const singleGuitarLabel = VARIANT_LABELS[s.guitar.variant].replace(" Guitar", "");
+      const indianPercLabel = VARIANT_LABELS[s.indianPerc.variant];
+      const kitLabel = VARIANT_LABELS[s.kit.variant];
+
+      // 1. GHAZAL & SUFI MEHFIL: Takht/Gaddi floor-seated arc
+      if (plotGenre === "Ghazal" || plotGenre === "Sufi") {
+        const nodes = [
+          {
+            id: "lead",
+            x: 50,
+            y: 75,
+            lead: true,
+            icon: "leadMic",
+            label: state.harmonium ? `${firstName} + Harm` : firstName
+          }
+        ];
+
+        if (s.indianPerc.active) {
+          nodes.push({ id: "indianPerc", x: 24, y: 67, icon: "tabla", label: indianPercLabel });
+        }
+        if (solo.active) {
+          if (isDualSolo) {
+            nodes.push({ id: "soloist1", x: 74, y: 69, icon: solo.dualFirst, label: dualSoloNames.first });
+            nodes.push({ id: "soloist2", x: 87, y: 58, icon: solo.dualSecond, label: dualSoloNames.second });
+          } else {
+            nodes.push({ id: "soloist", x: 76, y: 67, icon: solo.variant, label: singleSoloLabel });
+          }
+        }
+        if (s.bg1.active) {
+          nodes.push({ id: "bg1", x: 13, y: 47, icon: "mic", label: "BG I" });
+        }
+        if (s.bg2.active) {
+          nodes.push({ id: "bg2", x: 87, y: 42, icon: "mic", label: "BG II" });
+        }
+        if (s.keyboard.active) {
+          nodes.push({ id: "keyboard", x: 33, y: 41, icon: "keyboard", label: "Keys" });
+        }
+        if (s.guitar.active) {
+          if (isDualGuitar) {
+            nodes.push({ id: "guitar1", x: 56, y: 42, icon: "guitar", label: "Lead Gtr" });
+            nodes.push({ id: "guitar2", x: 72, y: 42, icon: "guitar", label: "Rhythm Gtr" });
+          } else {
+            nodes.push({ id: "guitar", x: 65, y: 41, icon: "guitar", label: singleGuitarLabel });
+          }
+        }
+        if (s.percussion.active) {
+          nodes.push({ id: "percussion", x: 20, y: 20, icon: "percussion", label: "Percussion" });
+        }
+        if (s.kit.active) {
+          nodes.push({ id: "kit", x: 50, y: 18, icon: s.kit.variant, label: kitLabel });
+        }
+        if (s.bass.active) {
+          nodes.push({ id: "bass", x: 80, y: 20, icon: "bass", label: "Bass" });
+        }
+        return nodes;
+      }
+
+      // 2. EAST-WEST FUSION: Hybrid acoustic-electric frontline
+      if (plotGenre === "Fusion") {
+        const nodes = [
+          { id: "lead", x: 50, y: 75, lead: true, icon: "leadMic", label: firstName }
+        ];
+        if (s.indianPerc.active) {
+          nodes.push({ id: "indianPerc", x: 23, y: 67, icon: "tabla", label: indianPercLabel });
+        }
+        if (solo.active) {
+          if (isDualSolo) {
+            nodes.push({ id: "soloist1", x: 74, y: 69, icon: solo.dualFirst, label: dualSoloNames.first });
+            nodes.push({ id: "soloist2", x: 87, y: 58, icon: solo.dualSecond, label: dualSoloNames.second });
+          } else {
+            nodes.push({ id: "soloist", x: 77, y: 67, icon: solo.variant, label: singleSoloLabel });
+          }
+        }
+        if (s.keyboard.active) {
+          nodes.push({ id: "keyboard", x: 28, y: 44, icon: "keyboard", label: "Keys" });
+        }
+        if (s.guitar.active) {
+          if (isDualGuitar) {
+            nodes.push({ id: "guitar1", x: 56, y: 44, icon: "guitar", label: "Lead Gtr" });
+            nodes.push({ id: "guitar2", x: 74, y: 44, icon: "guitar", label: "Rhythm Gtr" });
+          } else {
+            nodes.push({ id: "guitar", x: 72, y: 44, icon: "guitar", label: singleGuitarLabel });
+          }
+        }
+        if (s.bg1.active) {
+          nodes.push({ id: "bg1", x: 13, y: 34, icon: "mic", label: "BG I" });
+        }
+        if (s.bg2.active) {
+          nodes.push({ id: "bg2", x: 87, y: 34, icon: "mic", label: "BG II" });
+        }
+        if (s.percussion.active) {
+          nodes.push({ id: "percussion", x: 20, y: 19, icon: "percussion", label: "Percussion" });
+        }
+        if (s.kit.active) {
+          nodes.push({ id: "kit", x: 48, y: 18, icon: s.kit.variant, label: kitLabel });
+        }
+        if (s.bass.active) {
+          nodes.push({ id: "bass", x: 76, y: 19, icon: "bass", label: "Bass" });
+        }
+        return nodes;
+      }
+
+      // 3. BOLLYWOOD LIVE: Standing concert/sangeet layout
+      const nodes = [
+        { id: "lead", x: 50, y: 76, lead: true, icon: "leadMic", label: firstName }
+      ];
+      if (s.guitar.active) {
+        if (isDualGuitar) {
+          nodes.push({ id: "guitar1", x: 24, y: 68, icon: "guitar", label: "Lead Gtr" });
+          nodes.push({ id: "guitar2", x: 13, y: 55, icon: "guitar", label: "Rhythm Gtr" });
+        } else {
+          nodes.push({ id: "guitar", x: 23, y: 67, icon: "guitar", label: singleGuitarLabel });
+        }
+      }
+      if (solo.active) {
+        if (isDualSolo) {
+          nodes.push({ id: "soloist1", x: 76, y: 68, icon: solo.dualFirst, label: dualSoloNames.first });
+          nodes.push({ id: "soloist2", x: 87, y: 55, icon: solo.dualSecond, label: dualSoloNames.second });
+        } else {
+          nodes.push({ id: "soloist", x: 77, y: 67, icon: solo.variant, label: singleSoloLabel });
+        }
+      }
+      if (s.bg1.active) {
+        nodes.push({ id: "bg1", x: 26, y: 42, icon: "mic", label: "BG I" });
+      }
+      if (s.bg2.active) {
+        nodes.push({ id: "bg2", x: 43, y: 42, icon: "mic", label: "BG II" });
+      }
+      if (s.keyboard.active) {
+        nodes.push({ id: "keyboard", x: 72, y: 42, icon: "keyboard", label: "Keys" });
+      }
+      if (s.indianPerc.active) {
+        nodes.push({ id: "indianPerc", x: 16, y: 20, icon: "tabla", label: indianPercLabel });
+      }
+      if (s.percussion.active) {
+        nodes.push({ id: "percussion", x: 37, y: 20, icon: "percussion", label: "Percussion" });
+      }
+      if (s.kit.active) {
+        nodes.push({ id: "kit", x: 60, y: 18, icon: s.kit.variant, label: kitLabel });
+      }
+      if (s.bass.active) {
+        nodes.push({ id: "bass", x: 83, y: 20, icon: "bass", label: "Bass" });
+      }
+      return nodes;
+    }
+
+    function init3DStageInteraction() {
+      const vp = document.getElementById("stage3dViewport");
+      const deck = document.getElementById("stage3dDeck");
+      if (!vp || !deck) return;
+
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      vp.addEventListener("pointerdown", e => {
+        dragging = true;
+        vp.setPointerCapture(e.pointerId);
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      vp.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stage3dRot.z = Math.max(-38, Math.min(38, stage3dRot.z + dx * 0.45));
+        stage3dRot.x = Math.max(24, Math.min(62, stage3dRot.x - dy * 0.35));
+        deck.style.transform = `rotateX(${stage3dRot.x}deg) rotateZ(${stage3dRot.z}deg)`;
+      });
+
+      const stop = () => { dragging = false; };
+      vp.addEventListener("pointerup", stop);
+      vp.addEventListener("pointercancel", stop);
+    }
+
     function renderShareSheet() {
       cachedCardDataUrl = generateClientCardPNG();
+      cachedStage3dDataUrl = generate3DStagePlotPNG();
       const q = computeQuote();
       const activeItems = getActiveLineupItems();
+
+      const previewSwitcherHtml = `
+        <div class="sheet-tabs">
+          <button type="button" class="sheet-tab ${sharePreviewTab === "card" ? "active" : ""}" onclick="switchSharePreviewTab('card')">Client Quote Card</button>
+          <button type="button" class="sheet-tab ${sharePreviewTab === "stage3d" ? "active" : ""}" onclick="switchSharePreviewTab('stage3d')">3D Stage Plot</button>
+        </div>
+      `;
+
+      let heroPreviewHtml = "";
+      if (sharePreviewTab === "card") {
+        heroPreviewHtml = `
+          <div class="card-stage-box">
+            <img id="clientCardImg" src="${cachedCardDataUrl}" alt="Client Ensemble Card" class="client-card-preview" />
+          </div>
+        `;
+      } else {
+        const nodes = getActive3DStageNodes();
+        const plotGenre = resolveStageGenreForPlot();
+        const venueMeta = getVenueFootprintMeta(q.count, plotGenre);
+        heroPreviewHtml = `
+          <div class="stage-3d-viewport" id="stage3dViewport">
+            <div class="stage-3d-hud">
+              <span>${venueMeta.title} • ${venueMeta.size}</span>
+              <span>Drag to Tilt</span>
+            </div>
+            <div class="stage-3d-deck" id="stage3dDeck" style="transform:rotateX(${stage3dRot.x}deg) rotateZ(${stage3dRot.z}deg);">
+              ${venueMeta.hasRearRiser ? `<div class="stage-3d-riser"></div>` : ""}
+              ${venueMeta.hasTakht ? `<div class="stage-3d-takht"></div>` : ""}
+              <div class="stage-3d-apron-line"></div>
+              ${nodes.map((n, idx) => `
+                <div class="stage-node-3d ${n.lead ? "lead" : ""}" style="left:${n.x}%;top:${n.y}%;animation-delay:${(idx * 0.28).toFixed(2)}s;">
+                  <div class="stage-node-orb">${ICONS[n.icon] || ICONS.custom}</div>
+                  <div class="stage-node-tag">${escapeHtml(n.label)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
 
       const breakdownHtml = `
         <div class="lineup-summary-list">
@@ -4633,9 +5192,8 @@
         : state.genre;
 
       document.getElementById("shareBody").innerHTML = `
-        <div class="card-stage-box">
-          <img id="clientCardImg" src="${cachedCardDataUrl}" alt="Client Ensemble Card" class="client-card-preview" />
-        </div>
+        ${previewSwitcherHtml}
+        ${heroPreviewHtml}
 
         ${breakdownHtml}
         ${logisticsHtml}
@@ -4645,13 +5203,22 @@
           <strong id="shareGrandTotalText" style="font-size:15px;color:var(--ink);">${formatINR(q.grandTotal)}</strong>
         </div>
 
-        <button type="button" class="primary-btn" onclick="exportClientCard()">
-          Save / Share Client Card (3x PNG)
+        <button type="button" class="primary-btn" onclick="exportActivePreviewPNG()">
+          ${sharePreviewTab === "stage3d" ? "Save / Share 3D Stage Plot (3x PNG)" : "Save / Share Client Card (3x PNG)"}
         </button>
-        <button type="button" class="secondary-btn" onclick="copyWhatsAppText()">
-          Copy WhatsApp Quote
-        </button>
+        <div class="grid-2">
+          <button type="button" class="secondary-btn" onclick="copyWhatsAppText()">
+            Copy WhatsApp Quote
+          </button>
+          <button type="button" class="secondary-btn" onclick="openSavedQuotesSheet()">
+            Save to Shortlist
+          </button>
+        </div>
       `;
+
+      if (sharePreviewTab === "stage3d") {
+        init3DStageInteraction();
+      }
     }
 
     function updateExpense(key, inputEl) {
@@ -4833,11 +5400,168 @@
     }
 
     async function exportClientCard() {
-      const dataUrl = cachedCardDataUrl || generateClientCardPNG();
+      return exportActivePreviewPNG();
+    }
+
+    function generate3DStagePlotPNG() {
+      const q = computeQuote();
+      const nodes = getActive3DStageNodes();
+      const plotGenre = resolveStageGenreForPlot();
+      const venueMeta = getVenueFootprintMeta(q.count, plotGenre);
+      const scale = 3;
+      const w = 360;
+      const h = 440;
+      const canvas = document.createElement("canvas");
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      function roundRect(x, y, rw, rh, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + rw, y, x + rw, y + rh, r);
+        ctx.arcTo(x + rw, y + rh, x, y + rh, r);
+        ctx.arcTo(x, y + rh, x, y, r);
+        ctx.arcTo(x, y, x + rw, y, r);
+        ctx.closePath();
+      }
+
+      roundRect(0, 0, w, h, 28);
+      ctx.fillStyle = "#0F1115";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(244, 184, 96, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const headerLabel = state.genre === "All"
+        ? `${detectMatchingGenres(state.slots).join(" / ").toUpperCase()} STAGE PLOT`
+        : `${state.genre.toUpperCase()} STAGE PLOT`;
+      ctx.fillStyle = "#F4B860";
+      ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(headerLabel, 24, 34, w - 150);
+
+      ctx.fillStyle = "#8E929B";
+      ctx.textAlign = "right";
+      ctx.fillText(`${q.count}P • ${venueMeta.size}`, w - 24, 34);
+
+      // Isometric trapezoid stage deck
+      ctx.beginPath();
+      ctx.moveTo(64, 96);
+      ctx.lineTo(296, 96);
+      ctx.lineTo(332, 326);
+      ctx.lineTo(28, 326);
+      ctx.closePath();
+      const deckGrad = ctx.createLinearGradient(0, 96, 0, 326);
+      deckGrad.addColorStop(0, "#1E222B");
+      deckGrad.addColorStop(1, "#121419");
+      ctx.fillStyle = deckGrad;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(244, 184, 96, 0.42)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Rear rhythm riser (when active for venue/genre)
+      if (venueMeta.hasRearRiser) {
+        ctx.beginPath();
+        ctx.moveTo(74, 108);
+        ctx.lineTo(286, 108);
+        ctx.lineTo(296, 166);
+        ctx.lineTo(64, 166);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      // Front Mehfil Takht / Gaddi carpet (for Ghazal & Sufi)
+      if (venueMeta.hasTakht) {
+        roundRect(78, 224, 204, 86, 16);
+        ctx.fillStyle = "rgba(244, 184, 96, 0.09)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 184, 96, 0.34)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Audience front edge label
+      ctx.fillStyle = "#8E929B";
+      ctx.font = "600 9px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`AUDIENCE FRONT • ${venueMeta.title.toUpperCase()}`, w / 2, 344);
+
+      // Draw each active musician with warm tungsten spotlight cone
+      nodes.forEach(n => {
+        const yNorm = n.y / 100;
+        const xNorm = n.x / 100;
+        const rowLeft = 64 - yNorm * 36;
+        const rowRight = 296 + yNorm * 36;
+        const px = rowLeft + xNorm * (rowRight - rowLeft);
+        const py = 96 + yNorm * 230;
+
+        const glowR = n.lead ? 34 : 24;
+        const beam = ctx.createRadialGradient(px, py, 2, px, py, glowR);
+        beam.addColorStop(0, n.lead ? "rgba(244, 184, 96, 0.48)" : "rgba(244, 184, 96, 0.3)");
+        beam.addColorStop(1, "rgba(244, 184, 96, 0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.arc(px, py, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Musician orb
+        ctx.beginPath();
+        ctx.arc(px, py, n.lead ? 13 : 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#F4B860";
+        ctx.fill();
+
+        // Label pill
+        ctx.font = "700 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+        const tw = Math.min(84, ctx.measureText(n.label).width + 12);
+        roundRect(px - tw / 2, py + (n.lead ? 16 : 13), tw, 16, 8);
+        ctx.fillStyle = "#0B0C0E";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 184, 96, 0.4)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        ctx.fillStyle = "#F5F5F7";
+        ctx.textAlign = "center";
+        ctx.fillText(n.label, px, py + (n.lead ? 27 : 24), tw - 6);
+      });
+
+      ctx.fillStyle = "#F5F5F7";
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(state.leadName, 24, 388, 210);
+
+      ctx.fillStyle = "#8E929B";
+      ctx.font = "500 11px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(config.durationText, 24, 408, 210);
+
+      ctx.fillStyle = "#F4B860";
+      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(formatINR(q.grandTotal), w - 24, 402);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    async function exportActivePreviewPNG() {
+      const isStage = sharePreviewTab === "stage3d";
+      const dataUrl = isStage
+        ? (cachedStage3dDataUrl || generate3DStagePlotPNG())
+        : (cachedCardDataUrl || generateClientCardPNG());
+      const resolvedSlug = (state.genre === "All" ? resolveStageGenreForPlot() : state.genre).toLowerCase();
+      const fileName = isStage
+        ? `${resolvedSlug}-3d-stage-plot.png`
+        : `${resolvedSlug}-ensemble-card.png`;
       try {
         const res = await fetch(dataUrl);
         const blob = await res.blob();
-        const file = new File([blob], `${state.genre.toLowerCase()}-ensemble-card.png`, { type: "image/png" });
+        const file = new File([blob], fileName, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: `${state.leadName} — ${state.genre} Ensemble` });
           return;
@@ -4846,39 +5570,32 @@
 
       const a = document.createElement("a");
       a.href = dataUrl;
-      a.download = `${state.genre.toLowerCase()}-ensemble-card.png`;
+      a.download = fileName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast("3x Client Card saved");
+      showToast(isStage ? "3D Stage Plot saved" : "3x Client Card saved");
     }
 
     function copyWhatsAppText() {
       const q = computeQuote();
       const items = getActiveLineupItems();
-      const resolvedGenre = state.genre === "All" ? detectMatchingGenres(state.slots).join(" / ") : state.genre;
-      const genreTitle = `${resolvedGenre} Ensemble`;
+      const resolvedGenre = state.genre === "All"
+        ? detectMatchingGenres(state.slots).join(" / ")
+        : state.genre;
+
       const lines = [
-        `*${state.leadName} — ${genreTitle}*`,
-        `Lineup Size: ${q.count} Artists • ${config.durationText}`,
+        `*${state.leadName}* — ${resolvedGenre} Ensemble (${q.count}-Piece)`,
+        `• ${state.leadName} (Lead Vocals${state.harmonium ? " & Harmonium" : ""})`,
+        ...items.map(it => `• ${it.label}`),
         ``,
-        `*Stage Lineup:*`,
-        `• ${state.leadName} — Lead Vocals${state.harmonium ? " + Harmonium" : ""}`,
-        ...items.map(i => `• ${i.label}`)
+        `Duration: ${config.durationText}`,
+        `Estimated Quote: *${formatINR(q.grandTotal)}*${state.includeGst ? " (Incl. 18% GST)" : ""}`
       ];
 
-      if (q.extraSum > 0) {
-        lines.push(``, `*Included Logistics:*`);
-        if (Number(state.expenses.travel) > 0) lines.push(`• Travel: ${formatINR(state.expenses.travel)}`);
-        if (Number(state.expenses.stay) > 0) lines.push(`• Stay: ${formatINR(state.expenses.stay)}`);
-        if (Number(state.expenses.food) > 0) lines.push(`• Food: ${formatINR(state.expenses.food)}`);
-        if (Number(state.expenses.sound) > 0) lines.push(`• Sound: ${formatINR(state.expenses.sound)}`);
-      }
-
-      lines.push(``, `*Estimated Quote: ${formatINR(q.grandTotal)}*${state.includeGst ? " (Incl. 18% GST)" : ""}`);
-
+      const text = lines.join("\n");
       const ta = document.createElement("textarea");
-      ta.value = lines.join("\n");
+      ta.value = text;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
@@ -4887,171 +5604,372 @@
         document.execCommand("copy");
         showToast("WhatsApp quote copied");
       } catch (e) {
-        if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
-        showToast("Quote copied");
+        showToast("Unable to copy text");
       }
       document.body.removeChild(ta);
     }
 
-    // Settings Modal (⚙)
     function openSettingsSheet() {
       triggerTactileFeedback();
-      document.getElementById("settingsBody").innerHTML = `
+      renderSettingsSheet();
+      openSheet("settingsSheet");
+    }
+
+    function renderSettingsSheet() {
+      const body = document.getElementById("settingsBody");
+      if (!body) return;
+
+      body.innerHTML = `
         <div>
-          <div class="field-label">Systemwide Default Lead Vocalist</div>
+          <div class="field-label">Default Featured Vocalist</div>
           <div class="input-wrap">
             <input
               type="text"
               class="dark-input"
               id="settingsLeadInput"
-              placeholder="Featured Vocalist"
               value="${escapeAttr(config.leadName)}"
               oninput="handleSettingsLeadLive(this.value)"
             />
-            <button type="button" class="input-clear-btn" aria-label="Clear name" onclick="clearSettingsLeadInput()">✕</button>
-          </div>
-          <div class="preset-chip-row" id="settingsPresetChips">
-            ${LEAD_PRESETS.map(preset => `
-              <button
-                type="button"
-                class="preset-chip ${config.leadName === preset ? "active" : ""}"
-                onclick="config.leadName='${escapeAttr(preset)}'; state.leadName='${escapeAttr(preset)}'; saveConfig(); renderStage(); saveSessionState(); openSettingsSheet();"
-              >${escapeHtml(preset)}</button>
-            `).join("")}
+            <button type="button" class="input-clear-btn" aria-label="Clear default name" onclick="const el=document.getElementById('settingsLeadInput'); if(el){el.value=''; el.focus();}">✕</button>
           </div>
         </div>
 
         <div>
-          <div class="field-label">Default Accompanist Tier (₹10k Standard)</div>
-          <div class="grid-4">
-            ${TIER_NAMES.map((name, idx) => `
-              <button
-                type="button"
-                class="opt-btn ${Number(config.defaultAccompanistTier) === idx ? "selected" : ""}"
-                onclick="setDefaultAccompanistTier(${idx})"
-              ><span class="opt-top">Tier ${idx + 1}</span><span class="opt-sub">${name}</span></button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div>
-          <div class="field-label">Agency Commission & GST</div>
-          <div class="grid-3">
-            <button type="button" class="opt-btn ${config.commissionMode === "auto" ? "selected" : ""}" onclick="config.commissionMode='auto'; saveConfig(); renderDock(); openSettingsSheet();"><span class="opt-top">10 / 15 / 20%</span><span class="opt-sub">Default Slabs</span></button>
-            <button type="button" class="opt-btn ${config.commissionMode === "15" ? "selected" : ""}" onclick="config.commissionMode='15'; saveConfig(); renderDock(); openSettingsSheet();"><span class="opt-top">15% Flat</span><span class="opt-sub">Fixed</span></button>
-            <button type="button" class="opt-btn ${state.includeGst ? "selected" : ""}" onclick="state.includeGst=!state.includeGst; renderDock(); openSettingsSheet();"><span class="opt-top">18% GST</span><span class="opt-sub">${state.includeGst ? "Included" : "Excluded"}</span></button>
-          </div>
-        </div>
-
-        <div>
-          <div class="field-label">Default Set Duration</div>
+          <div class="field-label">Standard Set Duration</div>
           <div class="input-wrap">
             <input
               type="text"
               class="dark-input"
               id="settingsDurationInput"
               value="${escapeAttr(config.durationText)}"
-              oninput="config.durationText = this.value.trim() || '2 Hours Live Set'; saveConfig();"
+              oninput="config.durationText = this.value || '2 Hours Live Set'; saveConfig();"
             />
-            <button type="button" class="input-clear-btn" aria-label="Clear duration" onclick="const el=document.getElementById('settingsDurationInput'); if(el){el.value=''; el.focus();} config.durationText='2 Hours Live Set'; saveConfig();">✕</button>
           </div>
         </div>
 
-        <button type="button" class="primary-btn" onclick="saveGenreDefault()">
-          Save Current Stage as ${state.genre === "All" ? "Genre" : state.genre} Default
-        </button>
+        <div>
+          <div class="field-label">Agency Coordination Commission</div>
+          <div class="grid-4">
+            ${[
+              { val: "auto", label: "10/15/20%", sub: "Progressive" },
+              { val: "10", label: "10%", sub: "Flat" },
+              { val: "15", label: "15%", sub: "Flat" },
+              { val: "20", label: "20%", sub: "Flat" }
+            ].map(opt => `
+              <button
+                type="button"
+                class="opt-btn ${String(config.commissionMode) === opt.val ? "selected" : ""}"
+                onclick="config.commissionMode = '${opt.val}'; saveConfig(); triggerTactileFeedback(); renderAll(); renderSettingsSheet();"
+              >
+                <span class="opt-top">${opt.label}</span>
+                <span class="opt-sub">${opt.sub}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
 
-        <button type="button" class="toggle-off-btn" onclick="resetAllDefaults()">
-          Reset All Defaults
+        <button type="button" class="secondary-btn" onclick="saveCurrentLineupAsGenreDefault()">
+          Save Current Stage as ${state.genre === "All" ? "Ghazal" : state.genre} Default
         </button>
       `;
-
-      openSheet("settingsSheet");
     }
 
     function handleSettingsLeadLive(val) {
-      const cleaned = sanitizeLeadName(val.trim()) || "Featured Vocalist";
+      const cleaned = sanitizeLeadName(val.trim()) || "Javed Kalawant";
       config.leadName = cleaned;
       state.leadName = cleaned;
       saveConfig();
-      saveSessionState();
-      const stageNameEl = document.getElementById("stageLeadName");
-      if (stageNameEl) stageNameEl.textContent = cleaned;
-      document.querySelectorAll("#settingsPresetChips .preset-chip").forEach(chip => {
-        chip.classList.toggle("active", chip.textContent === cleaned);
-      });
+      renderStage();
     }
 
-    function clearSettingsLeadInput() {
-      const inp = document.getElementById("settingsLeadInput");
-      if (inp) {
-        inp.value = "";
-        inp.focus();
-      }
-      config.leadName = "Featured Vocalist";
-      state.leadName = "Featured Vocalist";
-      saveConfig();
-      saveSessionState();
-      const stageNameEl = document.getElementById("stageLeadName");
-      if (stageNameEl) stageNameEl.textContent = "Featured Vocalist";
-    }
-
-    function setDefaultAccompanistTier(tierIdx) {
-      config.defaultAccompanistTier = tierIdx;
-      Object.keys(state.slots).forEach(k => {
-        if (!state.slots[k].locked) {
-          state.slots[k].tier = tierIdx;
-          if (k === "soloist") {
-            state.slots[k].dualFirstTier = tierIdx;
-            state.slots[k].dualSecondTier = tierIdx;
-          }
-        }
+    function saveCurrentLineupAsGenreDefault() {
+      const targetG = state.genre === "All" ? "Ghazal" : state.genre;
+      config.genres[targetG] = {
+        harmonium: state.harmonium,
+        leadTier: state.leadTier,
+        slots: JSON.parse(JSON.stringify(state.slots))
+      };
+      Object.keys(config.genres[targetG].slots).forEach(k => {
+        config.genres[targetG].slots[k].locked = false;
       });
       saveConfig();
       triggerTactileFeedback();
-      renderAll();
-      openSettingsSheet();
+      showToast(`Saved as ${targetG} default`);
     }
 
-    function saveGenreDefault() {
-      if (state.genre === "All") {
-        showToast("Select Sufi, Ghazal, Bollywood, or Fusion to save a genre default");
-        return;
+    // Permanent Saved Event Quotes (localStorage — Never Expires + JSON Backup)
+    function loadSavedQuotes() {
+      try {
+        const raw = localStorage.getItem(SAVED_QUOTES_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
       }
-      const cleanSlots = JSON.parse(JSON.stringify(state.slots));
-      Object.keys(cleanSlots).forEach(k => { cleanSlots[k].locked = false; });
-      config.genres[state.genre] = {
-        harmonium: state.harmonium,
-        leadTier: state.leadTier,
-        slots: cleanSlots
-      };
-      saveConfig();
-      closeAllSheets();
-      showToast(`Saved ${state.genre} default`);
     }
 
-    function resetAllDefaults() {
-      config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-      saveConfig();
-      state = buildFreshDefaultState(state.genre === "All" ? "Ghazal" : state.genre);
-      saveSessionState();
-      closeAllSheets();
+    function persistSavedQuotes(list) {
+      try {
+        localStorage.setItem(SAVED_QUOTES_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast("Storage full — export JSON backup");
+      }
+    }
+
+    function openSavedQuotesSheet() {
+      triggerTactileFeedback();
+      renderSavedQuotesSheet();
+      openSheet("savedQuotesSheet");
+    }
+
+    function renderSavedQuotesSheet() {
+      const list = loadSavedQuotes();
+      const q = computeQuote();
+      const body = document.getElementById("savedQuotesBody");
+      if (!body) return;
+
+      const defaultTitle = `${state.leadName} • ${q.count}P ${state.genre === "All" ? detectMatchingGenres(state.slots)[0] : state.genre}`;
+
+      body.innerHTML = `
+        <div>
+          <div class="field-label">Save Current Lineup & Quote</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="input-wrap">
+              <input
+                type="text"
+                class="dark-input"
+                id="saveQuoteTitleInput"
+                placeholder="e.g., Rohan Sangeet – Dec 14"
+                value="${escapeAttr(defaultTitle)}"
+                onfocus="this.select()"
+              />
+              <button type="button" class="input-clear-btn" aria-label="Clear title" onclick="const el=document.getElementById('saveQuoteTitleInput'); if(el){el.value=''; el.focus();}">✕</button>
+            </div>
+            <button type="button" class="done-pill commit" style="height:44px;padding:0 15px;" onclick="saveCurrentQuoteToShortlist()">Save</button>
+          </div>
+          <div style="font-size:11px;color:var(--ink-secondary);margin-top:6px;">
+            Stored permanently in browser localStorage (never auto-expires).
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">Shortlist (${list.length} Saved)</div>
+          ${list.length === 0 ? `
+            <div style="font-size:12.5px;color:var(--ink-secondary);background:var(--surface-elevated);padding:14px;border-radius:14px;text-align:center;">
+              No saved quotes yet. Name this quote above and tap Save.
+            </div>
+          ` : `
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${list.map((entry, idx) => `
+                <div class="saved-quote-card">
+                  <div class="saved-quote-main" onclick="loadSavedQuote(${idx})">
+                    <div style="font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(entry.title)}</div>
+                    <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;">${entry.meta} • <strong style="color:var(--tungsten);">${formatINR(entry.total)}</strong></div>
+                  </div>
+                  <div class="saved-quote-actions">
+                    <button type="button" class="done-pill" style="height:30px;padding:0 10px;font-size:11.5px;" onclick="loadSavedQuote(${idx})">Load</button>
+                    <button type="button" class="cancel-pill" style="height:30px;padding:0 9px;color:#FCA5A5;" aria-label="Delete saved quote" onclick="deleteSavedQuote(${idx})">✕</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+
+        <div class="grid-2" style="margin-top:4px;">
+          <button type="button" class="secondary-btn" onclick="exportSavedQuotesJSON()">Export Backup (.json)</button>
+          <button type="button" class="secondary-btn" onclick="triggerImportQuotesJSON()">Import Backup</button>
+          <input type="file" id="importQuotesFile" accept="application/json" style="display:none;" onchange="handleImportQuotesJSON(event)" />
+        </div>
+      `;
+    }
+
+    function saveCurrentQuoteToShortlist() {
+      const inp = document.getElementById("saveQuoteTitleInput");
+      const q = computeQuote();
+      const resolvedGenre = state.genre === "All" ? detectMatchingGenres(state.slots).join("/") : state.genre;
+      const title = (inp && inp.value.trim()) ? inp.value.trim() : `${state.leadName} • ${q.count}P ${resolvedGenre}`;
+      const list = loadSavedQuotes();
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+      list.unshift({
+        id: Date.now(),
+        title,
+        meta: `${q.count}P ${resolvedGenre} • ${dateStr}`,
+        total: q.grandTotal,
+        snapshot: JSON.parse(JSON.stringify(state))
+      });
+      persistSavedQuotes(list);
+      triggerTactileFeedback();
+      renderSavedQuotesSheet();
+      showToast("Quote saved to shortlist");
+    }
+
+    function loadSavedQuote(idx) {
+      const list = loadSavedQuotes();
+      const item = list[idx];
+      if (!item || !item.snapshot) return;
+      const keepClientView = state.clientView;
+      const base = buildFreshDefaultState(item.snapshot.genre || "Ghazal");
+      state = Object.assign(base, JSON.parse(JSON.stringify(item.snapshot)));
+      state.clientView = keepClientView;
+      if (state.slots) state.slots.soloist = normalizeSoloistSlot(state.slots.soloist);
+      activeLadderIdx = -1;
+      sheetSnapshot = null;
+      triggerTactileFeedback();
+      commitAndCloseSheets();
       renderAll();
-      showToast("All defaults restored");
+      flashDockTotal();
+      showToast(`Loaded "${item.title}"`);
+    }
+
+    function deleteSavedQuote(idx) {
+      const list = loadSavedQuotes();
+      list.splice(idx, 1);
+      persistSavedQuotes(list);
+      triggerTactileFeedback();
+      renderSavedQuotesSheet();
+      showToast("Quote removed");
+    }
+
+    function exportSavedQuotesJSON() {
+      const list = loadSavedQuotes();
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ensemble-studio-quotes-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Quotes backup exported");
+    }
+
+    function triggerImportQuotesJSON() {
+      const inp = document.getElementById("importQuotesFile");
+      if (inp) inp.click();
+    }
+
+    function handleImportQuotesJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          const existing = loadSavedQuotes();
+          const merged = [...parsed, ...existing];
+          persistSavedQuotes(merged);
+          renderSavedQuotesSheet();
+          showToast(`Imported ${parsed.length} quote(s)`);
+        } catch (err) {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
     }
 
     function openSheet(id) {
+      const alreadyOpen = document.getElementById(id).classList.contains("open");
+      if (!alreadyOpen) {
+        sheetSnapshot = JSON.stringify(state);
+      }
       document.querySelectorAll(".sheet").forEach(s => {
         if (s.id !== id) s.classList.remove("open");
       });
       document.getElementById("backdrop").classList.add("open");
-      document.getElementById(id).classList.add("open");
+      const target = document.getElementById(id);
+      target.style.transform = "";
+      target.classList.add("open");
+    }
+
+    function commitAndCloseSheets() {
+      sheetSnapshot = null;
+      activeInspectSlotKey = null;
+      saveSessionState();
+      document.getElementById("backdrop").classList.remove("open");
+      document.querySelectorAll(".sheet").forEach(s => {
+        s.style.transform = "";
+        s.classList.remove("open");
+      });
+    }
+
+    function cancelAndCloseSheets() {
+      if (sheetSnapshot) {
+        try {
+          const restored = JSON.parse(sheetSnapshot);
+          const keepClientView = state.clientView;
+          state = restored;
+          state.clientView = keepClientView;
+          if (state.slots) state.slots.soloist = normalizeSoloistSlot(state.slots.soloist);
+          activeLadderIdx = -1;
+          renderAll();
+          showToast("Changes discarded");
+        } catch (e) {}
+      }
+      sheetSnapshot = null;
+      activeInspectSlotKey = null;
+      document.getElementById("backdrop").classList.remove("open");
+      document.querySelectorAll(".sheet").forEach(s => {
+        s.style.transform = "";
+        s.classList.remove("open");
+      });
     }
 
     function closeAllSheets() {
-      activeInspectSlotKey = null;
-      document.getElementById("backdrop").classList.remove("open");
-      document.querySelectorAll(".sheet").forEach(s => s.classList.remove("open"));
+      cancelAndCloseSheets();
+    }
+
+    function initSwipeableSheets() {
+      document.querySelectorAll(".sheet").forEach(sheet => {
+        let dragging = false;
+        let startY = 0;
+        let currentDy = 0;
+
+        const onStart = e => {
+          const target = e.target;
+          const isHandleOrHeader = target.closest(".sheet-handle") || target.closest(".sheet-header");
+          const isAtScrollTop = sheet.scrollTop <= 0 && (!document.getElementById("studioSheetBody") || !sheet.contains(document.getElementById("studioSheetBody")) || document.getElementById("studioSheetBody").scrollTop <= 0);
+          if (!isHandleOrHeader && !isAtScrollTop) return;
+          if (target.closest("button") || target.closest("input")) return;
+
+          dragging = true;
+          startY = e.touches ? e.touches[0].clientY : e.clientY;
+          currentDy = 0;
+          sheet.classList.add("dragging");
+        };
+
+        const onMove = e => {
+          if (!dragging) return;
+          const y = e.touches ? e.touches[0].clientY : e.clientY;
+          const dy = y - startY;
+          if (dy <= 0) {
+            currentDy = 0;
+            sheet.style.transform = "translate(-50%, 0)";
+            return;
+          }
+          currentDy = dy;
+          sheet.style.transform = `translate(-50%, ${dy}px)`;
+        };
+
+        const onEnd = () => {
+          if (!dragging) return;
+          dragging = false;
+          sheet.classList.remove("dragging");
+          if (currentDy > 95) {
+            cancelAndCloseSheets();
+          } else {
+            sheet.style.transform = "";
+          }
+        };
+
+        sheet.addEventListener("touchstart", onStart, { passive: true });
+        sheet.addEventListener("touchmove", onMove, { passive: true });
+        sheet.addEventListener("touchend", onEnd);
+      });
     }
 
     function showToast(msg) {
@@ -5077,6 +5995,8 @@
       document.querySelectorAll(".genre-seg").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.genre === state.genre);
       });
+      const appRoot = document.getElementById("appRoot");
+      if (appRoot) appRoot.classList.toggle("is-client", state.clientView);
       const modePill = document.getElementById("modePill");
       if (modePill) {
         modePill.classList.toggle("client", state.clientView);
@@ -5088,6 +6008,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initVerticalWheel();
+      initSwipeableSheets();
       renderAll();
     });
 
