@@ -177,7 +177,7 @@
 
     .genre-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 0.78fr 1fr 1fr 1.15fr 1fr;
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: 12px;
@@ -191,7 +191,7 @@
       border-radius: 9px;
       background: transparent;
       color: var(--ink-secondary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
@@ -323,15 +323,15 @@
       width: 17px;
       height: 17px;
       border-radius: 50%;
-      background: rgba(244, 184, 96, 0.18);
-      border: 1px solid rgba(244, 184, 96, 0.5);
+      background: rgba(20, 22, 26, 0.9);
+      border: 1px solid rgba(244, 184, 96, 0.36);
       color: var(--tungsten);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 3;
       pointer-events: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
 
     .apron-pill .lock-badge {
@@ -439,7 +439,7 @@
       box-shadow: 0 0 4px rgba(244, 184, 96, 0.7);
     }
 
-    /* Row 1 Center: Lead Vocal Anchor Card (Locked Geometry + Balanced 3-Zone Composition) */
+    /* Row 1 Center: Lead Vocal Anchor Card */
     .lead-anchor {
       position: relative;
       width: 100%;
@@ -503,7 +503,6 @@
       line-height: 1.1;
     }
 
-    /* Centered 38px Circular Tungsten Vocal Emblem */
     .lead-emblem {
       width: 38px;
       height: 38px;
@@ -521,7 +520,6 @@
       margin: auto 0;
     }
 
-    /* Integrated Harmonium Sub-Toggle (Fixed Height, Zero Layout Shift) */
     .harmonium-toggle {
       width: 100%;
       height: 22px;
@@ -748,6 +746,20 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 12px;
+      transition: transform 0.16s var(--spring), background 0.16s;
+    }
+
+    .dock-price-stack:active {
+      transform: scale(0.94);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dock-price-stack.is-locked {
+      background: rgba(244, 184, 96, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(244, 184, 96, 0.35);
     }
 
     .dock-genre-sub {
@@ -757,16 +769,22 @@
       text-transform: uppercase;
       color: var(--ink-secondary);
       line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .dock-total {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
       line-height: 1.15;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transition: color 0.2s ease, transform 0.2s var(--spring);
     }
 
@@ -782,7 +800,7 @@
       flex-shrink: 0;
     }
 
-    /* Separated 34px Tactile Circular Stepper Buttons (>= 12px gap) */
+    /* Separated 34px Tactile Circular Stepper Buttons */
     .stepper-group {
       display: inline-flex;
       align-items: center;
@@ -880,6 +898,22 @@
       transform: translate(-50%, 0);
     }
 
+    /* Fixed-height unified studio sheet prevents height jumping between tabs */
+    #studioSheet {
+      height: 76dvh;
+      max-height: 620px;
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    #studioSheetBody {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 20px);
+    }
+
     .sheet-handle {
       width: 36px;
       height: 4px;
@@ -937,6 +971,34 @@
     .done-pill:active {
       transform: scale(0.92);
       border-color: rgba(244, 184, 96, 0.45);
+    }
+
+    .sheet-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .sheet-tab {
+      height: 30px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .sheet-tab.active {
+      background: #282C35;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .lock-toggle-row {
@@ -1019,7 +1081,7 @@
       border: 1px solid var(--hairline);
       background: var(--surface-elevated);
       color: var(--ink);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -1037,7 +1099,13 @@
       border-color: rgba(244, 184, 96, 0.55);
     }
 
-    .opt-btn span {
+    .opt-btn .opt-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .opt-btn span.opt-sub {
       font-size: 9.5px;
       font-weight: 500;
       color: var(--ink-secondary);
@@ -1049,7 +1117,7 @@
       color: #0B0C0E;
     }
 
-    .opt-btn.selected span {
+    .opt-btn.selected span.opt-sub {
       color: rgba(11, 12, 14, 0.78);
       font-weight: 600;
     }
@@ -1084,10 +1152,18 @@
       color: var(--tungsten);
     }
 
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
     .dark-input {
       width: 100%;
       height: 44px;
-      padding: 0 13px;
+      padding: 0 34px 0 13px;
       border-radius: 13px;
       border: 1px solid var(--hairline);
       background: var(--surface-elevated);
@@ -1095,11 +1171,36 @@
       font-family: inherit;
       font-size: 16px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .dark-input:focus {
       outline: none;
       border-color: var(--tungsten);
+      box-shadow: 0 0 0 3px rgba(244, 184, 96, 0.15);
+    }
+
+    .input-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .input-clear-btn:active {
+      transform: scale(0.88);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .toggle-off-btn {
@@ -1175,11 +1276,13 @@
       font-size: 16px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .exp-input:focus {
       outline: none;
       border-color: var(--tungsten);
+      box-shadow: 0 0 0 3px rgba(244, 184, 96, 0.15);
     }
 
     .gst-bar {
@@ -1328,7 +1431,7 @@
       <div class="brand-title">Ensemble Studio</div>
       <div class="top-actions">
         <button type="button" class="unlock-pill" id="unlockAllPill" onclick="unlockAllRoles()">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>
           <span id="unlockAllLabel">Unlock</span>
         </button>
         <button type="button" class="mode-pill" id="modePill" onclick="toggleClientMode()">
@@ -1336,7 +1439,7 @@
           <span id="modeLabel">Internal</span>
         </button>
         <button type="button" class="gear-btn" aria-label="Defaults & Commission Rules" onclick="openSettingsSheet()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
@@ -1347,6 +1450,7 @@
     <!-- 2. Compact Segmented Genre Control -->
     <div class="genre-wrap">
       <div class="genre-bar">
+        <button type="button" class="genre-seg" data-genre="All" onclick="selectGenre('All')">All</button>
         <button type="button" class="genre-seg active" data-genre="Sufi" onclick="selectGenre('Sufi')">Sufi</button>
         <button type="button" class="genre-seg" data-genre="Ghazal" onclick="selectGenre('Ghazal')">Ghazal</button>
         <button type="button" class="genre-seg" data-genre="Bollywood" onclick="selectGenre('Bollywood')">Bollywood</button>
@@ -1375,12 +1479,12 @@
     <footer class="dock-wrap">
       <div class="frosted-dock">
         <div class="dock-left">
-          <button type="button" class="headcount-btn" id="headcountBtn" aria-label="Select or lock number of artists" onclick="openHeadcountSheet()">
+          <button type="button" class="headcount-btn" id="headcountBtn" aria-label="Select or lock number of artists" onclick="openStudioSheet('size')">
             <span id="headcountLockIcon" style="display:none;align-items:center;"></span>
             <span id="headcountBadge">5P</span>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="dock-price-stack">
+          <div class="dock-price-stack" id="dockPriceStack" aria-label="Explore or lock target budget" onclick="openStudioSheet('budget')">
             <span class="dock-genre-sub" id="dockGenreSub">SUFI ENSEMBLE</span>
             <span class="dock-total" id="dockTotal">₹75,000</span>
           </div>
@@ -1411,13 +1515,18 @@
     <div id="inspectBody" style="display:flex;flex-direction:column;gap:14px;"></div>
   </div>
 
-  <div class="sheet" id="headcountSheet">
+  <!-- Unified Integrated Studio Sheet (Ensemble Size + Budget & Dial Mode) -->
+  <div class="sheet" id="studioSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <div class="sheet-title" id="headcountSheetTitle">Select Ensemble Size</div>
+      <div class="sheet-title" id="studioSheetTitle">Ensemble & Budget</div>
       <button type="button" class="done-pill" onclick="closeAllSheets()">Done</button>
     </div>
-    <div id="headcountBody" style="display:flex;flex-direction:column;gap:9px;"></div>
+    <div class="sheet-tabs">
+      <button type="button" class="sheet-tab active" id="tabSizeBtn" onclick="switchStudioTab('size')">Ensemble Size</button>
+      <button type="button" class="sheet-tab" id="tabBudgetBtn" onclick="switchStudioTab('budget')">Budget & Dial Mode</button>
+    </div>
+    <div id="studioSheetBody" style="display:flex;flex-direction:column;gap:12px;"></div>
   </div>
 
   <div class="sheet" id="shareSheet">
@@ -1442,7 +1551,7 @@
 
   <script>
     /**
-     * Bespoke 1.5px Stroke Monoline SVG Icons
+     * Bespoke 1.5px Stroke Monoline SVG Icons (Zero Emojis)
      */
     const ICONS = {
       mic: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg>`,
@@ -1460,8 +1569,8 @@
       cajon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2.5"/><circle cx="12" cy="11.5" r="2.5"/></svg>`,
       bass: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3l2 2"/><line x1="20" y1="4" x2="12" y2="12"/><path d="M12.5 10c-2-.6-3.8.4-4.3 2.1-.3 1-.9 1.6-1.9 2-1.4.6-2.3 2.1-1.9 3.6.5 1.7 2.3 2.7 4 2.2 1.5-.4 2.2-1.6 2.6-2.8.4-1 1.1-1.5 2-1.9 1.6-.7 2.3-2.5 1.5-4.1"/></svg>`,
       percussion: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>`,
-      lockClosed: `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-      lockOpen: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`
+      lockClosed: `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>`,
+      lockOpen: `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>`
     };
 
     const LEAD_PRESETS = [
@@ -1471,10 +1580,6 @@
       "Classical Maestro"
     ];
 
-    /**
-     * Exact 4-Tier Payment Matrix (INR per show)
-     * Index 0 = Tier 1 (Entry) | Index 1 = Tier 2 (Standard ₹10k default) | Index 2 = Tier 3 (Senior) | Index 3 = Tier 4 (Maestro)
-     */
     const TIER_NAMES = ["Entry", "Standard", "Senior", "Maestro"];
 
     const RATES = {
@@ -1488,12 +1593,12 @@
       tabla: [6000, 10000, 15000, 20000],
       dholak: [6000, 10000, 15000, 20000],
       drums: [8000, 10000, 15000, 20000],
-      cajon: [6000, 10000, 12000, 15000], // Strict ₹6,000 min & ₹15,000 cap
+      cajon: [6000, 10000, 12000, 15000],
       leadGuitar: [8000, 10000, 15000, 20000],
       backingGuitar: [8000, 10000, 15000, 20000],
       bass: [8000, 10000, 15000, 20000],
       percussion: [6000, 10000, 12000, 15000],
-      bgPair: [10000, 14000, 17000, 20000] // Total for 1 pair (2 artists: ₹5k/₹7k/₹8.5k/₹10k each)
+      bgVocal: [5000, 7000, 8500, 10000]
     };
 
     const VARIANT_LABELS = {
@@ -1511,30 +1616,27 @@
       cajon: "Cajon"
     };
 
-    /**
-     * Genre-Specific Musical Load & Exposure Horizontal Priority Chains
-     * Left = Last to cut / First to upgrade | Right = First to cut / Last to upgrade
-     */
     const GENRE_PRIORITY = {
       Ghazal: ["lead", "sarangi", "tabla", "keyboard", "leadGuitar", "customLead", "backingGuitar", "bass", "percussion"],
-      Sufi: ["lead", "tabla", "sarangi", "customLead", "keyboard", "leadGuitar", "backingGuitar", "bass", "kit", "percussion", "bgPair"],
-      Bollywood: ["lead", "keyboard", "kit", "tabla", "leadGuitar", "customLead", "bass", "backingGuitar", "percussion", "bgPair"],
-      Fusion: ["lead", "customLead", "keyboard", "kit", "tabla", "bass", "leadGuitar", "backingGuitar", "percussion", "bgPair"]
+      Sufi: ["lead", "tabla", "sarangi", "customLead", "keyboard", "leadGuitar", "backingGuitar", "bass", "kit", "percussion", "bg2", "bg1"],
+      Bollywood: ["lead", "keyboard", "kit", "tabla", "leadGuitar", "customLead", "bass", "backingGuitar", "percussion", "bg2", "bg1"],
+      Fusion: ["lead", "customLead", "keyboard", "kit", "tabla", "bass", "leadGuitar", "backingGuitar", "percussion", "bg2", "bg1"]
     };
 
-    const STORAGE_KEY = "ensemble_studio_obsidian_v3";
+    const STORAGE_KEY = "ensemble_studio_obsidian_v8";
 
     const DEFAULT_CONFIG = {
       leadName: "Javed Kalawant",
       durationText: "2 Hours Live Set",
       defaultAccompanistTier: 1,
-      commissionMode: "15", // '15' default | 'auto' (10/15/20% progressive) | '10' | '20'
+      commissionMode: "auto",
       genres: {
         Sufi: {
           harmonium: true,
           leadTier: 1,
           slots: {
-            bgPair: { active: false, tier: 1, locked: false },
+            bg1: { active: false, tier: 1, locked: false },
+            bg2: { active: false, tier: 1, locked: false },
             soloist: { active: true, variant: "sarangi", tier: 1, locked: false },
             keyboard: { active: true, tier: 1, locked: false },
             guitar: { active: true, variant: "leadGuitar", tier: 1, locked: false },
@@ -1548,7 +1650,8 @@
           harmonium: false,
           leadTier: 1,
           slots: {
-            bgPair: { active: false, tier: 1, locked: false },
+            bg1: { active: false, tier: 1, locked: false },
+            bg2: { active: false, tier: 1, locked: false },
             soloist: { active: true, variant: "sarangi", tier: 1, locked: false },
             keyboard: { active: true, tier: 1, locked: false },
             guitar: { active: true, variant: "leadGuitar", tier: 1, locked: false },
@@ -1562,7 +1665,8 @@
           harmonium: false,
           leadTier: 1,
           slots: {
-            bgPair: { active: false, tier: 1, locked: false },
+            bg1: { active: false, tier: 1, locked: false },
+            bg2: { active: false, tier: 1, locked: false },
             soloist: { active: false, variant: "violin", tier: 1, locked: false },
             keyboard: { active: true, tier: 1, locked: false },
             guitar: { active: true, variant: "leadGuitar", tier: 1, locked: false },
@@ -1576,7 +1680,8 @@
           harmonium: false,
           leadTier: 1,
           slots: {
-            bgPair: { active: false, tier: 1, locked: false },
+            bg1: { active: false, tier: 1, locked: false },
+            bg2: { active: false, tier: 1, locked: false },
             soloist: { active: true, variant: "sax", tier: 1, locked: false },
             keyboard: { active: true, tier: 1, locked: false },
             guitar: { active: false, variant: "leadGuitar", tier: 1, locked: false },
@@ -1620,7 +1725,10 @@
       leadName: sanitizeLeadName(config.leadName),
       leadTier: 1,
       leadLocked: false,
-      lockedHeadcount: null, // null = unlocked | number = locked artist count (e.g., 5)
+      activeConstraints: [], // FIFO queue up to 2 simultaneous constraints: 'budget' | 'headcount' | 'tier'
+      lockedHeadcount: null,
+      lockedBudget: null,
+      lockedTierProfile: null,
       harmonium: true,
       clientView: false,
       slots: JSON.parse(JSON.stringify(config.genres.Sufi.slots)),
@@ -1629,11 +1737,13 @@
       includeGst: false
     };
 
+    let activeStudioTab = "size";
     let pulsedSlots = new Set();
+    let pulseTimer = null;
     let wheelOffset = 0;
     let cachedCardDataUrl = null;
+    let currentTargetBudgetInput = null;
 
-    // Web Audio API + Haptic Tactile Detent Synthesis
     let audioCtx = null;
     function triggerTactileFeedback() {
       try {
@@ -1662,9 +1772,10 @@
     }
 
     function flashPulse(slotKeys) {
+      if (pulseTimer) clearTimeout(pulseTimer);
       pulsedSlots = new Set(slotKeys);
       renderStage();
-      setTimeout(() => {
+      pulseTimer = setTimeout(() => {
         pulsedSlots.clear();
         renderStage();
       }, 480);
@@ -1695,37 +1806,25 @@
     }
 
     function getSlotFeeAndCount(slotKey, slotObj) {
-      if (!slotObj.active) return { fee: 0, count: 0 };
+      if (!slotObj || !slotObj.active) return { fee: 0, count: 0 };
       const t = slotObj.tier;
 
-      if (slotKey === "bgPair") {
-        return { fee: RATES.bgPair[t], count: 2 };
-      }
+      if (slotKey === "bg1" || slotKey === "bg2") return { fee: RATES.bgVocal[t], count: 1 };
       if (slotKey === "soloist") {
         const cnt = slotObj.variant === "dualSolo" ? 2 : 1;
         return { fee: RATES[slotObj.variant][t], count: cnt };
       }
-      if (slotKey === "keyboard") {
-        return { fee: RATES.keyboard[t], count: 1 };
-      }
+      if (slotKey === "keyboard") return { fee: RATES.keyboard[t], count: 1 };
       if (slotKey === "guitar") {
         if (slotObj.variant === "dualGuitar") {
           return { fee: RATES.leadGuitar[t] + RATES.backingGuitar[t], count: 2 };
         }
         return { fee: RATES[slotObj.variant][t], count: 1 };
       }
-      if (slotKey === "indianPerc") {
-        return { fee: RATES[slotObj.variant][t], count: 1 };
-      }
-      if (slotKey === "kit") {
-        return { fee: RATES[slotObj.variant][t], count: 1 };
-      }
-      if (slotKey === "bass") {
-        return { fee: RATES.bass[t], count: 1 };
-      }
-      if (slotKey === "percussion") {
-        return { fee: RATES.percussion[t], count: 1 };
-      }
+      if (slotKey === "indianPerc") return { fee: RATES[slotObj.variant][t], count: 1 };
+      if (slotKey === "kit") return { fee: RATES[slotObj.variant][t], count: 1 };
+      if (slotKey === "bass") return { fee: RATES.bass[t], count: 1 };
+      if (slotKey === "percussion") return { fee: RATES.percussion[t], count: 1 };
       return { fee: 0, count: 0 };
     }
 
@@ -1740,6 +1839,20 @@
       });
 
       return { netArtist, count };
+    }
+
+    function getPinnedMinHeadcount() {
+      let count = 1;
+      const bgPinned = (state.slots.bg1.active && state.slots.bg1.locked) || (state.slots.bg2.active && state.slots.bg2.locked);
+      if (bgPinned) count += 2;
+      Object.keys(state.slots).forEach(k => {
+        if (k === "bg1" || k === "bg2") return;
+        const s = state.slots[k];
+        if (s.active && s.locked) {
+          count += getSlotFeeAndCount(k, s).count;
+        }
+      });
+      return count;
     }
 
     function computeQuote() {
@@ -1769,266 +1882,299 @@
       };
     }
 
-    /**
-     * Complete Genre Progression Ladders for the Vertical Rotary Wheel
-     * Covers every documented 2P–7P Ghazal, 2P–10P Sufi, 2P–10P Bollywood, and 4P–10P Fusion progression.
-     */
-    function getGenreLadder(genre) {
-      const prefSolo = config.genres[genre].slots.soloist.variant || (genre === "Fusion" ? "sax" : "violin");
-      const baseAcc = Number(config.defaultAccompanistTier) || 1;
+    function hasConstraint(type) {
+      return state.activeConstraints.includes(type);
+    }
 
-      const step = (leadTier, accTier, cfg) => ({
-        leadTier,
-        slots: {
-          bgPair: { active: !!cfg.bgPair, tier: accTier, locked: false },
-          soloist: { active: !!cfg.soloist, variant: cfg.soloVar || prefSolo, tier: accTier, locked: false },
-          keyboard: { active: !!cfg.keyboard, tier: accTier, locked: false },
-          guitar: { active: !!cfg.guitar, variant: cfg.guitarVar || "leadGuitar", tier: accTier, locked: false },
-          indianPerc: { active: !!cfg.indianPerc, variant: cfg.percVar || "tabla", tier: accTier, locked: false },
-          kit: { active: !!cfg.kit, variant: cfg.kitVar || "drums", tier: accTier, locked: false },
-          bass: { active: !!cfg.bass, tier: accTier, locked: false },
-          percussion: { active: !!cfg.percussion, tier: accTier, locked: false }
-        }
+    function captureTierProfile() {
+      const slotTiers = {};
+      Object.keys(state.slots).forEach(k => {
+        slotTiers[k] = state.slots[k].tier;
       });
+      const activeTiers = Object.keys(state.slots)
+        .filter(k => state.slots[k].active && !state.slots[k].locked)
+        .map(k => state.slots[k].tier);
+      const modalAccTier = activeTiers.length > 0
+        ? activeTiers.sort((a, b) => activeTiers.filter(v => v === b).length - activeTiers.filter(v => v === a).length)[0]
+        : (Number(config.defaultAccompanistTier) || 1);
+      return {
+        leadTier: state.leadTier,
+        modalAccTier,
+        slotTiers
+      };
+    }
 
-      if (genre === "Ghazal") {
-        // 2P -> 7P
-        return [
-          step(0, baseAcc, { guitar: true, guitarVar: "backingGuitar" }),
-          step(0, baseAcc, { keyboard: true }),
-          step(1, baseAcc, { soloist: true, soloVar: "sarangi", indianPerc: true, percVar: "tabla" }),
-          step(1, baseAcc, { soloist: true, soloVar: "sarangi", indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "backingGuitar" }),
-          step(1, baseAcc, { soloist: true, soloVar: "sarangi", keyboard: true, indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "leadGuitar" }),
-          step(1, baseAcc, { soloist: true, soloVar: "sarangi", keyboard: true, indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "leadGuitar", bass: true }),
-          step(1, baseAcc, { soloist: true, soloVar: "sarangi", keyboard: true, indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "leadGuitar", bass: true, percussion: true }),
-          step(2, 2, { soloist: true, soloVar: "sarangi", keyboard: true, indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "leadGuitar", bass: true, percussion: true }),
-          step(3, 3, { soloist: true, soloVar: "sarangi", keyboard: true, indianPerc: true, percVar: "tabla", guitar: true, guitarVar: "leadGuitar", bass: true, percussion: true })
-        ];
+    function toggleConstraint(mode, param, skipRender) {
+      if (mode === "free") {
+        state.activeConstraints = [];
+        state.lockedHeadcount = null;
+        state.lockedBudget = null;
+        state.lockedTierProfile = null;
+        triggerTactileFeedback();
+        if (!skipRender) renderAll();
+        return;
+      }
+
+      const idx = state.activeConstraints.indexOf(mode);
+      if (idx !== -1 && param === undefined) {
+        state.activeConstraints.splice(idx, 1);
+        if (mode === "headcount") state.lockedHeadcount = null;
+        if (mode === "budget") state.lockedBudget = null;
+        if (mode === "tier") state.lockedTierProfile = null;
+        triggerTactileFeedback();
+        if (!skipRender) renderAll();
+        return;
+      }
+
+      if (mode === "headcount") {
+        const targetCount = param !== undefined ? param : computeQuote().count;
+        const minPinned = getPinnedMinHeadcount();
+        if (targetCount < minPinned) {
+          showToast(`Pinned roles require at least ${minPinned}P`);
+          return;
+        }
+        state.lockedHeadcount = targetCount;
+      } else if (mode === "budget") {
+        const target = param !== undefined ? Math.max(20000, roundThousand(param)) : computeQuote().grandTotal;
+        state.lockedBudget = target;
+      } else if (mode === "tier") {
+        state.lockedTierProfile = captureTierProfile();
+      }
+
+      if (idx === -1) {
+        if (state.activeConstraints.length >= 2) {
+          const evicted = state.activeConstraints.shift();
+          if (evicted === "headcount") state.lockedHeadcount = null;
+          if (evicted === "budget") state.lockedBudget = null;
+          if (evicted === "tier") state.lockedTierProfile = null;
+          const labels = { budget: "Budget", headcount: "Headcount", tier: "Tier" };
+          showToast(`Released ${labels[evicted]} lock (max 2 constraints)`);
+        }
+        state.activeConstraints.push(mode);
+      }
+
+      if (hasConstraint("budget") && state.lockedBudget !== null) {
+        snapToClosestBudgetOption(state.lockedBudget);
+      }
+
+      triggerTactileFeedback();
+      if (!skipRender) renderAll();
+    }
+
+    function getDynamicPriorityChain(genre) {
+      if (genre !== "All") return GENRE_PRIORITY[genre];
+      const s = state.slots;
+      if (s.soloist.active && s.soloist.variant === "sarangi" && !s.kit.active) return GENRE_PRIORITY.Ghazal;
+      if (s.soloist.active && s.soloist.variant === "sarangi") return GENRE_PRIORITY.Sufi;
+      if (s.kit.active && s.bass.active && s.soloist.active) return GENRE_PRIORITY.Fusion;
+      return GENRE_PRIORITY.Bollywood;
+    }
+
+    function getGenreLadder(genre) {
+      const defT = Number(config.defaultAccompanistTier) || 1;
+      const make = (leadTier, activeMap, tagGenre) => {
+        const slots = {
+          bg1: { active: false, tier: defT, locked: false },
+          bg2: { active: false, tier: defT, locked: false },
+          soloist: { active: false, variant: "sarangi", tier: defT, locked: false },
+          keyboard: { active: false, tier: defT, locked: false },
+          guitar: { active: false, variant: "leadGuitar", tier: defT, locked: false },
+          indianPerc: { active: false, variant: "tabla", tier: defT, locked: false },
+          kit: { active: false, variant: "drums", tier: defT, locked: false },
+          bass: { active: false, tier: defT, locked: false },
+          percussion: { active: false, tier: defT, locked: false }
+        };
+        Object.keys(activeMap).forEach(k => {
+          if (k === "bgPair") {
+            const bt = activeMap.bgPair.tier !== undefined ? activeMap.bgPair.tier : defT;
+            slots.bg1.active = true;
+            slots.bg1.tier = bt;
+            slots.bg2.active = true;
+            slots.bg2.tier = bt;
+            return;
+          }
+          slots[k].active = true;
+          if (activeMap[k].variant) slots[k].variant = activeMap[k].variant;
+          if (activeMap[k].tier !== undefined) slots[k].tier = activeMap[k].tier;
+        });
+        const ev = evaluateEnsemble(leadTier, slots);
+        return { leadTier, slots, _net: ev.netArtist, _count: ev.count, _genres: [tagGenre] };
+      };
+
+      if (genre === "All") {
+        const merged = new Map();
+        ["Sufi", "Ghazal", "Bollywood", "Fusion"].forEach(g => {
+          getGenreLadder(g).forEach(st => {
+            const activeSig = Object.keys(st.slots)
+              .filter(k => st.slots[k].active)
+              .map(k => `${k}:${st.slots[k].variant || ""}:${st.slots[k].tier}`)
+              .join(",");
+            const sig = `${st._count}|${st.leadTier}|${activeSig}`;
+            if (!merged.has(sig)) {
+              merged.set(sig, { ...st, _genres: [g] });
+            } else {
+              const existing = merged.get(sig);
+              if (!existing._genres.includes(g)) existing._genres.push(g);
+            }
+          });
+        });
+        return Array.from(merged.values()).sort((a, b) => (a._count - b._count) || (a._net - b._net));
       }
 
       if (genre === "Sufi") {
-        // 2P -> 10P
         return [
-          step(0, baseAcc, { keyboard: true }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi" }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", keyboard: true, guitar: true, guitarVar: "leadGuitar" }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar" }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true, kit: true, kitVar: "drums" }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true, kit: true, kitVar: "drums", percussion: true }),
-          step(1, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true, kit: true, kitVar: "drums", bgPair: true }),
-          step(2, baseAcc, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true, kit: true, kitVar: "drums", percussion: true, bgPair: true }),
-          step(3, 2, { indianPerc: true, percVar: "tabla", soloist: true, soloVar: "sarangi", keyboard: true, guitar: true, guitarVar: "leadGuitar", bass: true, kit: true, kitVar: "drums", percussion: true, bgPair: true })
+          make(0, { keyboard: { tier: 0 } }, "Sufi"),
+          make(1, { keyboard: {} }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" } }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, guitar: { variant: "backingGuitar" } }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, keyboard: {}, guitar: { variant: "leadGuitar" } }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {} }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {}, kit: { variant: "drums" } }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {}, kit: { variant: "drums" }, percussion: {} }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "dualSolo" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {}, kit: { variant: "drums" }, bgPair: {} }, "Sufi"),
+          make(1, { indianPerc: { variant: "tabla" }, soloist: { variant: "sarangi" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {}, kit: { variant: "drums" }, percussion: {}, bgPair: {} }, "Sufi"),
+          make(2, { indianPerc: { variant: "tabla", tier: 2 }, soloist: { variant: "sarangi", tier: 2 }, keyboard: { tier: 2 }, guitar: { variant: "leadGuitar", tier: 2 }, bass: { tier: 2 }, kit: { variant: "drums", tier: 2 }, percussion: { tier: 2 }, bgPair: { tier: 2 } }, "Sufi"),
+          make(3, { indianPerc: { variant: "tabla", tier: 3 }, soloist: { variant: "sarangi", tier: 3 }, keyboard: { tier: 3 }, guitar: { variant: "leadGuitar", tier: 3 }, bass: { tier: 3 }, kit: { variant: "drums", tier: 3 }, percussion: { tier: 3 }, bgPair: { tier: 3 } }, "Sufi")
+        ];
+      }
+
+      if (genre === "Ghazal") {
+        return [
+          make(0, { keyboard: { tier: 0 } }, "Ghazal"),
+          make(1, { keyboard: {} }, "Ghazal"),
+          make(1, { soloist: { variant: "sarangi" }, indianPerc: { variant: "tabla" } }, "Ghazal"),
+          make(1, { soloist: { variant: "sarangi" }, indianPerc: { variant: "tabla" }, guitar: { variant: "backingGuitar" } }, "Ghazal"),
+          make(1, { soloist: { variant: "sarangi" }, indianPerc: { variant: "tabla" }, keyboard: {}, guitar: { variant: "leadGuitar" } }, "Ghazal"),
+          make(1, { soloist: { variant: "sarangi" }, indianPerc: { variant: "tabla" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {} }, "Ghazal"),
+          make(1, { soloist: { variant: "sarangi" }, indianPerc: { variant: "tabla" }, keyboard: {}, guitar: { variant: "leadGuitar" }, bass: {}, percussion: {} }, "Ghazal"),
+          make(2, { soloist: { variant: "sarangi", tier: 2 }, indianPerc: { variant: "tabla", tier: 2 }, keyboard: { tier: 2 }, guitar: { variant: "leadGuitar", tier: 2 }, bass: { tier: 2 }, percussion: { tier: 2 } }, "Ghazal"),
+          make(3, { soloist: { variant: "sarangi", tier: 3 }, indianPerc: { variant: "tabla", tier: 3 }, keyboard: { tier: 3 }, guitar: { variant: "leadGuitar", tier: 3 }, bass: { tier: 3 }, percussion: { tier: 3 } }, "Ghazal")
         ];
       }
 
       if (genre === "Bollywood") {
-        // 2P -> 10P
         return [
-          step(0, baseAcc, { keyboard: true }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "cajon" }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "cajon", guitar: true, guitarVar: "leadGuitar" }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar" }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", bass: true }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", soloist: true, soloVar: prefSolo, bass: true }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", bass: true, bgPair: true }),
-          step(1, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", soloist: true, soloVar: prefSolo, bass: true, bgPair: true }),
-          step(2, baseAcc, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", soloist: true, soloVar: prefSolo, bass: true, percussion: true, bgPair: true }),
-          step(3, 2, { keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "dholak", guitar: true, guitarVar: "leadGuitar", soloist: true, soloVar: prefSolo, bass: true, percussion: true, bgPair: true })
+          make(0, { keyboard: { tier: 0 } }, "Bollywood"),
+          make(1, { keyboard: {} }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "cajon" } }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "cajon" }, guitar: { variant: "leadGuitar" } }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" } }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" }, bass: {} }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" }, soloist: { variant: "violin" }, bass: {} }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" }, bass: {}, bgPair: {} }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" }, soloist: { variant: "sax" }, bass: {}, bgPair: {} }, "Bollywood"),
+          make(1, { keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "dholak" }, guitar: { variant: "leadGuitar" }, soloist: { variant: "sax" }, bass: {}, percussion: {}, bgPair: {} }, "Bollywood"),
+          make(2, { keyboard: { tier: 2 }, kit: { variant: "drums", tier: 2 }, indianPerc: { variant: "dholak", tier: 2 }, guitar: { variant: "leadGuitar", tier: 2 }, soloist: { variant: "sax", tier: 2 }, bass: { tier: 2 }, percussion: { tier: 2 }, bgPair: { tier: 2 } }, "Bollywood"),
+          make(3, { keyboard: { tier: 3 }, kit: { variant: "drums", tier: 3 }, indianPerc: { variant: "dholak", tier: 3 }, guitar: { variant: "leadGuitar", tier: 3 }, soloist: { variant: "sax", tier: 3 }, bass: { tier: 3 }, percussion: { tier: 3 }, bgPair: { tier: 3 } }, "Bollywood")
         ];
       }
 
-      // Fusion (4P -> 10P)
       return [
-        step(0, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, indianPerc: true, percVar: "tabla" }),
-        step(1, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla" }),
-        step(1, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true }),
-        step(1, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true, guitar: true, guitarVar: "leadGuitar" }),
-        step(1, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true, guitar: true, guitarVar: "leadGuitar", percussion: true }),
-        step(1, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true, guitar: true, guitarVar: "leadGuitar", bgPair: true }),
-        step(2, baseAcc, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true, guitar: true, guitarVar: "leadGuitar", percussion: true, bgPair: true }),
-        step(3, 2, { soloist: true, soloVar: prefSolo, keyboard: true, kit: true, kitVar: "drums", indianPerc: true, percVar: "tabla", bass: true, guitar: true, guitarVar: "leadGuitar", percussion: true, bgPair: true })
+        make(0, { soloist: { variant: "sax", tier: 0 }, keyboard: { tier: 0 }, indianPerc: { variant: "tabla", tier: 0 } }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, indianPerc: { variant: "tabla" } }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" } }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" }, bass: {} }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" }, bass: {}, guitar: { variant: "leadGuitar" } }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" }, bass: {}, guitar: { variant: "leadGuitar" }, percussion: {} }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" }, bass: {}, guitar: { variant: "leadGuitar" }, bgPair: {} }, "Fusion"),
+        make(1, { soloist: { variant: "sax" }, keyboard: {}, kit: { variant: "drums" }, indianPerc: { variant: "tabla" }, bass: {}, guitar: { variant: "leadGuitar" }, percussion: {}, bgPair: {} }, "Fusion"),
+        make(2, { soloist: { variant: "sax", tier: 2 }, keyboard: { tier: 2 }, kit: { variant: "drums", tier: 2 }, indianPerc: { variant: "tabla", tier: 2 }, bass: { tier: 2 }, guitar: { variant: "leadGuitar", tier: 2 }, percussion: { tier: 2 }, bgPair: { tier: 2 } }, "Fusion"),
+        make(3, { soloist: { variant: "sax", tier: 3 }, keyboard: { tier: 3 }, kit: { variant: "drums", tier: 3 }, indianPerc: { variant: "tabla", tier: 3 }, bass: { tier: 3 }, guitar: { variant: "leadGuitar", tier: 3 }, percussion: { tier: 3 }, bgPair: { tier: 3 } }, "Fusion")
       ];
     }
 
-    /**
-     * Generates all wave-balanced tier steps from absolute Floor (Tier 0) to Maestro Ceiling (Tier 3)
-     * for a specific ensemble shape while respecting locked roles & genre Musical Load priority.
-     */
-    function buildWaveTierProgression(genre, baseLeadTier, baseSlots, lockedKeys) {
-      const chain = GENRE_PRIORITY[genre];
-      const workSlots = JSON.parse(JSON.stringify(baseSlots));
-      let workLead = state.leadLocked ? state.leadTier : 0;
-
-      Object.keys(workSlots).forEach(k => {
-        if (workSlots[k].active) {
-          if (lockedKeys.includes(k)) {
-            workSlots[k].tier = state.slots[k].tier;
-            workSlots[k].variant = state.slots[k].variant;
-            workSlots[k].locked = true;
-          } else {
-            workSlots[k].tier = 0;
-            workSlots[k].locked = false;
-          }
+    function buildWaveTierProgression(genre, seedLeadTier, seedSlots, lockedKeys, seedGenres) {
+      const chain = getDynamicPriorityChain(genre);
+      const workingLead = { tier: state.leadLocked ? state.leadTier : 0 };
+      const workingSlots = JSON.parse(JSON.stringify(seedSlots));
+      Object.keys(workingSlots).forEach(k => {
+        if (workingSlots[k].active && !lockedKeys.includes(k)) {
+          workingSlots[k].tier = 0;
         }
       });
 
-      const snapshots = [];
-      const pushSnap = () => {
-        const evalRes = evaluateEnsemble(workLead, workSlots);
-        snapshots.push({
-          leadTier: workLead,
-          slots: JSON.parse(JSON.stringify(workSlots)),
-          _count: evalRes.count,
-          _net: evalRes.netArtist
+      const results = [];
+      const pushSnapshot = () => {
+        const snapSlots = JSON.parse(JSON.stringify(workingSlots));
+        const ev = evaluateEnsemble(workingLead.tier, snapSlots);
+        results.push({
+          leadTier: workingLead.tier,
+          slots: snapSlots,
+          _net: ev.netArtist,
+          _count: ev.count,
+          _genres: seedGenres || [genre]
         });
       };
 
-      pushSnap();
+      pushSnapshot();
 
-      // Repeatedly perform one Wave-Up step until all unlocked active chairs reach Tier 3
       for (let guard = 0; guard < 40; guard++) {
         const candidates = [];
         chain.forEach((token, priorityIdx) => {
           if (token === "lead") {
-            if (!state.leadLocked && workLead < 3) {
+            if (!state.leadLocked && workingLead.tier < 3) {
               candidates.push({
                 priorityIdx,
-                currentTier: workLead,
-                apply: () => { workLead += 1; }
+                currentTier: workingLead.tier,
+                apply: () => { workingLead.tier += 1; }
               });
             }
           } else if (token === "sarangi" || token === "customLead") {
-            const s = workSlots.soloist;
+            const s = workingSlots.soloist;
             const matches = (token === "sarangi" && s.variant === "sarangi") || (token === "customLead" && s.variant !== "sarangi");
-            if (s.active && !s.locked && matches && s.tier < 3) {
-              candidates.push({
-                priorityIdx,
-                currentTier: s.tier,
-                apply: () => { s.tier += 1; }
-              });
+            if (s.active && !lockedKeys.includes("soloist") && matches && s.tier < 3) {
+              candidates.push({ priorityIdx, currentTier: s.tier, apply: () => { s.tier += 1; } });
             }
           } else if (token === "leadGuitar" || token === "backingGuitar") {
-            const g = workSlots.guitar;
+            const g = workingSlots.guitar;
             const matches =
               g.variant === "dualGuitar" ||
               (token === "leadGuitar" && g.variant === "leadGuitar") ||
               (token === "backingGuitar" && g.variant === "backingGuitar");
-            if (g.active && !g.locked && matches && g.tier < 3) {
-              candidates.push({
-                priorityIdx,
-                currentTier: g.tier,
-                apply: () => { g.tier += 1; }
-              });
+            if (g.active && !lockedKeys.includes("guitar") && matches && g.tier < 3) {
+              candidates.push({ priorityIdx, currentTier: g.tier, apply: () => { g.tier += 1; } });
             }
           } else if (token === "tabla") {
-            const p = workSlots.indianPerc;
-            if (p.active && !p.locked && p.tier < 3) {
-              candidates.push({
-                priorityIdx,
-                currentTier: p.tier,
-                apply: () => { p.tier += 1; }
-              });
+            const p = workingSlots.indianPerc;
+            if (p.active && !lockedKeys.includes("indianPerc") && p.tier < 3) {
+              candidates.push({ priorityIdx, currentTier: p.tier, apply: () => { p.tier += 1; } });
             }
           } else if (token === "kit") {
-            const k = workSlots.kit;
-            if (k.active && !k.locked && k.tier < 3) {
-              candidates.push({
-                priorityIdx,
-                currentTier: k.tier,
-                apply: () => { k.tier += 1; }
-              });
+            const k = workingSlots.kit;
+            if (k.active && !lockedKeys.includes("kit") && k.tier < 3) {
+              candidates.push({ priorityIdx, currentTier: k.tier, apply: () => { k.tier += 1; } });
             }
-          } else if (workSlots[token] && workSlots[token].active && !workSlots[token].locked && workSlots[token].tier < 3) {
-            candidates.push({
-              priorityIdx,
-              currentTier: workSlots[token].tier,
-              apply: () => { workSlots[token].tier += 1; }
-            });
+          } else if (workingSlots[token] && workingSlots[token].active && !lockedKeys.includes(token) && workingSlots[token].tier < 3) {
+            candidates.push({ priorityIdx, currentTier: workingSlots[token].tier, apply: () => { workingSlots[token].tier += 1; } });
           }
         });
 
-        if (candidates.length === 0) break;
+        if (!candidates.length) break;
         candidates.sort((a, b) => (a.currentTier - b.currentTier) || (a.priorityIdx - b.priorityIdx));
         candidates[0].apply();
-        pushSnap();
+        pushSnapshot();
       }
 
-      return snapshots;
+      return results;
     }
 
-    /**
-     * Lock-Aware Ladder Builder:
-     * - When Headcount Lock is active (e.g., 5P 🔒), builds the full floor-to-Maestro wave progression
-     *   across all valid lineups of that exact headcount in the selected genre.
-     * - When Headcount is unlocked, scales cleanly from 2P–10P while respecting any locked roles.
-     */
-    function getEffectiveGenreLadder(genre) {
+    function getAllGenreCandidates(genre) {
       const rawLadder = getGenreLadder(genre);
       const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
-      const hasRoleLocks = state.leadLocked || lockedKeys.length > 0;
+      const bgPinned = lockedKeys.includes("bg1") || lockedKeys.includes("bg2");
+      const uniqueMap = new Map();
 
-      // Mode A: Headcount Lock Active -> Explore full lowest-to-highest tier wave for that exact headcount!
-      if (state.lockedHeadcount !== null) {
-        const targetHC = state.lockedHeadcount;
-        const seedTemplates = [];
-
-        // Always include the user's current active stage shape as primary seed
-        seedTemplates.push({
-          leadTier: state.leadTier,
-          slots: JSON.parse(JSON.stringify(state.slots))
-        });
-
-        // Also include any genre ladder presets that match targetHC (with locked roles injected)
-        rawLadder.forEach(st => {
-          const clone = {
-            leadTier: state.leadLocked ? state.leadTier : st.leadTier,
-            slots: JSON.parse(JSON.stringify(st.slots))
-          };
-          lockedKeys.forEach(k => {
-            clone.slots[k] = {
-              active: true,
-              variant: state.slots[k].variant,
-              tier: state.slots[k].tier,
-              locked: true
-            };
-          });
-          if (evaluateEnsemble(clone.leadTier, clone.slots).count === targetHC) {
-            seedTemplates.push(clone);
-          }
-        });
-
-        const uniqueMap = new Map();
-        seedTemplates.forEach(tmpl => {
-          const waveSteps = buildWaveTierProgression(genre, tmpl.leadTier, tmpl.slots, lockedKeys);
-          waveSteps.forEach(ws => {
-            if (ws._count !== targetHC) return;
-            const sig = `${ws._net}|${Object.keys(ws.slots).filter(k => ws.slots[k].active).map(k => `${k}:${ws.slots[k].variant || ""}:${ws.slots[k].tier}`).join(",")}`;
-            if (!uniqueMap.has(sig)) {
-              uniqueMap.set(sig, ws);
-            }
-          });
-        });
-
-        const sorted = Array.from(uniqueMap.values()).sort((a, b) => a._net - b._net);
-        return {
-          steps: sorted,
-          minLockedHeadcount: targetHC,
-          hasLocks: true,
-          isHeadcountLocked: true
-        };
-      }
-
-      // Mode B: Headcount Unlocked
-      if (!hasRoleLocks) {
-        return { steps: rawLadder, minLockedHeadcount: 1, hasLocks: false, isHeadcountLocked: false };
-      }
-
-      const adapted = rawLadder.map(st => {
+      const seeds = [{ leadTier: state.leadTier, slots: JSON.parse(JSON.stringify(state.slots)), _genres: [genre === "All" ? "Custom" : genre] }];
+      rawLadder.forEach(st => {
         const clone = {
           leadTier: state.leadLocked ? state.leadTier : st.leadTier,
-          slots: JSON.parse(JSON.stringify(st.slots))
+          slots: JSON.parse(JSON.stringify(st.slots)),
+          _genres: st._genres || [genre]
         };
+        if (bgPinned) {
+          clone.slots.bg1.active = true;
+          clone.slots.bg2.active = true;
+        }
         lockedKeys.forEach(k => {
           clone.slots[k] = {
             active: true,
@@ -2037,30 +2183,234 @@
             locked: true
           };
         });
-        return clone;
+        seeds.push(clone);
       });
 
-      const uniqueMap = new Map();
-      adapted.forEach(st => {
-        const evalRes = evaluateEnsemble(st.leadTier, st.slots);
-        const sig = `${evalRes.count}|${evalRes.netArtist}|${Object.keys(st.slots).filter(k => st.slots[k].active).map(k => `${k}:${st.slots[k].variant || ""}`).join(",")}`;
-        if (!uniqueMap.has(sig)) {
-          uniqueMap.set(sig, { ...st, _count: evalRes.count, _net: evalRes.netArtist });
+      const extraSum =
+        (Number(state.expenses.travel) || 0) +
+        (Number(state.expenses.stay) || 0) +
+        (Number(state.expenses.food) || 0) +
+        (Number(state.expenses.sound) || 0);
+
+      seeds.forEach(seed => {
+        const waveSteps = buildWaveTierProgression(genre, seed.leadTier, seed.slots, lockedKeys, seed._genres);
+        waveSteps.forEach(ws => {
+          const withAgency = ws._net * (1 + getCommissionPct(ws._net) / 100);
+          const preGst = roundThousand(withAgency + extraSum);
+          const grandTotal = state.includeGst ? preGst + Math.round(preGst * 0.18) : preGst;
+          const activeSig = Object.keys(ws.slots)
+            .filter(k => ws.slots[k].active)
+            .map(k => `${k}:${ws.slots[k].variant || ""}:${ws.slots[k].tier}`)
+            .join(",");
+          const sig = `${ws._count}|${ws.leadTier}|${activeSig}`;
+          if (!uniqueMap.has(sig)) {
+            uniqueMap.set(sig, {
+              ...ws,
+              _preGst: preGst,
+              _grandTotal: grandTotal
+            });
+          } else {
+            const ex = uniqueMap.get(sig);
+            (ws._genres || []).forEach(g => {
+              if (!ex._genres.includes(g)) ex._genres.push(g);
+            });
+          }
+        });
+      });
+
+      return Array.from(uniqueMap.values());
+    }
+
+    function applyTierProfileToStep(stepObj, profile, lockedKeys) {
+      const clone = {
+        leadTier: state.leadLocked ? state.leadTier : profile.leadTier,
+        slots: JSON.parse(JSON.stringify(stepObj.slots)),
+        _genres: stepObj._genres
+      };
+      Object.keys(clone.slots).forEach(k => {
+        if (clone.slots[k].active && !lockedKeys.includes(k)) {
+          clone.slots[k].tier = profile.slotTiers[k] !== undefined ? profile.slotTiers[k] : profile.modalAccTier;
         }
       });
+      const ev = evaluateEnsemble(clone.leadTier, clone.slots);
+      const extraSum =
+        (Number(state.expenses.travel) || 0) +
+        (Number(state.expenses.stay) || 0) +
+        (Number(state.expenses.food) || 0) +
+        (Number(state.expenses.sound) || 0);
+      const preGst = roundThousand(ev.netArtist * (1 + getCommissionPct(ev.netArtist) / 100) + extraSum);
+      const grandTotal = state.includeGst ? preGst + Math.round(preGst * 0.18) : preGst;
+      return { ...clone, _net: ev.netArtist, _count: ev.count, _preGst: preGst, _grandTotal: grandTotal };
+    }
 
-      const sorted = Array.from(uniqueMap.values()).sort((a, b) => {
-        if (a._count !== b._count) return a._count - b._count;
-        return a._net - b._net;
+    /**
+     * Unified 2-Constraint Solver:
+     * Supports Free Scale, Single Constraint (Budget / Headcount / Tier), and Any 2 Simultaneous Constraints.
+     */
+    function getEffectiveGenreLadder(genre) {
+      const rawLadder = getGenreLadder(genre);
+      const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
+      const bgPinned = lockedKeys.includes("bg1") || lockedKeys.includes("bg2");
+      const hasRoleLocks = state.leadLocked || lockedKeys.length > 0;
+
+      const lockB = hasConstraint("budget") && state.lockedBudget !== null;
+      const lockHC = hasConstraint("headcount") && state.lockedHeadcount !== null;
+      const lockT = hasConstraint("tier") && state.lockedTierProfile !== null;
+
+      const buildBaseSeeds = () => {
+        const seen = new Set();
+        const out = [];
+        rawLadder.forEach(st => {
+          const clone = {
+            leadTier: state.leadLocked ? state.leadTier : st.leadTier,
+            slots: JSON.parse(JSON.stringify(st.slots)),
+            _genres: st._genres
+          };
+          if (bgPinned) {
+            clone.slots.bg1.active = true;
+            clone.slots.bg2.active = true;
+          }
+          lockedKeys.forEach(k => {
+            clone.slots[k] = {
+              active: true,
+              variant: state.slots[k].variant,
+              tier: state.slots[k].tier,
+              locked: true
+            };
+          });
+          const activeSig = Object.keys(clone.slots)
+            .filter(k => clone.slots[k].active)
+            .map(k => `${k}:${clone.slots[k].variant || ""}`)
+            .join(",");
+          if (!seen.has(activeSig)) {
+            seen.add(activeSig);
+            const ev = evaluateEnsemble(clone.leadTier, clone.slots);
+            out.push({ ...clone, _net: ev.netArtist, _count: ev.count });
+          }
+        });
+        return out;
+      };
+
+      // 1. Free Scale (0 macro constraints)
+      if (!lockB && !lockHC && !lockT) {
+        if (!hasRoleLocks) {
+          return { steps: rawLadder, minLockedHeadcount: 1, hasLocks: false };
+        }
+        const mapped = [];
+        const seen = new Set();
+        rawLadder.forEach(st => {
+          const clone = {
+            leadTier: state.leadLocked ? state.leadTier : st.leadTier,
+            slots: JSON.parse(JSON.stringify(st.slots)),
+            _genres: st._genres
+          };
+          if (bgPinned) {
+            clone.slots.bg1.active = true;
+            clone.slots.bg2.active = true;
+          }
+          lockedKeys.forEach(k => {
+            clone.slots[k] = {
+              active: true,
+              variant: state.slots[k].variant,
+              tier: state.slots[k].tier,
+              locked: true
+            };
+          });
+          const ev = evaluateEnsemble(clone.leadTier, clone.slots);
+          const sig = `${ev.count}|${ev.netArtist}|${Object.keys(clone.slots).filter(k => clone.slots[k].active).join(",")}`;
+          if (!seen.has(sig)) {
+            seen.add(sig);
+            mapped.push({ ...clone, _net: ev.netArtist, _count: ev.count });
+          }
+        });
+        const sorted = mapped.sort((a, b) => (a._count - b._count) || (a._net - b._net));
+        return { steps: sorted, minLockedHeadcount: sorted.length ? sorted[0]._count : 1, hasLocks: true };
+      }
+
+      // 2. Simultaneous: Headcount + Tier
+      if (lockHC && lockT) {
+        const seeds = buildBaseSeeds()
+          .map(st => applyTierProfileToStep(st, state.lockedTierProfile, lockedKeys))
+          .filter(st => st._count === state.lockedHeadcount)
+          .sort((a, b) => a._net - b._net);
+        return { steps: seeds, minLockedHeadcount: state.lockedHeadcount, hasLocks: true };
+      }
+
+      // 3. Simultaneous: Budget + Headcount
+      if (lockB && lockHC) {
+        const targetB = state.lockedBudget;
+        const pool = getAllGenreCandidates(genre)
+          .filter(c => c._count === state.lockedHeadcount)
+          .sort((a, b) => Math.abs(a._grandTotal - targetB) - Math.abs(b._grandTotal - targetB))
+          .slice(0, 6)
+          .sort((a, b) => a._grandTotal - b._grandTotal);
+        return { steps: pool, minLockedHeadcount: state.lockedHeadcount, hasLocks: true };
+      }
+
+      // 4. Simultaneous: Budget + Tier
+      if (lockB && lockT) {
+        const targetB = state.lockedBudget;
+        const pool = buildBaseSeeds()
+          .map(st => applyTierProfileToStep(st, state.lockedTierProfile, lockedKeys))
+          .sort((a, b) => Math.abs(a._grandTotal - targetB) - Math.abs(b._grandTotal - targetB))
+          .slice(0, 4)
+          .sort((a, b) => a._count - b._count);
+        return { steps: pool, minLockedHeadcount: pool.length ? pool[0]._count : 1, hasLocks: true };
+      }
+
+      // 5. Single: Headcount only
+      if (lockHC) {
+        const pool = getAllGenreCandidates(genre)
+          .filter(c => c._count === state.lockedHeadcount)
+          .sort((a, b) => (a._net - b._net) || (a._count - b._count));
+        return { steps: pool, minLockedHeadcount: state.lockedHeadcount, hasLocks: true };
+      }
+
+      // 6. Single: Tier only
+      if (lockT) {
+        const sorted = buildBaseSeeds()
+          .map(st => applyTierProfileToStep(st, state.lockedTierProfile, lockedKeys))
+          .sort((a, b) => (a._count - b._count) || (a._net - b._net));
+        return { steps: sorted, minLockedHeadcount: sorted.length ? sorted[0]._count : 1, hasLocks: true };
+      }
+
+      // 7. Single: Budget only
+      const targetB = state.lockedBudget;
+      const pool = getAllGenreCandidates(genre);
+      const withinWindow = pool.filter(c => Math.abs(c._grandTotal - targetB) <= Math.max(8000, targetB * 0.14));
+      const usable = withinWindow.length > 0
+        ? withinWindow
+        : pool.sort((a, b) => Math.abs(a._grandTotal - targetB) - Math.abs(b._grandTotal - targetB)).slice(0, 8);
+
+      const byHC = new Map();
+      usable.forEach(c => {
+        const prev = byHC.get(c._count);
+        if (!prev || Math.abs(c._grandTotal - targetB) < Math.abs(prev._grandTotal - targetB)) {
+          byHC.set(c._count, c);
+        }
       });
+      const budgetSteps = Array.from(byHC.values()).sort((a, b) => a._count - b._count);
+      return { steps: budgetSteps, minLockedHeadcount: budgetSteps.length ? budgetSteps[0]._count : 1, hasLocks: true };
+    }
 
-      const minLockedHeadcount = sorted.length > 0 ? sorted[0]._count : 1;
-      return { steps: sorted, minLockedHeadcount, hasLocks: true, isHeadcountLocked: false };
+    function snapToClosestBudgetOption(targetBudget) {
+      const eff = getEffectiveGenreLadder(state.genre);
+      if (!eff.steps.length) return;
+      let best = eff.steps[0];
+      let bestDiff = Math.abs(best._grandTotal - targetBudget);
+      eff.steps.forEach(st => {
+        const diff = Math.abs(st._grandTotal - targetBudget);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = st;
+        }
+      });
+      applyLadderStep(best);
     }
 
     function getLockedCount() {
       let n = state.leadLocked ? 1 : 0;
-      if (state.lockedHeadcount !== null) n++;
+      n += state.activeConstraints.length;
       Object.keys(state.slots).forEach(k => {
         if (state.slots[k].active && state.slots[k].locked) n++;
       });
@@ -2069,7 +2419,10 @@
 
     function unlockAllRoles() {
       state.leadLocked = false;
+      state.activeConstraints = [];
       state.lockedHeadcount = null;
+      state.lockedBudget = null;
+      state.lockedTierProfile = null;
       Object.keys(state.slots).forEach(k => {
         state.slots[k].locked = false;
       });
@@ -2078,25 +2431,9 @@
       showToast("All locks cleared");
     }
 
-    function toggleHeadcountLock() {
-      const currentCount = computeQuote().count;
-      if (state.lockedHeadcount !== null) {
-        state.lockedHeadcount = null;
-        triggerTactileFeedback();
-        renderAll();
-        openHeadcountSheet();
-        showToast("Ensemble size unlocked");
-      } else {
-        state.lockedHeadcount = currentCount;
-        triggerTactileFeedback();
-        renderAll();
-        openHeadcountSheet();
-        showToast(`Locked to ${currentCount}P — roll dial for full tier range`);
-      }
-    }
-
     /**
-     * Fixed-Headcount Budget Shifting (− / +) — Wave / Banded Priority Stepping
+     * Wave-Based Priority Stepper (− / +):
+     * Levels the unlocked ensemble up or down in balanced waves along the Musical Load chain.
      */
     function shiftFixedHeadcountBudget(dir) {
       const btnId = dir < 0 ? "stepDownBtn" : "stepUpBtn";
@@ -2106,7 +2443,17 @@
         setTimeout(() => btn.classList.remove("tapped"), 180);
       }
 
-      const chain = GENRE_PRIORITY[state.genre];
+      if (hasConstraint("budget") && state.lockedBudget !== null) {
+        const nextB = Math.max(20000, state.lockedBudget + dir * 5000);
+        state.lockedBudget = nextB;
+        snapToClosestBudgetOption(nextB);
+        triggerTactileFeedback();
+        renderDock();
+        showToast(`Budget target: ${formatINR(nextB)}`);
+        return;
+      }
+
+      const chain = getDynamicPriorityChain(state.genre);
       const candidates = [];
 
       chain.forEach((token, priorityIdx) => {
@@ -2117,7 +2464,6 @@
               candidates.push({
                 priorityIdx,
                 currentTier: state.leadTier,
-                nextTier: nt,
                 slotKey: "lead",
                 label: `Lead Vocal → ${TIER_NAMES[nt]}`,
                 apply: () => { state.leadTier = nt; }
@@ -2133,7 +2479,6 @@
               candidates.push({
                 priorityIdx,
                 currentTier: s.tier,
-                nextTier: nt,
                 slotKey: "soloist",
                 label: `${VARIANT_LABELS[s.variant]} → ${TIER_NAMES[nt]}`,
                 apply: () => { s.tier = nt; }
@@ -2152,7 +2497,6 @@
               candidates.push({
                 priorityIdx,
                 currentTier: g.tier,
-                nextTier: nt,
                 slotKey: "guitar",
                 label: `${VARIANT_LABELS[g.variant]} → ${TIER_NAMES[nt]}`,
                 apply: () => { g.tier = nt; }
@@ -2167,7 +2511,6 @@
               candidates.push({
                 priorityIdx,
                 currentTier: p.tier,
-                nextTier: nt,
                 slotKey: "indianPerc",
                 label: `${VARIANT_LABELS[p.variant]} → ${TIER_NAMES[nt]}`,
                 apply: () => { p.tier = nt; }
@@ -2182,7 +2525,6 @@
               candidates.push({
                 priorityIdx,
                 currentTier: k.tier,
-                nextTier: nt,
                 slotKey: "kit",
                 label: `${VARIANT_LABELS[k.variant]} → ${TIER_NAMES[nt]}`,
                 apply: () => { k.tier = nt; }
@@ -2192,11 +2534,10 @@
         } else if (state.slots[token] && state.slots[token].active && !state.slots[token].locked) {
           const nt = state.slots[token].tier + dir;
           if (nt >= 0 && nt <= 3) {
-            const mapName = token === "bgPair" ? "BG Vocals (2)" : token === "bass" ? "Bass Guitar" : token === "percussion" ? "Percussion" : "Keyboard";
+            const mapName = token === "bg1" ? "BG Vocal I" : token === "bg2" ? "BG Vocal II" : token === "bass" ? "Bass Guitar" : token === "percussion" ? "Percussion" : "Keyboard";
             candidates.push({
               priorityIdx,
               currentTier: state.slots[token].tier,
-              nextTier: nt,
               slotKey: token,
               label: `${mapName} → ${TIER_NAMES[nt]}`,
               apply: () => { state.slots[token].tier = nt; }
@@ -2218,6 +2559,9 @@
 
       if (chosen) {
         triggerTactileFeedback();
+        if (hasConstraint("tier")) {
+          state.lockedTierProfile = captureTierProfile();
+        }
         renderDock();
         flashDockTotal();
         flashPulse([chosen.slotKey]);
@@ -2237,6 +2581,7 @@
       const prev = state.slots;
       const next = stepObj.slots;
       const changed = [];
+      const bgPinned = (prev.bg1.active && prev.bg1.locked) || (prev.bg2.active && prev.bg2.locked);
 
       if (state.leadTier !== stepObj.leadTier) changed.push("lead");
       Object.keys(next).forEach(k => {
@@ -2250,8 +2595,9 @@
         if (state.slots[k].active && state.slots[k].locked) {
           return;
         }
+        const forceBgPair = (k === "bg1" || k === "bg2") && bgPinned;
         state.slots[k] = {
-          active: next[k].active,
+          active: forceBgPair ? true : next[k].active,
           variant: next[k].variant,
           tier: next[k].tier,
           locked: false
@@ -2263,19 +2609,84 @@
       flashPulse(changed);
     }
 
+    /**
+     * Genre Switching — Preserves All Pinned Stage Roles & Active Constraints Across Genres
+     * Supports 'All' (Free-Genre) mode as well as individual genres.
+     */
     function selectGenre(genre) {
+      const prevLockedSlots = {};
+      Object.keys(state.slots).forEach(k => {
+        if (state.slots[k].active && state.slots[k].locked) {
+          prevLockedSlots[k] = JSON.parse(JSON.stringify(state.slots[k]));
+        }
+      });
+      const prevBgPinned = Boolean(prevLockedSlots.bg1 || prevLockedSlots.bg2);
+      const prevLeadTier = state.leadTier;
+      const prevLeadLocked = state.leadLocked;
+      const prevConstraints = [...state.activeConstraints];
+      const prevLockedHC = state.lockedHeadcount;
+      const prevLockedBudget = state.lockedBudget;
+      const prevTierProfile = state.lockedTierProfile;
+
       state.genre = genre;
-      const gDef = config.genres[genre];
-      state.harmonium = gDef.harmonium;
-      state.leadTier = gDef.leadTier;
-      state.leadLocked = false;
-      state.lockedHeadcount = null;
-      state.slots = JSON.parse(JSON.stringify(gDef.slots));
-      Object.keys(state.slots).forEach(k => { state.slots[k].locked = false; });
+      wheelOffset = 0;
 
       document.querySelectorAll(".genre-seg").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.genre === genre);
       });
+
+      if (genre === "All") {
+        if (hasConstraint("budget") && prevLockedBudget !== null) {
+          snapToClosestBudgetOption(prevLockedBudget);
+        }
+        triggerTactileFeedback();
+        renderAll();
+        showToast("All Genres — cross-genre exploration");
+        return;
+      }
+
+      const gDef = config.genres[genre];
+      state.harmonium = gDef.harmonium;
+
+      if (prevConstraints.includes("tier") && prevTierProfile) {
+        state.leadTier = prevTierProfile.leadTier;
+        state.slots = JSON.parse(JSON.stringify(gDef.slots));
+        Object.keys(state.slots).forEach(k => {
+          state.slots[k].locked = false;
+          if (state.slots[k].active) {
+            state.slots[k].tier = prevTierProfile.slotTiers[k] !== undefined ? prevTierProfile.slotTiers[k] : prevTierProfile.modalAccTier;
+          }
+        });
+      } else {
+        state.leadTier = prevLeadLocked ? prevLeadTier : gDef.leadTier;
+        state.slots = JSON.parse(JSON.stringify(gDef.slots));
+        Object.keys(state.slots).forEach(k => { state.slots[k].locked = false; });
+      }
+
+      if (prevBgPinned) {
+        state.slots.bg1.active = true;
+        state.slots.bg2.active = true;
+      }
+      Object.keys(prevLockedSlots).forEach(k => {
+        state.slots[k] = prevLockedSlots[k];
+      });
+
+      const rawLadder = getGenreLadder(genre);
+      const validCounts = Array.from(new Set(rawLadder.map(st => st._count))).sort((a, b) => a - b);
+      const minHC = Math.max(validCounts[0], getPinnedMinHeadcount());
+      const maxHC = validCounts[validCounts.length - 1];
+
+      if (prevConstraints.includes("headcount") && prevLockedHC !== null) {
+        const clampedHC = Math.min(maxHC, Math.max(minHC, prevLockedHC));
+        state.lockedHeadcount = clampedHC;
+        selectHeadcountPreset(clampedHC, true);
+        if (clampedHC !== prevLockedHC) {
+          showToast(`${genre} adjusted headcount lock to ${clampedHC}P`);
+        }
+      } else if (prevConstraints.includes("budget") && prevLockedBudget !== null) {
+        state.lockedBudget = prevLockedBudget;
+        snapToClosestBudgetOption(prevLockedBudget);
+      }
 
       triggerTactileFeedback();
       renderAll();
@@ -2317,14 +2728,13 @@
       }
 
       canvas.innerHTML = `
-        <!-- Row 1 (Vocal Line): Left BG Wing | Lead Vocal Center Anchor (+ Harmonium) | Right BG Wing -->
         <div class="stage-row vocal-row">
-          ${renderSlotPill("bgPair", s.bgPair.active, "mic", "BG Vocal I", "Paired Wing", s.bgPair.tier, s.bgPair.locked)}
+          ${renderSlotPill("bg1", s.bg1.active, "mic", "BG Vocal I", "Left Wing", s.bg1.tier, s.bg1.locked)}
 
           <div class="lead-anchor ${state.leadLocked ? "locked" : ""} ${pulsedSlots.has("lead") ? "pulse" : ""}" onclick="openLeadInspector()">
-            ${state.leadLocked ? `<span class="lock-badge" title="Locked">${ICONS.lockClosed}</span>` : ""}
+            ${state.leadLocked ? `<span class="lock-badge" title="Pinned">${ICONS.lockClosed}</span>` : ""}
             <div class="lead-top">
-              <div class="lead-name">${escapeHtml(state.leadName)}</div>
+              <div class="lead-name" id="stageLeadName">${escapeHtml(state.leadName)}</div>
               <div class="lead-role">Lead Vocal</div>
               ${renderTierDots(state.leadTier)}
             </div>
@@ -2343,24 +2753,21 @@
             </button>
           </div>
 
-          ${renderSlotPill("bgPair", s.bgPair.active, "mic", "BG Vocal II", "Paired Wing", s.bgPair.tier, s.bgPair.locked)}
+          ${renderSlotPill("bg2", s.bg2.active, "mic", "BG Vocal II", "Right Wing", s.bg2.tier, s.bg2.locked)}
         </div>
 
-        <!-- Row 2 (Melodic & Harmonic Core): Soloist | Keyboard | Guitar -->
         <div class="stage-row">
           ${renderSlotPill("soloist", s.soloist.active, soloIcon, "Soloist", soloSub, s.soloist.tier, s.soloist.locked)}
           ${renderSlotPill("keyboard", s.keyboard.active, "keyboard", "Keyboard", "Keys & Pads", s.keyboard.tier, s.keyboard.locked)}
           ${renderSlotPill("guitar", s.guitar.active, "guitar", "Guitar", guitarSub, s.guitar.tier, s.guitar.locked)}
         </div>
 
-        <!-- Row 3 (Rhythmic & Low-End Foundation): Tabla/Dholak | Drums/Cajon | Bass Guitar -->
         <div class="stage-row">
           ${renderSlotPill("indianPerc", s.indianPerc.active, "tabla", "Tabla / Dholak", tablaSub, s.indianPerc.tier, s.indianPerc.locked)}
           ${renderSlotPill("kit", s.kit.active, kitIcon, "Drums / Cajon", kitSub, s.kit.tier, s.kit.locked)}
           ${renderSlotPill("bass", s.bass.active, "bass", "Bass Guitar", "Low End", s.bass.tier, s.bass.locked)}
         </div>
 
-        <!-- Row 4 (Stage Front Texture): Centered Symmetrical Percussion Pill -->
         <div class="stage-row apron-row">
           <div
             class="apron-pill ${s.percussion.active ? "active" : ""} ${s.percussion.active && s.percussion.locked ? "locked" : ""} ${pulsedSlots.has("percussion") ? "pulse" : ""}"
@@ -2369,7 +2776,7 @@
             <div class="slot-icon">${ICONS.percussion}</div>
             <span class="slot-title">Percussion</span>
             ${s.percussion.active ? renderTierDots(s.percussion.tier) : ""}
-            ${s.percussion.active && s.percussion.locked ? `<span class="lock-badge" title="Locked">${ICONS.lockClosed}</span>` : ""}
+            ${s.percussion.active && s.percussion.locked ? `<span class="lock-badge" title="Pinned">${ICONS.lockClosed}</span>` : ""}
           </div>
         </div>
       `;
@@ -2380,7 +2787,7 @@
       const lockCls = isActive && isLocked ? "locked" : "";
       return `
         <div class="slot-pill ${isActive ? "active" : ""} ${lockCls} ${pulse}" onclick="handleSlotTap('${slotKey}')">
-          ${isActive && isLocked ? `<span class="lock-badge" title="Locked">${ICONS.lockClosed}</span>` : ""}
+          ${isActive && isLocked ? `<span class="lock-badge" title="Pinned">${ICONS.lockClosed}</span>` : ""}
           <div class="slot-icon">${ICONS[iconKey]}</div>
           <div class="slot-title">${title}</div>
           <div class="slot-sub">${subtitle}</div>
@@ -2398,9 +2805,21 @@
     function handleSlotTap(slotKey) {
       const slot = state.slots[slotKey];
       if (!slot.active) {
-        if (state.lockedHeadcount !== null) {
+        if (hasConstraint("headcount")) {
           triggerTactileFeedback();
-          showToast(`Unlock ${state.lockedHeadcount}P headcount to add slots`);
+          showToast(`Unlock Headcount in Studio Controls to add slots`);
+          return;
+        }
+        if (slotKey === "bg1" || slotKey === "bg2") {
+          state.slots.bg1.active = true;
+          state.slots.bg1.locked = false;
+          state.slots.bg2.active = true;
+          state.slots.bg2.locked = false;
+          triggerTactileFeedback();
+          renderDock();
+          flashDockTotal();
+          flashPulse(["bg1", "bg2"]);
+          showToast("Paired Backing Vocals (2) active — tap either to edit individually");
           return;
         }
         slot.active = true;
@@ -2409,9 +2828,6 @@
         renderDock();
         flashDockTotal();
         flashPulse([slotKey]);
-        if (slotKey === "bgPair") {
-          showToast("Paired Backing Vocals (2) active");
-        }
       } else {
         triggerTactileFeedback();
         openSlotInspector(slotKey);
@@ -2420,29 +2836,42 @@
 
     function renderDock() {
       const q = computeQuote();
-      if (state.lockedHeadcount !== null && state.lockedHeadcount !== q.count) {
+      if (hasConstraint("headcount") && state.lockedHeadcount !== q.count) {
         state.lockedHeadcount = q.count;
       }
 
       const hcBtn = document.getElementById("headcountBtn");
       const hcLockIcon = document.getElementById("headcountLockIcon");
-      const isHcLocked = state.lockedHeadcount !== null;
+      const priceStack = document.getElementById("dockPriceStack");
+      const isHcLocked = hasConstraint("headcount");
+      const isBudgetLocked = hasConstraint("budget");
+      const isTierLocked = hasConstraint("tier");
 
       if (hcBtn) hcBtn.classList.toggle("is-locked", isHcLocked);
+      if (priceStack) priceStack.classList.toggle("is-locked", isBudgetLocked);
       if (hcLockIcon) {
         hcLockIcon.style.display = isHcLocked ? "inline-flex" : "none";
         hcLockIcon.innerHTML = isHcLocked ? ICONS.lockClosed : "";
       }
 
+      const genrePrefix = state.genre === "All" ? "ALL GENRES" : state.genre.toUpperCase();
+      const activeBadges = [];
+      if (isBudgetLocked) activeBadges.push(`BUDGET ${ICONS.lockClosed}`);
+      if (isHcLocked) activeBadges.push(`${q.count}P ${ICONS.lockClosed}`);
+      if (isTierLocked) activeBadges.push(`TIER ${ICONS.lockClosed}`);
+
+      const modeHtml = activeBadges.length > 0
+        ? `${genrePrefix} • ${activeBadges.join(" + ")}`
+        : `${genrePrefix} ENSEMBLE`;
+
       document.getElementById("headcountBadge").textContent = `${q.count}P`;
-      document.getElementById("dockGenreSub").textContent = isHcLocked
-        ? `${state.genre.toUpperCase()} • ${q.count}P LOCKED`
-        : `${state.genre.toUpperCase()} ENSEMBLE`;
-      document.getElementById("dockTotal").textContent = formatINR(q.grandTotal);
+      document.getElementById("dockGenreSub").innerHTML = modeHtml;
+      document.getElementById("dockTotal").innerHTML = isBudgetLocked
+        ? `<span>${formatINR(q.grandTotal)}</span><span style="color:var(--tungsten);display:inline-flex;">${ICONS.lockClosed}</span>`
+        : formatINR(q.grandTotal);
       drawVerticalWheel();
     }
 
-    // Machined 34px Recessed Rotary Wheel Canvas
     function drawVerticalWheel() {
       const canvas = document.getElementById("wheelCanvas");
       if (!canvas) return;
@@ -2508,12 +2937,22 @@
         wheelOffset -= dir * 24;
         triggerTactileFeedback();
         applyLadderStep(steps[next]);
+        const genreTag = state.genre === "All" && steps[next]._genres ? ` • ${steps[next]._genres.join("/")}` : "";
+        if (hasConstraint("budget")) {
+          showToast(`${steps[next]._count}P option${genreTag} • ${formatINR(steps[next]._grandTotal)}`);
+        } else if (state.genre === "All" && steps[next]._genres) {
+          showToast(`${steps[next]._count}P • ${steps[next]._genres.join(" / ")}`);
+        }
       } else {
         triggerTactileFeedback();
-        if (eff.isHeadcountLocked) {
+        if (hasConstraint("budget") && hasConstraint("headcount")) {
+          showToast(`No more ${state.lockedHeadcount}P options near ${formatINR(state.lockedBudget)}`);
+        } else if (hasConstraint("budget")) {
+          showToast(dir > 0 ? "Largest ensemble within budget" : "Smallest ensemble within budget");
+        } else if (hasConstraint("headcount")) {
           showToast(dir > 0 ? `Max ${state.lockedHeadcount}P Maestro tier` : `Min ${state.lockedHeadcount}P floor tier`);
         } else if (dir < 0 && eff.hasLocks && eff.minLockedHeadcount > 2) {
-          showToast(`Locked roles require at least ${eff.minLockedHeadcount}P`);
+          showToast(`Pinned roles require at least ${eff.minLockedHeadcount}P`);
         } else {
           showToast(dir > 0 ? `Max ${state.genre} lineup` : `Min ${state.genre} lineup`);
         }
@@ -2522,10 +2961,10 @@
 
     function initVerticalWheel() {
       const slot = document.getElementById("wheelSlot");
+      if (!slot) return;
       let dragging = false;
       let startY = 0;
       let accumY = 0;
-      let stepIdx = 0;
       let lastClampToastAt = 0;
       const STEP_PX = 24;
 
@@ -2534,8 +2973,6 @@
         slot.setPointerCapture(e.pointerId);
         startY = e.clientY;
         accumY = 0;
-        const eff = getEffectiveGenreLadder(state.genre);
-        stepIdx = getClosestLadderIdx(eff.steps);
       });
 
       slot.addEventListener("pointermove", e => {
@@ -2551,20 +2988,30 @@
 
           const eff = getEffectiveGenreLadder(state.genre);
           const steps = eff.steps;
-          const nextIdx = Math.max(0, Math.min(steps.length - 1, stepIdx + moved));
-          if (nextIdx !== stepIdx) {
-            stepIdx = nextIdx;
+          const currIdx = getClosestLadderIdx(steps);
+          const nextIdx = Math.max(0, Math.min(steps.length - 1, currIdx + (moved > 0 ? 1 : -1)));
+          if (nextIdx !== currIdx) {
             triggerTactileFeedback();
-            applyLadderStep(steps[stepIdx]);
+            applyLadderStep(steps[nextIdx]);
+            const genreTag = state.genre === "All" && steps[nextIdx]._genres ? ` • ${steps[nextIdx]._genres.join("/")}` : "";
+            if (hasConstraint("budget")) {
+              showToast(`${steps[nextIdx]._count}P option${genreTag} • ${formatINR(steps[nextIdx]._grandTotal)}`);
+            } else if (state.genre === "All" && steps[nextIdx]._genres) {
+              showToast(`${steps[nextIdx]._count}P • ${steps[nextIdx]._genres.join(" / ")}`);
+            }
           } else {
             drawVerticalWheel();
             const now = Date.now();
             if (now - lastClampToastAt > 1400) {
               lastClampToastAt = now;
-              if (eff.isHeadcountLocked) {
+              if (hasConstraint("budget") && hasConstraint("headcount")) {
+                showToast(`No more ${state.lockedHeadcount}P options near ${formatINR(state.lockedBudget)}`);
+              } else if (hasConstraint("budget")) {
+                showToast(moved > 0 ? "Largest ensemble within budget" : "Smallest ensemble within budget");
+              } else if (hasConstraint("headcount")) {
                 showToast(moved > 0 ? `Max ${state.lockedHeadcount}P Maestro tier` : `Min ${state.lockedHeadcount}P floor tier`);
               } else if (moved < 0 && eff.hasLocks && eff.minLockedHeadcount > 2) {
-                showToast(`Locked roles require at least ${eff.minLockedHeadcount}P`);
+                showToast(`Pinned roles require at least ${eff.minLockedHeadcount}P`);
               }
             }
           }
@@ -2573,28 +3020,61 @@
         }
       });
 
-      const stopDrag = () => { dragging = false; };
-      slot.addEventListener("pointerup", stopDrag);
-      slot.addEventListener("pointercancel", stopDrag);
+      const endDrag = () => {
+        dragging = false;
+      };
+      slot.addEventListener("pointerup", endDrag);
+      slot.addEventListener("pointercancel", endDrag);
 
       slot.addEventListener("wheel", e => {
         e.preventDefault();
-        nudgeWheel(e.deltaY < 0 ? 1 : -1);
+        const dir = e.deltaY < 0 ? 1 : -1;
+        nudgeWheel(dir);
       }, { passive: false });
     }
 
-    // Direct Number of Artists Selector & Headcount Lock Sheet
-    function openHeadcountSheet() {
+    /**
+     * Unified Integrated Studio Drawer ('Ensemble Size' | 'Budget & Dial Mode')
+     */
+    function openStudioSheet(initialTab) {
       triggerTactileFeedback();
+      activeStudioTab = initialTab || activeStudioTab;
+      const q = computeQuote();
+      currentTargetBudgetInput = hasConstraint("budget") && state.lockedBudget !== null
+        ? state.lockedBudget
+        : q.grandTotal;
+      renderStudioSheet();
+      openSheet("studioSheet");
+    }
+
+    function switchStudioTab(tab) {
+      activeStudioTab = tab;
+      triggerTactileFeedback();
+      renderStudioSheet();
+    }
+
+    function renderStudioSheet() {
+      const titlePrefix = state.genre === "All" ? "All Genres" : state.genre;
+      document.getElementById("studioSheetTitle").textContent = `${titlePrefix} Studio Controls`;
+      document.getElementById("tabSizeBtn").classList.toggle("active", activeStudioTab === "size");
+      document.getElementById("tabBudgetBtn").classList.toggle("active", activeStudioTab === "budget");
+
+      const body = document.getElementById("studioSheetBody");
+      if (activeStudioTab === "size") {
+        renderStudioSizeTab(body);
+      } else {
+        renderStudioBudgetTab(body);
+      }
+    }
+
+    function renderStudioSizeTab(body) {
       const currentCount = computeQuote().count;
-      const isHcLocked = state.lockedHeadcount !== null;
+      const isHcLocked = hasConstraint("headcount");
       const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
       const hasRoleLocks = state.leadLocked || lockedKeys.length > 0;
+      const minPinnedHC = getPinnedMinHeadcount();
 
       const rawLadder = getGenreLadder(state.genre);
-
-      // Compute minimum headcount required by locked roles
-      let minRoleLockedHC = 1;
       const byCount = new Map();
       rawLadder.forEach(st => {
         const { count, netArtist } = evaluateEnsemble(st.leadTier, st.slots);
@@ -2604,11 +3084,16 @@
       });
 
       const lockedByCount = new Map();
+      const bgPinned = lockedKeys.includes("bg1") || lockedKeys.includes("bg2");
       rawLadder.forEach(st => {
         const clone = {
           leadTier: state.leadLocked ? state.leadTier : st.leadTier,
           slots: JSON.parse(JSON.stringify(st.slots))
         };
+        if (bgPinned) {
+          clone.slots.bg1.active = true;
+          clone.slots.bg2.active = true;
+        }
         lockedKeys.forEach(k => {
           clone.slots[k] = {
             active: true,
@@ -2623,18 +3108,13 @@
         }
       });
 
-      if (hasRoleLocks && lockedByCount.size > 0) {
-        minRoleLockedHC = Math.min(...Array.from(lockedByCount.keys()));
-      }
-
       const allCounts = Array.from(byCount.keys()).sort((a, b) => a - b);
 
-      document.getElementById("headcountSheetTitle").textContent = `${state.genre} Ensemble Size`;
-      document.getElementById("headcountBody").innerHTML = `
-        <div class="lock-toggle-row ${isHcLocked ? "is-locked" : ""}" onclick="toggleHeadcountLock()">
+      body.innerHTML = `
+        <div class="lock-toggle-row ${isHcLocked ? "is-locked" : ""}" onclick="toggleConstraint('headcount', ${currentCount}, true); renderDock(); renderStudioSheet();">
           <div>
             <div style="font-size:13px;font-weight:700;color:var(--ink);">Lock ${currentCount}P Headcount</div>
-            <div style="font-size:11px;color:var(--ink-secondary);">Vertical wheel glides from lowest to highest tiers in ${currentCount}P</div>
+            <div style="font-size:11px;color:var(--ink-secondary);">Can combine with Budget or Tier lock (max 2 constraints)</div>
           </div>
           <span class="lock-pill-state">
             ${isHcLocked ? ICONS.lockClosed : ICONS.lockOpen}
@@ -2642,10 +3122,10 @@
           </span>
         </div>
 
-        ${hasRoleLocks ? `<div style="font-size:11.5px;color:var(--tungsten);background:rgba(244,184,96,0.1);border:1px solid rgba(244,184,96,0.28);padding:8px 11px;border-radius:12px;">Locked roles active — minimum ${minRoleLockedHC}P required.</div>` : ""}
+        ${hasRoleLocks ? `<div style="font-size:11.5px;color:var(--tungsten);background:rgba(244,184,96,0.1);border:1px solid rgba(244,184,96,0.28);padding:8px 11px;border-radius:12px;">Pinned roles active — minimum ${minPinnedHC}P required.</div>` : ""}
 
         ${allCounts.map(cnt => {
-          const isBelowLock = hasRoleLocks && cnt < minRoleLockedHC;
+          const isBelowLock = cnt < minPinnedHC;
           const targetStep = hasRoleLocks ? lockedByCount.get(cnt) : byCount.get(cnt).baseStep;
           const evalStep = targetStep || byCount.get(cnt).baseStep;
           const { netArtist } = evaluateEnsemble(evalStep.leadTier, evalStep.slots);
@@ -2656,7 +3136,7 @@
             <button
               type="button"
               class="hc-option ${cnt === currentCount ? "selected" : ""} ${isBelowLock ? "disabled" : ""}"
-              onclick="${isBelowLock ? `showToast('Locked roles require at least ${minRoleLockedHC}P')` : `selectHeadcountPreset(${cnt})`}"
+              onclick="${isBelowLock ? `showToast('Pinned roles require at least ${minPinnedHC}P')` : `selectHeadcountPreset(${cnt}, false)`}"
             >
               <div style="min-width:0;flex:1;">
                 <div style="font-size:14px;font-weight:700;color:var(--ink);">${cnt} Artists (${cnt}P)</div>
@@ -2664,14 +3144,213 @@
               </div>
               <div style="text-align:right;flex-shrink:0;">
                 <div style="font-size:13.5px;font-weight:700;color:var(--tungsten);font-variant-numeric:tabular-nums;">${formatINR(estQuote)}</div>
-                <div style="font-size:9.5px;color:var(--ink-secondary);">${isBelowLock ? "Locked out" : "Starting est."}</div>
+                <div style="font-size:9.5px;color:var(--ink-secondary);">${isBelowLock ? "Pinned out" : "Starting est."}</div>
               </div>
             </button>
           `;
         }).join("")}
       `;
+    }
 
-      openSheet("headcountSheet");
+    function renderStudioBudgetTab(body) {
+      const q = computeQuote();
+      if (!currentTargetBudgetInput || currentTargetBudgetInput <= 0) {
+        currentTargetBudgetInput = hasConstraint("budget") && state.lockedBudget !== null
+          ? state.lockedBudget
+          : q.grandTotal;
+      }
+
+      body.innerHTML = `
+        <div>
+          <div class="field-label">Client Target Budget (₹)</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="input-wrap">
+              <input
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                class="dark-input"
+                id="targetBudgetInput"
+                value="${currentTargetBudgetInput}"
+                onfocus="this.select()"
+                oninput="handleBudgetInputLive(this.value)"
+              />
+              <button type="button" class="input-clear-btn" aria-label="Clear budget" onclick="clearBudgetInput()">✕</button>
+            </div>
+            <button type="button" class="done-pill" style="height:44px;padding:0 11px;flex-shrink:0;" onclick="nudgeBudgetInput(-5000)">−5k</button>
+            <button type="button" class="done-pill" style="height:44px;padding:0 11px;flex-shrink:0;" onclick="nudgeBudgetInput(5000)">+5k</button>
+          </div>
+        </div>
+
+        <div id="dialModeSelectorContainer"></div>
+        <div id="budgetOptionsContainer"></div>
+      `;
+
+      renderBudgetSheetDynamic();
+    }
+
+    function handleBudgetInputLive(rawVal) {
+      const digitsOnly = String(rawVal).replace(/[^0-9]/g, "");
+      const inp = document.getElementById("targetBudgetInput");
+      if (inp && inp.value !== digitsOnly) {
+        inp.value = digitsOnly;
+      }
+      const parsed = digitsOnly === "" ? 0 : Number(digitsOnly);
+      currentTargetBudgetInput = parsed;
+
+      if (hasConstraint("budget") && parsed >= 15000) {
+        state.lockedBudget = roundThousand(parsed);
+        snapToClosestBudgetOption(state.lockedBudget);
+        renderDock();
+      }
+      renderBudgetSheetDynamic();
+    }
+
+    function clearBudgetInput() {
+      const inp = document.getElementById("targetBudgetInput");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      currentTargetBudgetInput = 0;
+      renderBudgetSheetDynamic();
+    }
+
+    function nudgeBudgetInput(delta) {
+      const base = currentTargetBudgetInput > 0 ? currentTargetBudgetInput : computeQuote().grandTotal;
+      const next = Math.max(20000, roundThousand(base + delta));
+      currentTargetBudgetInput = next;
+      const inp = document.getElementById("targetBudgetInput");
+      if (inp) inp.value = String(next);
+      if (hasConstraint("budget")) {
+        state.lockedBudget = next;
+        snapToClosestBudgetOption(next);
+        renderDock();
+      }
+      triggerTactileFeedback();
+      renderBudgetSheetDynamic();
+    }
+
+    function renderBudgetSheetDynamic() {
+      const q = computeQuote();
+      const targetBudget = currentTargetBudgetInput > 0 ? currentTargetBudgetInput : q.grandTotal;
+      const modeContainer = document.getElementById("dialModeSelectorContainer");
+      const optContainer = document.getElementById("budgetOptionsContainer");
+      if (!modeContainer || !optContainer) return;
+
+      const lockB = hasConstraint("budget");
+      const lockHC = hasConstraint("headcount");
+      const lockT = hasConstraint("tier");
+
+      let activeSummary = "Free Scale — wheel scales both ensemble size and artist tiers.";
+      if (lockB && lockHC) activeSummary = `Budget (${formatINR(state.lockedBudget)}) + ${q.count}P Headcount — wheel explores instrument & tier combos.`;
+      else if (lockB && lockT) activeSummary = `Budget (${formatINR(state.lockedBudget)}) + Tier Profile — wheel scales band size at locked caliber.`;
+      else if (lockHC && lockT) activeSummary = `${q.count}P Headcount + Tier Profile — wheel explores instrumentation variants.`;
+      else if (lockB) activeSummary = `Budget (${formatINR(state.lockedBudget)}) — wheel flips between headcount & tier trade-offs.`;
+      else if (lockHC) activeSummary = `${q.count}P Headcount — wheel glides from floor to Maestro tiers inside ${q.count}P.`;
+      else if (lockT) activeSummary = `Tier Profile — wheel scales band size (2P–10P) while holding current caliber steady.`;
+
+      modeContainer.innerHTML = `
+        <div>
+          <div class="field-label">Active Constraints (Combine Up to 2)</div>
+          <div class="grid-4">
+            <button type="button" class="opt-btn ${state.activeConstraints.length === 0 ? "selected" : ""}" onclick="toggleConstraint('free', undefined, true); renderDock(); renderBudgetSheetDynamic();">
+              <span class="opt-top">Free</span>
+              <span class="opt-sub">0 Locks</span>
+            </button>
+            <button type="button" class="opt-btn ${lockB ? "selected" : ""}" onclick="toggleConstraint('budget', ${lockB ? "undefined" : targetBudget}, true); renderDock(); renderBudgetSheetDynamic();">
+              <span class="opt-top"><span>Budget</span>${lockB ? ICONS.lockClosed : ICONS.lockOpen}</span>
+              <span class="opt-sub">${formatINR(targetBudget)}</span>
+            </button>
+            <button type="button" class="opt-btn ${lockHC ? "selected" : ""}" onclick="toggleConstraint('headcount', ${lockHC ? "undefined" : q.count}, true); renderDock(); renderBudgetSheetDynamic();">
+              <span class="opt-top"><span>${q.count}P</span>${lockHC ? ICONS.lockClosed : ICONS.lockOpen}</span>
+              <span class="opt-sub">Size Lock</span>
+            </button>
+            <button type="button" class="opt-btn ${lockT ? "selected" : ""}" onclick="toggleConstraint('tier', undefined, true); renderDock(); renderBudgetSheetDynamic();">
+              <span class="opt-top"><span>Tier</span>${lockT ? ICONS.lockClosed : ICONS.lockOpen}</span>
+              <span class="opt-sub">Caliber</span>
+            </button>
+          </div>
+          <div style="font-size:11px;color:var(--ink-secondary);margin-top:6px;">${activeSummary}</div>
+        </div>
+      `;
+
+      let candidates = getAllGenreCandidates(state.genre);
+      if (lockHC && state.lockedHeadcount !== null) {
+        candidates = candidates.filter(c => c._count === state.lockedHeadcount);
+      }
+
+      let options = [];
+      if (lockHC) {
+        options = candidates
+          .sort((a, b) => Math.abs(a._grandTotal - targetBudget) - Math.abs(b._grandTotal - targetBudget))
+          .slice(0, 4);
+      } else {
+        const byCount = new Map();
+        candidates.forEach(c => {
+          const prev = byCount.get(c._count);
+          if (!prev || Math.abs(c._grandTotal - targetBudget) < Math.abs(prev._grandTotal - targetBudget)) {
+            byCount.set(c._count, c);
+          }
+        });
+        options = Array.from(byCount.values())
+          .sort((a, b) => Math.abs(a._grandTotal - targetBudget) - Math.abs(b._grandTotal - targetBudget))
+          .slice(0, 4)
+          .sort((a, b) => a._count - b._count);
+      }
+
+      const genreScopeLabel = state.genre === "All" ? "Across All Genres" : `in ${state.genre}`;
+
+      optContainer.innerHTML = `
+        <div>
+          <div class="field-label">Ways to Spend ~${formatINR(targetBudget)} ${genreScopeLabel}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${options.map((opt, idx) => {
+              const diff = opt._grandTotal - targetBudget;
+              const diffLabel = diff === 0 ? "Exact match" : (diff > 0 ? `+${formatINR(diff)}` : `−${formatINR(Math.abs(diff))}`);
+              const genreBadge = state.genre === "All" && opt._genres ? opt._genres.join(" / ") : (
+                idx === 0 && options.length > 1
+                  ? "Intimate • Higher Tiers"
+                  : (idx === options.length - 1 && options.length > 1 ? "Full Stage • Larger Band" : "Balanced Signature")
+              );
+              const isCurr = opt._count === q.count && Math.abs(opt._grandTotal - q.grandTotal) <= 1000;
+
+              return `
+                <button
+                  type="button"
+                  class="hc-option ${isCurr ? "selected" : ""}"
+                  onclick="applyBudgetOption(${opt._count}, ${opt._grandTotal})"
+                >
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:14px;font-weight:700;color:var(--ink);">${opt._count}P Ensemble</span>
+                      <span style="font-size:10px;font-weight:700;color:var(--tungsten);background:rgba(244,184,96,0.14);padding:2px 7px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${genreBadge}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--ink-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;">${describeStepLineup(opt)}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;">${formatINR(opt._grandTotal)}</div>
+                    <div style="font-size:9.5px;color:${Math.abs(diff) <= 2000 ? "#34D399" : "var(--ink-secondary)"};">${diffLabel}</div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function applyBudgetOption(targetCount, targetTotal) {
+      const candidates = getAllGenreCandidates(state.genre).filter(c => c._count === targetCount);
+      if (!candidates.length) return;
+      candidates.sort((a, b) => Math.abs(a._grandTotal - targetTotal) - Math.abs(b._grandTotal - targetTotal));
+      triggerTactileFeedback();
+      applyLadderStep(candidates[0]);
+      if (hasConstraint("tier")) {
+        state.lockedTierProfile = captureTierProfile();
+      }
+      renderStudioSheet();
+      showToast(`Previewing ${targetCount}P option (${formatINR(candidates[0]._grandTotal)})`);
     }
 
     function describeStepLineup(stepObj) {
@@ -2684,13 +3363,14 @@
       if (s.guitar.active) parts.push(VARIANT_LABELS[s.guitar.variant]);
       if (s.bass.active) parts.push("Bass");
       if (s.percussion.active) parts.push("Percussion");
-      if (s.bgPair.active) parts.push("BG Vocals (2)");
+      if (s.bg1.active || s.bg2.active) parts.push("BG Vocals (2)");
       return parts.join(" • ");
     }
 
-    function selectHeadcountPreset(targetCount) {
+    function selectHeadcountPreset(targetCount, silent) {
       const rawLadder = getGenreLadder(state.genre);
       const lockedKeys = Object.keys(state.slots).filter(k => state.slots[k].active && state.slots[k].locked);
+      const bgPinned = lockedKeys.includes("bg1") || lockedKeys.includes("bg2");
       let match = null;
 
       for (const st of rawLadder) {
@@ -2698,6 +3378,10 @@
           leadTier: state.leadLocked ? state.leadTier : st.leadTier,
           slots: JSON.parse(JSON.stringify(st.slots))
         };
+        if (bgPinned) {
+          clone.slots.bg1.active = true;
+          clone.slots.bg2.active = true;
+        }
         lockedKeys.forEach(k => {
           clone.slots[k] = {
             active: true,
@@ -2713,13 +3397,18 @@
       }
 
       if (match) {
-        if (state.lockedHeadcount !== null) {
+        if (hasConstraint("headcount")) {
           state.lockedHeadcount = targetCount;
         }
-        triggerTactileFeedback();
-        closeAllSheets();
         applyLadderStep(match);
-        showToast(state.lockedHeadcount !== null ? `Switched & locked to ${targetCount}P` : `Switched to ${targetCount}P ${state.genre} lineup`);
+        if (hasConstraint("tier")) {
+          state.lockedTierProfile = captureTierProfile();
+        }
+        if (!silent) {
+          triggerTactileFeedback();
+          renderStudioSheet();
+          showToast(hasConstraint("headcount") ? `Switched & locked to ${targetCount}P` : `Selected ${targetCount}P — tap Lock or Done`);
+        }
       }
     }
 
@@ -2732,26 +3421,29 @@
       document.getElementById("inspectBody").innerHTML = `
         <div class="lock-toggle-row ${state.leadLocked ? "is-locked" : ""}" onclick="toggleRoleLock('lead')">
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ink);">Lock Lead Vocalist</div>
-            <div style="font-size:11px;color:var(--ink-secondary);">Keep tier fixed while rolling dial or −/+</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink);">Pin Lead Vocalist</div>
+            <div style="font-size:11px;color:var(--ink-secondary);">Keep tier fixed across genres, dial & −/+</div>
           </div>
           <span class="lock-pill-state">
             ${state.leadLocked ? ICONS.lockClosed : ICONS.lockOpen}
-            <span>${state.leadLocked ? "Locked" : "Unlocked"}</span>
+            <span>${state.leadLocked ? "Pinned" : "Unpinned"}</span>
           </span>
         </div>
 
         <div>
           <div class="field-label">Artist Name</div>
-          <input
-            type="text"
-            class="dark-input"
-            id="leadNameInput"
-            placeholder="Featured Vocalist"
-            value="${escapeAttr(state.leadName)}"
-            oninput="state.leadName = sanitizeLeadName(this.value.trim()) || 'Featured Vocalist'; renderStage();"
-          />
-          <div class="preset-chip-row">
+          <div class="input-wrap">
+            <input
+              type="text"
+              class="dark-input"
+              id="leadNameInput"
+              placeholder="Featured Vocalist"
+              value="${escapeAttr(state.leadName)}"
+              oninput="handleLeadNameLive(this.value)"
+            />
+            <button type="button" class="input-clear-btn" aria-label="Clear name" onclick="clearLeadNameInput()">✕</button>
+          </div>
+          <div class="preset-chip-row" id="leadPresetChips">
             ${LEAD_PRESETS.map(preset => `
               <button
                 type="button"
@@ -2769,10 +3461,10 @@
               <button
                 type="button"
                 class="opt-btn ${state.leadTier === idx ? "selected" : ""}"
-                onclick="state.leadTier = ${idx}; triggerTactileFeedback(); renderAll(); openLeadInspector();"
+                onclick="state.leadTier = ${idx}; if (hasConstraint('tier')) state.lockedTierProfile = captureTierProfile(); triggerTactileFeedback(); renderAll(); openLeadInspector();"
               >
-                ${state.clientView ? `Tier ${idx + 1}` : formatINR(amt)}
-                <span>${TIER_NAMES[idx]}</span>
+                <span class="opt-top">${state.clientView ? `Tier ${idx + 1}` : formatINR(amt)}</span>
+                <span class="opt-sub">${TIER_NAMES[idx]}</span>
               </button>
             `).join("")}
           </div>
@@ -2785,17 +3477,38 @@
               type="button"
               class="opt-btn ${state.harmonium ? "selected" : ""}"
               onclick="state.harmonium = true; triggerTactileFeedback(); renderStage(); openLeadInspector();"
-            >+ Harmonium<span>Self-Accompanied</span></button>
+            ><span class="opt-top">+ Harmonium</span><span class="opt-sub">Self-Accompanied</span></button>
             <button
               type="button"
               class="opt-btn ${!state.harmonium ? "selected" : ""}"
               onclick="state.harmonium = false; triggerTactileFeedback(); renderStage(); openLeadInspector();"
-            >Vocals Only<span>Standing Mic</span></button>
+            ><span class="opt-top">Vocals Only</span><span class="opt-sub">Standing Mic</span></button>
           </div>
         </div>
       `;
 
       openSheet("inspectSheet");
+    }
+
+    function handleLeadNameLive(val) {
+      const cleaned = sanitizeLeadName(val.trim()) || "Featured Vocalist";
+      state.leadName = cleaned;
+      const stageNameEl = document.getElementById("stageLeadName");
+      if (stageNameEl) stageNameEl.textContent = cleaned;
+      document.querySelectorAll("#leadPresetChips .preset-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.textContent === cleaned);
+      });
+    }
+
+    function clearLeadNameInput() {
+      const inp = document.getElementById("leadNameInput");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      state.leadName = "Featured Vocalist";
+      const stageNameEl = document.getElementById("stageLeadName");
+      if (stageNameEl) stageNameEl.textContent = "Featured Vocalist";
     }
 
     function setLeadNamePreset(name) {
@@ -2811,15 +3524,24 @@
         triggerTactileFeedback();
         renderStage();
         openLeadInspector();
-        showToast(state.leadLocked ? "Lead Vocalist locked" : "Lead Vocalist unlocked");
+        showToast(state.leadLocked ? "Lead Vocalist pinned" : "Lead Vocalist unpinned");
         return;
       }
       const slot = state.slots[slotKey];
       slot.locked = !slot.locked;
+
+      if (slot.locked && hasConstraint("headcount") && getPinnedMinHeadcount() > state.lockedHeadcount) {
+        const idx = state.activeConstraints.indexOf("headcount");
+        if (idx !== -1) state.activeConstraints.splice(idx, 1);
+        state.lockedHeadcount = null;
+        showToast("Headcount lock released to fit pinned roles");
+      } else {
+        showToast(slot.locked ? "Role pinned across genres, dial & −/+" : "Role unpinned");
+      }
+
       triggerTactileFeedback();
-      renderStage();
+      renderAll();
       openSlotInspector(slotKey);
-      showToast(slot.locked ? "Role locked for dial & −/+" : "Role unlocked");
     }
 
     // Tap-to-Inspect Bottom Sheet: Instrument Slots
@@ -2831,11 +3553,11 @@
       let variantHtml = "";
       let helperNote = "";
 
-      if (slotKey === "bgPair") {
-        title = "Backing Vocals (Pair of 2)";
+      if (slotKey === "bg1" || slotKey === "bg2") {
+        title = slotKey === "bg1" ? "BG Vocal I (Left Wing)" : "BG Vocal II (Right Wing)";
         iconKey = "mic";
-        rateArray = RATES.bgPair;
-        helperNote = "Backing Vocals always book as 1 symmetric pair (2 singers total on left & right wings).";
+        rateArray = RATES.bgVocal;
+        helperNote = "Backing Vocals activate as 1 symmetric pair (2 artists), while each singer's tier and pin state can be edited individually.";
       } else if (slotKey === "soloist") {
         title = `Soloist • ${VARIANT_LABELS[slot.variant]}`;
         iconKey = slot.variant;
@@ -2850,7 +3572,7 @@
                   type="button"
                   class="opt-btn ${slot.variant === v ? "selected" : ""}"
                   onclick="changeSlotVariant('soloist', '${v}')"
-                >${VARIANT_LABELS[v]}<span>${v === "dualSolo" ? "2 Artists" : "1 Artist"}</span></button>
+                ><span class="opt-top">${VARIANT_LABELS[v]}</span><span class="opt-sub">${v === "dualSolo" ? "2 Artists" : "1 Artist"}</span></button>
               `).join("")}
             </div>
           </div>
@@ -2875,7 +3597,7 @@
                   type="button"
                   class="opt-btn ${slot.variant === v ? "selected" : ""}"
                   onclick="changeSlotVariant('guitar', '${v}')"
-                >${VARIANT_LABELS[v]}<span>${v === "dualGuitar" ? "2 Artists" : "1 Artist"}</span></button>
+                ><span class="opt-top">${VARIANT_LABELS[v]}</span><span class="opt-sub">${v === "dualGuitar" ? "2 Artists" : "1 Artist"}</span></button>
               `).join("")}
             </div>
           </div>
@@ -2892,12 +3614,12 @@
                 type="button"
                 class="opt-btn ${slot.variant === "tabla" ? "selected" : ""}"
                 onclick="changeSlotVariant('indianPerc', 'tabla')"
-              >Tabla<span>Classical / Sufi / Ghazal</span></button>
+              ><span class="opt-top">Tabla</span><span class="opt-sub">Classical / Sufi / Ghazal</span></button>
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "dholak" ? "selected" : ""}"
                 onclick="changeSlotVariant('indianPerc', 'dholak')"
-              >Dholak<span>Bollywood / Folk Groove</span></button>
+              ><span class="opt-top">Dholak</span><span class="opt-sub">Bollywood / Folk Groove</span></button>
             </div>
           </div>
         `;
@@ -2913,12 +3635,12 @@
                 type="button"
                 class="opt-btn ${slot.variant === "drums" ? "selected" : ""}"
                 onclick="changeSlotVariant('kit', 'drums')"
-              >Drums<span>Full Acoustic / Hybrid</span></button>
+              ><span class="opt-top">Drums</span><span class="opt-sub">Full Acoustic / Hybrid</span></button>
               <button
                 type="button"
                 class="opt-btn ${slot.variant === "cajon" ? "selected" : ""}"
                 onclick="changeSlotVariant('kit', 'cajon')"
-              >Cajon<span>₹6k–₹15k Acoustic</span></button>
+              ><span class="opt-top">Cajon</span><span class="opt-sub">₹6k–₹15k Acoustic</span></button>
             </div>
           </div>
         `;
@@ -2933,7 +3655,7 @@
         helperNote = "Handsonic, Congas, Darbuka & Folk textures.";
       }
 
-      const isPairSlot = slotKey === "bgPair" || slot.variant === "dualGuitar" || slot.variant === "dualSolo";
+      const isPairSlot = slot.variant === "dualGuitar" || slot.variant === "dualSolo";
 
       document.getElementById("inspectIcon").innerHTML = ICONS[iconKey];
       document.getElementById("inspectTitle").textContent = title;
@@ -2941,12 +3663,12 @@
       document.getElementById("inspectBody").innerHTML = `
         <div class="lock-toggle-row ${slot.locked ? "is-locked" : ""}" onclick="toggleRoleLock('${slotKey}')">
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ink);">Lock ${title}</div>
-            <div style="font-size:11px;color:var(--ink-secondary);">Keep role & tier fixed when rolling dial or −/+</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink);">Pin ${title}</div>
+            <div style="font-size:11px;color:var(--ink-secondary);">Keep role & tier fixed across genres, dial & −/+</div>
           </div>
           <span class="lock-pill-state">
             ${slot.locked ? ICONS.lockClosed : ICONS.lockOpen}
-            <span>${slot.locked ? "Locked" : "Unlocked"}</span>
+            <span>${slot.locked ? "Pinned" : "Unpinned"}</span>
           </span>
         </div>
 
@@ -2961,8 +3683,8 @@
                 class="opt-btn ${slot.tier === idx ? "selected" : ""}"
                 onclick="setSlotTier('${slotKey}', ${idx})"
               >
-                ${state.clientView ? `Tier ${idx + 1}` : formatINR(amt)}
-                <span>${TIER_NAMES[idx]}</span>
+                <span class="opt-top">${state.clientView ? `Tier ${idx + 1}` : formatINR(amt)}</span>
+                <span class="opt-sub">${TIER_NAMES[idx]}</span>
               </button>
             `).join("")}
           </div>
@@ -2983,9 +3705,9 @@
       const wasTwo = slot.variant === "dualSolo" || slot.variant === "dualGuitar";
       const willBeTwo = newVariant === "dualSolo" || newVariant === "dualGuitar";
 
-      if (state.lockedHeadcount !== null && wasTwo !== willBeTwo) {
+      if (hasConstraint("headcount") && wasTwo !== willBeTwo) {
         triggerTactileFeedback();
-        showToast(`Unlock ${state.lockedHeadcount}P headcount to switch between 1 & 2 artists`);
+        showToast(`Unlock Headcount in Studio Controls to change artist count`);
         return;
       }
 
@@ -2997,15 +3719,29 @@
 
     function setSlotTier(slotKey, tierIdx) {
       state.slots[slotKey].tier = tierIdx;
+      if (hasConstraint("tier")) {
+        state.lockedTierProfile = captureTierProfile();
+      }
       triggerTactileFeedback();
       renderAll();
       openSlotInspector(slotKey);
     }
 
     function deactivateSlot(slotKey) {
-      if (state.lockedHeadcount !== null) {
+      if (hasConstraint("headcount")) {
         triggerTactileFeedback();
-        showToast(`Unlock ${state.lockedHeadcount}P headcount to remove slots`);
+        showToast(`Unlock Headcount in Studio Controls to remove slots`);
+        return;
+      }
+      if (slotKey === "bg1" || slotKey === "bg2") {
+        state.slots.bg1.active = false;
+        state.slots.bg1.locked = false;
+        state.slots.bg2.active = false;
+        state.slots.bg2.locked = false;
+        triggerTactileFeedback();
+        closeAllSheets();
+        renderAll();
+        showToast("Paired Backing Vocals (2) removed");
         return;
       }
       state.slots[slotKey].active = false;
@@ -3054,19 +3790,19 @@
           <div class="logistics-panel">
             <div class="exp-item">
               <label>Travel (₹)</label>
-              <input type="number" inputmode="numeric" class="exp-input" placeholder="0" value="${state.expenses.travel || ""}" oninput="updateExpense('travel', this.value)" />
+              <input type="text" inputmode="numeric" pattern="[0-9]*" class="exp-input" placeholder="0" value="${state.expenses.travel || ""}" onfocus="this.select()" oninput="updateExpense('travel', this)" />
             </div>
             <div class="exp-item">
               <label>Stay (₹)</label>
-              <input type="number" inputmode="numeric" class="exp-input" placeholder="0" value="${state.expenses.stay || ""}" oninput="updateExpense('stay', this.value)" />
+              <input type="text" inputmode="numeric" pattern="[0-9]*" class="exp-input" placeholder="0" value="${state.expenses.stay || ""}" onfocus="this.select()" oninput="updateExpense('stay', this)" />
             </div>
             <div class="exp-item">
               <label>Food (₹)</label>
-              <input type="number" inputmode="numeric" class="exp-input" placeholder="0" value="${state.expenses.food || ""}" oninput="updateExpense('food', this.value)" />
+              <input type="text" inputmode="numeric" pattern="[0-9]*" class="exp-input" placeholder="0" value="${state.expenses.food || ""}" onfocus="this.select()" oninput="updateExpense('food', this)" />
             </div>
             <div class="exp-item">
               <label>Sound (₹)</label>
-              <input type="number" inputmode="numeric" class="exp-input" placeholder="0" value="${state.expenses.sound || ""}" oninput="updateExpense('sound', this.value)" />
+              <input type="text" inputmode="numeric" pattern="[0-9]*" class="exp-input" placeholder="0" value="${state.expenses.sound || ""}" onfocus="this.select()" oninput="updateExpense('sound', this)" />
             </div>
             <div class="gst-bar">
               <span style="font-size:12.5px;font-weight:600;color:var(--ink);">Include 18% GST</span>
@@ -3091,7 +3827,7 @@
 
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-secondary);padding:0 4px;">
           <span>${state.clientView ? `${q.count} Artists • ${state.genre}` : `Net Artists: ${formatINR(q.netArtist)} + ${q.commPct}% Agency`}</span>
-          <strong style="font-size:15px;color:var(--ink);">${formatINR(q.grandTotal)}</strong>
+          <strong id="shareGrandTotalText" style="font-size:15px;color:var(--ink);">${formatINR(q.grandTotal)}</strong>
         </div>
 
         <button type="button" class="primary-btn" onclick="exportClientCard()">
@@ -3103,9 +3839,14 @@
       `;
     }
 
-    function updateExpense(key, val) {
-      state.expenses[key] = Math.max(0, Number(val) || 0);
+    function updateExpense(key, inputEl) {
+      const digitsOnly = String(inputEl.value).replace(/[^0-9]/g, "");
+      if (inputEl.value !== digitsOnly) inputEl.value = digitsOnly;
+      state.expenses[key] = digitsOnly === "" ? 0 : Number(digitsOnly);
       renderDock();
+      const q = computeQuote();
+      const totalEl = document.getElementById("shareGrandTotalText");
+      if (totalEl) totalEl.textContent = formatINR(q.grandTotal);
       cachedCardDataUrl = generateClientCardPNG();
       const img = document.getElementById("clientCardImg");
       if (img) img.src = cachedCardDataUrl;
@@ -3116,7 +3857,8 @@
       const out = [];
 
       if (s.soloist.active) {
-        out.push({ label: VARIANT_LABELS[s.soloist.variant], fee: RATES[s.soloist.variant][s.soloist.tier], tier: s.soloist.tier });
+        const lbl = s.soloist.variant === "dualSolo" ? "Dual Soloists (2)" : VARIANT_LABELS[s.soloist.variant];
+        out.push({ label: lbl, fee: RATES[s.soloist.variant][s.soloist.tier], tier: s.soloist.tier });
       }
       if (s.keyboard.active) {
         out.push({ label: "Keyboard", fee: RATES.keyboard[s.keyboard.tier], tier: s.keyboard.tier });
@@ -3131,7 +3873,8 @@
         const fee = s.guitar.variant === "dualGuitar"
           ? RATES.leadGuitar[s.guitar.tier] + RATES.backingGuitar[s.guitar.tier]
           : RATES[s.guitar.variant][s.guitar.tier];
-        out.push({ label: VARIANT_LABELS[s.guitar.variant], fee, tier: s.guitar.tier });
+        const lbl = s.guitar.variant === "dualGuitar" ? "Dual Guitars (2)" : VARIANT_LABELS[s.guitar.variant];
+        out.push({ label: lbl, fee, tier: s.guitar.tier });
       }
       if (s.bass.active) {
         out.push({ label: "Bass Guitar", fee: RATES.bass[s.bass.tier], tier: s.bass.tier });
@@ -3139,14 +3882,16 @@
       if (s.percussion.active) {
         out.push({ label: "Percussion", fee: RATES.percussion[s.percussion.tier], tier: s.percussion.tier });
       }
-      if (s.bgPair.active) {
-        out.push({ label: "Backing Vocals (2)", fee: RATES.bgPair[s.bgPair.tier], tier: s.bgPair.tier });
+      if (s.bg1.active) {
+        out.push({ label: "BG Vocal I", fee: RATES.bgVocal[s.bg1.tier], tier: s.bg1.tier });
+      }
+      if (s.bg2.active) {
+        out.push({ label: "BG Vocal II", fee: RATES.bgVocal[s.bg2.tier], tier: s.bg2.tier });
       }
 
       return out;
     }
 
-    // 3x Retina PNG Client Ensemble Card rendered via HTML5 Canvas
     function generateClientCardPNG() {
       const q = computeQuote();
       const items = getActiveLineupItems();
@@ -3178,10 +3923,11 @@
       ctx.lineWidth = 1;
       ctx.stroke();
 
+      const headerLabel = state.genre === "All" ? "CURATED ENSEMBLE" : `${state.genre.toUpperCase()} ENSEMBLE`;
       ctx.fillStyle = "#F4B860";
       ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(`${state.genre.toUpperCase()} ENSEMBLE`, 24, 34);
+      ctx.fillText(headerLabel, 24, 34);
 
       ctx.fillStyle = "#8E929B";
       ctx.textAlign = "right";
@@ -3197,7 +3943,7 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "#F5F5F7";
       ctx.font = "700 20px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(state.leadName, w / 2, 84);
+      ctx.fillText(state.leadName, w / 2, 84, w - 72);
 
       ctx.fillStyle = "#F4B860";
       ctx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -3208,7 +3954,7 @@
       const pillW = (w - 48 - gap) / 2;
       const pillH = 34;
 
-      items.slice(0, 8).forEach((item, idx) => {
+      items.slice(0, 10).forEach((item, idx) => {
         const r = Math.floor(idx / 2);
         const c = idx % 2;
         const px = 24 + c * (pillW + gap);
@@ -3286,8 +4032,9 @@
     function copyWhatsAppText() {
       const q = computeQuote();
       const items = getActiveLineupItems();
+      const genreTitle = state.genre === "All" ? "Live Ensemble" : `${state.genre} Ensemble`;
       const lines = [
-        `*${state.leadName} — ${state.genre} Ensemble*`,
+        `*${state.leadName} — ${genreTitle}*`,
         `Lineup Size: ${q.count} Artists • ${config.durationText}`,
         ``,
         `*Stage Lineup:*`,
@@ -3327,14 +4074,18 @@
       document.getElementById("settingsBody").innerHTML = `
         <div>
           <div class="field-label">Systemwide Default Lead Vocalist</div>
-          <input
-            type="text"
-            class="dark-input"
-            placeholder="Featured Vocalist"
-            value="${escapeAttr(config.leadName)}"
-            oninput="config.leadName = sanitizeLeadName(this.value.trim()) || 'Featured Vocalist'; state.leadName = config.leadName; saveConfig(); renderStage();"
-          />
-          <div class="preset-chip-row">
+          <div class="input-wrap">
+            <input
+              type="text"
+              class="dark-input"
+              id="settingsLeadInput"
+              placeholder="Featured Vocalist"
+              value="${escapeAttr(config.leadName)}"
+              oninput="handleSettingsLeadLive(this.value)"
+            />
+            <button type="button" class="input-clear-btn" aria-label="Clear name" onclick="clearSettingsLeadInput()">✕</button>
+          </div>
+          <div class="preset-chip-row" id="settingsPresetChips">
             ${LEAD_PRESETS.map(preset => `
               <button
                 type="button"
@@ -3353,7 +4104,7 @@
                 type="button"
                 class="opt-btn ${Number(config.defaultAccompanistTier) === idx ? "selected" : ""}"
                 onclick="setDefaultAccompanistTier(${idx})"
-              >Tier ${idx + 1}<span>${name}</span></button>
+              ><span class="opt-top">Tier ${idx + 1}</span><span class="opt-sub">${name}</span></button>
             `).join("")}
           </div>
         </div>
@@ -3361,28 +4112,28 @@
         <div>
           <div class="field-label">Agency Commission & GST</div>
           <div class="grid-3">
-            <button type="button" class="opt-btn ${config.commissionMode === "15" ? "selected" : ""}" onclick="config.commissionMode='15'; saveConfig(); renderDock(); openSettingsSheet();">15% Flat<span>Default</span></button>
-            <button type="button" class="opt-btn ${config.commissionMode === "auto" ? "selected" : ""}" onclick="config.commissionMode='auto'; saveConfig(); renderDock(); openSettingsSheet();">Auto Slabs<span>10 / 15 / 20%</span></button>
-            <button type="button" class="opt-btn ${state.includeGst ? "selected" : ""}" onclick="state.includeGst=!state.includeGst; renderDock(); openSettingsSheet();">18% GST<span>${state.includeGst ? "Included" : "Excluded"}</span></button>
+            <button type="button" class="opt-btn ${config.commissionMode === "auto" ? "selected" : ""}" onclick="config.commissionMode='auto'; saveConfig(); renderDock(); openSettingsSheet();"><span class="opt-top">10 / 15 / 20%</span><span class="opt-sub">Default Slabs</span></button>
+            <button type="button" class="opt-btn ${config.commissionMode === "15" ? "selected" : ""}" onclick="config.commissionMode='15'; saveConfig(); renderDock(); openSettingsSheet();"><span class="opt-top">15% Flat</span><span class="opt-sub">Fixed</span></button>
+            <button type="button" class="opt-btn ${state.includeGst ? "selected" : ""}" onclick="state.includeGst=!state.includeGst; renderDock(); openSettingsSheet();"><span class="opt-top">18% GST</span><span class="opt-sub">${state.includeGst ? "Included" : "Excluded"}</span></button>
           </div>
         </div>
 
         <div>
           <div class="field-label">Default Set Duration</div>
-          <input
-            type="text"
-            class="dark-input"
-            value="${escapeAttr(config.durationText)}"
-            oninput="config.durationText = this.value.trim() || '2 Hours Live Set'; saveConfig();"
-          />
+          <div class="input-wrap">
+            <input
+              type="text"
+              class="dark-input"
+              id="settingsDurationInput"
+              value="${escapeAttr(config.durationText)}"
+              oninput="config.durationText = this.value.trim() || '2 Hours Live Set'; saveConfig();"
+            />
+            <button type="button" class="input-clear-btn" aria-label="Clear duration" onclick="const el=document.getElementById('settingsDurationInput'); if(el){el.value=''; el.focus();} config.durationText='2 Hours Live Set'; saveConfig();">✕</button>
+          </div>
         </div>
 
         <button type="button" class="primary-btn" onclick="saveGenreDefault()">
-          Save Current Stage as ${state.genre} Default
-        </button>
-
-        <button type="button" class="secondary-btn" onclick="saveSystemwideDefault()">
-          Save Systemwide Defaults
+          Save Current Stage as ${state.genre === "All" ? "Genre" : state.genre} Default
         </button>
 
         <button type="button" class="toggle-off-btn" onclick="resetAllDefaults()">
@@ -3391,6 +4142,31 @@
       `;
 
       openSheet("settingsSheet");
+    }
+
+    function handleSettingsLeadLive(val) {
+      const cleaned = sanitizeLeadName(val.trim()) || "Featured Vocalist";
+      config.leadName = cleaned;
+      state.leadName = cleaned;
+      saveConfig();
+      const stageNameEl = document.getElementById("stageLeadName");
+      if (stageNameEl) stageNameEl.textContent = cleaned;
+      document.querySelectorAll("#settingsPresetChips .preset-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.textContent === cleaned);
+      });
+    }
+
+    function clearSettingsLeadInput() {
+      const inp = document.getElementById("settingsLeadInput");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      config.leadName = "Featured Vocalist";
+      state.leadName = "Featured Vocalist";
+      saveConfig();
+      const stageNameEl = document.getElementById("stageLeadName");
+      if (stageNameEl) stageNameEl.textContent = "Featured Vocalist";
     }
 
     function setDefaultAccompanistTier(tierIdx) {
@@ -3405,6 +4181,10 @@
     }
 
     function saveGenreDefault() {
+      if (state.genre === "All") {
+        showToast("Select Sufi, Ghazal, Bollywood, or Fusion to save a genre default");
+        return;
+      }
       const cleanSlots = JSON.parse(JSON.stringify(state.slots));
       Object.keys(cleanSlots).forEach(k => { cleanSlots[k].locked = false; });
       config.genres[state.genre] = {
@@ -3417,23 +4197,20 @@
       showToast(`Saved ${state.genre} default`);
     }
 
-    function saveSystemwideDefault() {
-      config.leadName = sanitizeLeadName(state.leadName);
-      saveConfig();
-      closeAllSheets();
-      showToast("Systemwide defaults saved");
-    }
-
     function resetAllDefaults() {
       config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       saveConfig();
       state.leadName = config.leadName;
-      selectGenre(state.genre);
+      unlockAllRoles();
+      selectGenre(state.genre === "All" ? "Sufi" : state.genre);
       closeAllSheets();
       showToast("All defaults restored");
     }
 
     function openSheet(id) {
+      document.querySelectorAll(".sheet").forEach(s => {
+        if (s.id !== id) s.classList.remove("open");
+      });
       document.getElementById("backdrop").classList.add("open");
       document.getElementById(id).classList.add("open");
     }
